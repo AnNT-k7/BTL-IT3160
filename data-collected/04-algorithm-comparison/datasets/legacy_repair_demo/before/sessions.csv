@@ -1,0 +1,3 @@
+session_id,course_id,teacher_id,group_id,size,duration,room_type
+A,AI,TA,G,10,1,normal
+B,CSP,TB,G,10,1,normal

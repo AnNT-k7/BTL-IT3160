@@ -1,0 +1,18 @@
+{
+  "days": [
+    "T2"
+  ],
+  "periods_per_day": 4,
+  "late_periods": [],
+  "time_limit_seconds": 0.25,
+  "seed": 3161,
+  "family": "time",
+  "level": 3,
+  "weights": {
+    "late_periods": 1,
+    "student_gaps": 1,
+    "preference_penalty": 1
+  },
+  "evidence_status": "GENERATED",
+  "data_note": "Derived synthetic subset of time_L3_s3161; not intact original data or official university schedule."
+}

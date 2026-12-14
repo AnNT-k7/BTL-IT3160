@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from data_paths import DATA_ROOT
+
 import csv
 import json
 import random
 from pathlib import Path
 
 
-ROOT = Path(__file__).parent / "data"
+ROOT = (DATA_ROOT / '03-application-data')
 
 
 def write_csv(path: Path, fields: list[str], rows: list[dict]) -> None:

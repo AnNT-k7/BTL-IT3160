@@ -1,0 +1,2 @@
+# Python dependencies for the FastAPI application.
+-r du_an_xep_thoi_khoa_bieu/requirements.txt

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from data_paths import DATA_ROOT
+
 import csv
 import datetime
 import platform
@@ -13,7 +15,7 @@ from timetable_ai.core import load_directory, score, solve, validate_schedule
 
 
 ROOT = Path(__file__).parent
-OUTPUT = ROOT / 'results' / 'benchmark.csv'
+OUTPUT = (DATA_ROOT / '05-results/application') / 'benchmark.csv'
 FIELDS = ('case', 'seed', 'repeat', 'sessions', 'solver', 'status', 'elapsed_seconds',
           'nodes', 'backtracks', 'pruned', 'hard_violations', 'score',
           'python_version', 'platform', 'measured_at')
@@ -55,7 +57,7 @@ def main() -> None:
                     for repeat in range(1, 6):
                         rows.append(measure(name, seed, repeat, problem, algorithm))
     for name in ('backtracking', 'unsat'):
-        problem = load_directory(ROOT / 'data' / name)
+        problem = load_directory((DATA_ROOT / '03-application-data') / name)
         for algorithm in ('baseline', 'enhanced'):
             for repeat in range(1, 6):
                 rows.append(measure(name, '', repeat, problem, algorithm))

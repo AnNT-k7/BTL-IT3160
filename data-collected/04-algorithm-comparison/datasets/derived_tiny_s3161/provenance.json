@@ -1,0 +1,19 @@
+{
+  "origin": "DERIVED_FROM_GENERATED",
+  "source_case": "time_L3_s3161",
+  "source_hashes": {
+    "availability.csv": "e98e9061eeb984af90daf4a7898cf8657d6318fbca6a134ab54d04eaeef892c9",
+    "config.json": "c5d3d69153e415a73792af6a6471b5c6804843df6daa917efb224dee386805c7",
+    "locked_sessions.csv": "549a54821e285ddb9d5adfbfddbe0885f2f7c8d6c0bcd5f88da48721dfa2e111",
+    "room_unavailability.csv": "aea77104da858264f4ded84a066be6f0edbe1233e9f82019d12853437ee7f4f6",
+    "rooms.csv": "ff1dd681ff4691b7011e5d0f3cf4a35b3409a4fe92403be3d0ecf390db85dd2a",
+    "sessions.csv": "41dc1956fa431aa15f6460142390dbdea19891ce607e1d72e80f10dce5141e57"
+  },
+  "selected_session_ids": [
+    "SYN:S000",
+    "SYN:S001",
+    "SYN:S002"
+  ],
+  "selection_rule": "Sort planted schedule day/start/room/id; select first N; retain original session file order. Tiny selects first day periods1..4 before choosing N=3. Small N=6, medium N=12 retain source horizon.",
+  "changes": "Filter sessions/availability and tiny horizon only; keep all rooms. No invented person/group/resource values. Witness is a certificate, never search input."
+}

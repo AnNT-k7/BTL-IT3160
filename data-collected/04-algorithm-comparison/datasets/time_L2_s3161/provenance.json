@@ -1,0 +1,29 @@
+{
+  "origin": "GENERATED",
+  "source": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\data-collected\\02-generated-harder-data\\suite-v1\\time_L2_s3161",
+  "source_case": {
+    "case": "time_L2_s3161",
+    "family": "time",
+    "level": 2,
+    "seed": 3161,
+    "expected": "FEASIBLE_WITNESS",
+    "sessions": 30,
+    "rooms": 3,
+    "witness": "witness.csv",
+    "utilization": 0.8333333333333334,
+    "availability_probability_before_planting": 0.35,
+    "teacher_pool": 6,
+    "large_room_demand_sessions": 4,
+    "incident_targets": 0,
+    "sha256": {
+      "input/availability.csv": "c140958b5ec913b1eb62afdf3abc87a93539f8751076b83417ea9dd5f46c3752",
+      "input/config.json": "e8f4b8a99775fe60fe0f905bc93d417e590bace98ad4c2101aec5f65afe532fb",
+      "input/locked_sessions.csv": "549a54821e285ddb9d5adfbfddbe0885f2f7c8d6c0bcd5f88da48721dfa2e111",
+      "input/room_unavailability.csv": "aea77104da858264f4ded84a066be6f0edbe1233e9f82019d12853437ee7f4f6",
+      "input/rooms.csv": "ff1dd681ff4691b7011e5d0f3cf4a35b3409a4fe92403be3d0ecf390db85dd2a",
+      "input/sessions.csv": "41dc1956fa431aa15f6460142390dbdea19891ce607e1d72e80f10dce5141e57",
+      "witness.csv": "e4c5b5d00deeb1dd41e7d07037b41c467af2d75fd49a6e2f31fe510148f9f769"
+    }
+  },
+  "rule": "Unmodified snapshot; input excludes witnesses and previous schedule. Not official university data."
+}

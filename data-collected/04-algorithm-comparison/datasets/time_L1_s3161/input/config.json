@@ -1,0 +1,22 @@
+{
+  "days": [
+    "T2",
+    "T3"
+  ],
+  "periods_per_day": 12,
+  "late_periods": [
+    11,
+    12
+  ],
+  "time_limit_seconds": 0.25,
+  "seed": 3161,
+  "family": "time",
+  "level": 1,
+  "weights": {
+    "late_periods": 1,
+    "student_gaps": 1,
+    "preference_penalty": 1
+  },
+  "evidence_status": "GENERATED",
+  "data_note": "Dữ liệu tổng hợp dựa trên đặc trưng thu thập được; không phải lịch chính thức HUST hoặc VNU."
+}

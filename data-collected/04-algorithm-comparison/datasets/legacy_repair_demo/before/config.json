@@ -1,0 +1,9 @@
+{
+  "days": ["T2"],
+  "periods_per_day": 3,
+  "late_periods": [3],
+  "time_limit_seconds": 2,
+  "seed": 3160,
+  "data_note": "Dữ liệu mô phỏng thủ công: phòng R hỏng tiết 1; giữ B tiết 2, chuyển A sang tiết 3.",
+  "weights": {"late_periods": 1, "student_gaps": 1, "preference_penalty": 1}
+}

@@ -1,49 +1,127 @@
-# BTL IT3060: Xếp thời khóa biểu bằng trí tuệ nhân tạo
+# Xếp thời khóa biểu bằng trí tuệ nhân tạo — IT3160
 
-Dự án bài tập lớn môn Nhập môn trí tuệ nhân tạo. Ứng dụng xây dựng thời khóa biểu từ dữ liệu buổi học, phòng học và giờ rảnh giảng viên bằng bài toán thỏa mãn ràng buộc (CSP). Dữ liệu đi kèm là dữ liệu mô phỏng.
+Dự án môn Nhập môn trí tuệ nhân tạo: xếp thời khóa biểu học phần theo mô hình bài toán thỏa mãn ràng buộc (CSP), với giao diện React và API FastAPI.
 
-## Chạy ứng dụng
+Ứng dụng hỗ trợ tạo lịch mới, sửa lịch sau sự cố, khóa các buổi cần giữ nguyên, kiểm tra xung đột và xuất lịch CSV. Bộ giải gồm quay lui cơ bản và quay lui kết hợp MRV, degree heuristic, forward checking; có tìm kiếm cục bộ để giảm điểm phạt. Module riêng so sánh BFS, DFS, UCS, A* và Greedy với phương pháp của dự án.
 
-Cần Python 3.10 trở lên. Mở terminal tại thư mục `du_an_xep_thoi_khoa_bieu`.
+## Yêu cầu
 
-### Windows PowerShell
+- Python **3.14** (môi trường kiểm tra của dự án).
+- Node.js **24** và npm để cài thư viện, dựng giao diện hoặc chạy chế độ phát triển.
+- Git để tải mã nguồn.
+
+Thư viện Python chạy ứng dụng nằm trong `requirements.txt`; thư viện kiểm thử nằm trong `requirements-dev.txt`. Thư viện JavaScript được khai báo tại `frontend/package.json` và khóa phiên bản bằng `package-lock.json`. Bộ giải dòng lệnh chỉ dùng thư viện chuẩn Python.
+
+## Cài đặt và chạy trên Windows PowerShell
 
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install streamlit==1.66.0
-.\.venv\Scripts\python.exe -m streamlit run app.py
+git clone https://github.com/AnNT-k7/BTL-IT3160.git
+cd BTL-IT3160
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+cd du_an_xep_thoi_khoa_bieu
+npm ci --prefix frontend
+npm run build --prefix frontend
+..\.venv\Scripts\python.exe run_app.py
 ```
 
-Nếu máy không nhận lệnh `py`, dùng `python` ở dòng đầu. Mở `http://localhost:8501` nếu trình duyệt không tự bật. Trong giao diện, chọn dữ liệu demo rồi bấm **Xếp lịch**. Cài riêng Streamlit là đủ để chạy ứng dụng; các thư viện còn lại trong `requirements.txt` dùng để tạo lại PDF.
+Mở **http://127.0.0.1:8000**. Chọn bộ dữ liệu mẫu, kiểm tra dữ liệu và điều kiện, chạy xếp lịch, sau đó xem hoặc tải kết quả. Nhấn `Ctrl+C` trong terminal để dừng.
 
-### Linux / WSL
+Không cần kích hoạt môi trường ảo hay thay đổi Execution Policy. Nếu máy dùng Python Launcher, có thể thay `python -m venv .venv` bằng `py -3.14 -m venv .venv`.
+
+## Cài đặt và chạy trên Linux/macOS
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install streamlit==1.66.0
-.venv/bin/python -m streamlit run app.py
+git clone https://github.com/AnNT-k7/BTL-IT3160.git
+cd BTL-IT3160
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+cd du_an_xep_thoi_khoa_bieu
+npm ci --prefix frontend
+npm run build --prefix frontend
+../.venv/bin/python run_app.py
 ```
 
-## Kiểm tra thuật toán
+Các lệnh dưới đây chạy trong `du_an_xep_thoi_khoa_bieu`, dùng `python` của môi trường ảo. Trên Windows gọi `..\.venv\Scripts\python.exe`; trên Linux/macOS gọi `../.venv/bin/python`.
 
-Trong thư mục `du_an_xep_thoi_khoa_bieu`:
+## Tùy chọn chạy web
 
 ```bash
-python3 -m unittest discover -s tests -v
-python3 -m timetable_ai solve --data data/demo --solver enhanced
+python run_app.py --port 8610
+python run_app.py --dev
 ```
 
-Trên Windows, thay `python3` bằng `.\.venv\Scripts\python.exe` nếu đã tạo môi trường như trên.
+`--dev` chạy đồng thời API và Vite, với giao diện tại **http://127.0.0.1:5173**. Chế độ này cần hoàn thành bước `npm ci`. Các biến cấu hình được mô tả trong [config.example.txt](du_an_xep_thoi_khoa_bieu/config.example.txt).
 
-## Tài liệu
+## Chạy bộ giải qua dòng lệnh
 
-- [Proposal báo cáo với giảng viên (23/10/2026)](Proposal_bao_cao_thay_23-10-2026.md)
-- [Ý tưởng đề tài](Y_tuong_bai_tap_lon_AI.md)
-- [Brief chi tiết](Brief_chi_tiet_xep_thoi_khoa_bieu_AI.md)
-- [Quy trình thực hiện](Quy_trinh_thuc_hien_du_an.md)
-- [Báo cáo tiến độ PDF](Bao_cao_tien_do_du_an.pdf)
-- [Báo cáo kỹ thuật PDF](Bao_cao_ky_thuat.pdf)
-- [Slide thuyết trình PDF](Slide_thuyet_trinh.pdf)
-- [Hướng dẫn chi tiết, định dạng dữ liệu và giới hạn](du_an_xep_thoi_khoa_bieu/README.md)
+Từ thư mục `du_an_xep_thoi_khoa_bieu`:
 
-Mã nguồn, dữ liệu mô phỏng, kết quả thực nghiệm và bộ kiểm thử nằm trong [`du_an_xep_thoi_khoa_bieu/`](du_an_xep_thoi_khoa_bieu/). Các PDF đã tạo sẵn; trên Windows không cần chạy script tạo PDF để xem báo cáo.
+```bash
+python -m timetable_ai --help
+python -m timetable_ai solve --data ../data-collected/03-application-data/demo --solver enhanced --output schedule.csv
+python -m timetable_ai benchmark --data ../data-collected/03-application-data/backtracking
+python -m timetable_ai repair --data ../data-collected/03-application-data/repair_demo --previous ../data-collected/03-application-data/repair_demo/previous.csv --output repaired.csv --changes changes.csv --time-limit 2
+```
+
+`--solver baseline` dùng quay lui cơ bản; `--solver enhanced` dùng MRV, degree và forward checking. `UNSAT` nghĩa là đã chứng minh không có lịch hợp lệ; `TIMEOUT` chỉ nghĩa là hết ngân sách thời gian. Kết quả sửa lịch chỉ được coi là tối ưu khi bộ giải đã chứng minh điều đó.
+
+## Dữ liệu đầu vào
+
+Repo chứa dữ liệu **mô phỏng**, không phải thời khóa biểu chính thức của trường. Các bộ `small`, `demo`, `large`, `tight_demo`, `backtracking`, `unsat`, `repair_demo` nằm trong `data-collected/03-application-data`.
+
+| Tệp | Nội dung |
+| --- | --- |
+| `sessions.csv` | Buổi học, học phần, giảng viên, nhóm, sĩ số, thời lượng, loại phòng |
+| `rooms.csv` | Phòng, sức chứa, loại phòng |
+| `availability.csv` | Khung giờ giảng viên có thể dạy |
+| `config.json` | Ngày học, số tiết, trọng số và giới hạn thời gian |
+| `preferences.csv` | Ưu tiên giờ dạy, tùy chọn |
+| `previous.csv` | Lịch cũ khi sửa lịch |
+
+Các điều kiện khác như phòng bận và khóa buổi học được mô tả trong [DATA_FORMAT.md](du_an_xep_thoi_khoa_bieu/DATA_FORMAT.md).
+
+## Kiểm thử
+
+Cài từ thư mục gốc repo:
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+Từ `du_an_xep_thoi_khoa_bieu`:
+
+```bash
+python -m unittest discover -s tests -v
+python -m pytest backend/tests
+npm test --prefix frontend
+npm run typecheck --prefix frontend
+npm run build --prefix frontend
+```
+
+Kiểm thử xác minh số liệu thực nghiệm đã lưu sẽ bỏ qua khi chưa có kết quả đo tương ứng. Repo không chứa kết quả đo, báo cáo, PDF, môi trường ảo, `node_modules` hoặc bản dựng `dist`.
+
+## Thực nghiệm và cấu trúc
+
+```text
+BTL-IT3160/
+├── README.md
+├── requirements.txt
+├── requirements-dev.txt
+├── du_an_xep_thoi_khoa_bieu/
+│   ├── timetable_ai/        # Bộ giải CSP, sửa lịch và chẩn đoán
+│   ├── backend/             # FastAPI, API và kiểm thử backend
+│   ├── frontend/            # React, TypeScript, Vite và kiểm thử
+│   ├── content/             # Nội dung giao diện tiếng Việt
+│   ├── tests/               # Kiểm thử thuật toán và nghiệp vụ
+│   ├── run_app.py           # Khởi động ứng dụng
+│   └── run_experiments.py   # Đo baseline và enhanced
+├── algorithm-comparison/   # So sánh các thuật toán tìm kiếm
+└── data-collected/         # Dữ liệu đầu vào để chạy và kiểm thử
+```
+
+Từ `du_an_xep_thoi_khoa_bieu`, có thể chạy `python run_experiments.py` hoặc `python run_repair_experiments.py --help` để thực nghiệm. Các script tự ghi kết quả dưới `data-collected/05-results`, được Git bỏ qua. Xem [hướng dẫn module so sánh](algorithm-comparison/README.md) cho BFS, DFS, UCS, A* và Greedy.
+
+## Giới hạn
+
+Ứng dụng xử lý một tuần học điển hình, chưa bao gồm tuần chẵn/lẻ hay đăng ký học phần theo từng sinh viên. Web chạy cục bộ trên `127.0.0.1`, không có đăng nhập; phiên làm việc nằm trong bộ nhớ và mất khi khởi động lại backend. Thời gian giải phụ thuộc dữ liệu và máy chạy; dữ liệu mẫu không chứng minh hiệu quả trên lịch vận hành thực tế.

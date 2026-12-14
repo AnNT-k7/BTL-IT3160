@@ -1,8 +1,38 @@
+# Python environments and caches
+.venv/
+venv/
 __pycache__/
 *.py[cod]
-.venv/
-.streamlit/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+*.egg-info/
+
+# Frontend dependencies and generated builds
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Generated experiment outputs and exported schedules
+results/
+data-collected/05-results/
 schedule.csv
+repaired.csv
+changes.csv
 *.log
+
+# Local settings, secrets and private notes
+.env
+.env.*
+secrets.*
+credentials.*
+*.pem
+*.key
+private/
+.streamlit/
+.idea/
+.vscode/
 .DS_Store
+Thumbs.db

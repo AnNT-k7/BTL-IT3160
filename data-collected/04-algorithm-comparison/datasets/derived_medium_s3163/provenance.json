@@ -1,0 +1,28 @@
+{
+  "origin": "DERIVED_FROM_GENERATED",
+  "source_case": "linked_L2_s3163",
+  "source_hashes": {
+    "availability.csv": "18a9b5352553132781bdb7f9a91199a3a03b917776dd3982d28a9936e94b3173",
+    "config.json": "8b5ff08c288f75b6f5f73b86d799b6ca4d23ca81b87bc5142512456d8b6f17b1",
+    "locked_sessions.csv": "549a54821e285ddb9d5adfbfddbe0885f2f7c8d6c0bcd5f88da48721dfa2e111",
+    "room_unavailability.csv": "aea77104da858264f4ded84a066be6f0edbe1233e9f82019d12853437ee7f4f6",
+    "rooms.csv": "ff1dd681ff4691b7011e5d0f3cf4a35b3409a4fe92403be3d0ecf390db85dd2a",
+    "sessions.csv": "fb653fa99fcd33f7b10812666e3a5bccb1eafa55bbd6cc71bb3d0dfdec9109f2"
+  },
+  "selected_session_ids": [
+    "SYN:S000",
+    "SYN:S001",
+    "SYN:S002",
+    "SYN:S003",
+    "SYN:S004",
+    "SYN:S005",
+    "SYN:S006",
+    "SYN:S007",
+    "SYN:S008",
+    "SYN:S009",
+    "SYN:S010",
+    "SYN:S011"
+  ],
+  "selection_rule": "Sort planted schedule day/start/room/id; select first N; retain original session file order. Tiny selects first day periods1..4 before choosing N=3. Small N=6, medium N=12 retain source horizon.",
+  "changes": "Filter sessions/availability and tiny horizon only; keep all rooms. No invented person/group/resource values. Witness is a certificate, never search input."
+}

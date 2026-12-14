@@ -1,0 +1,14 @@
+# Cấu hình tùy chọn cho máy chủ cục bộ (không chứa bí mật; không bắt buộc).
+# Ứng dụng không đọc tệp này. Đặt biến môi trường trước khi chạy, ví dụ trong PowerShell:
+#   $env:TIMETABLE_PORT = "8010"; python run_app.py
+# Máy chủ luôn chỉ lắng nghe 127.0.0.1; không có tùy chọn mở ra mạng ngoài.
+
+# Cổng của ứng dụng (1024–65535). Tham số --port được ưu tiên hơn biến này.
+TIMETABLE_PORT=8000
+
+# Số tác vụ xếp lịch chạy đồng thời (1–2). Các tác vụ khác chờ trong hàng đợi.
+TIMETABLE_MAX_RUNNING=1
+
+# Chỉ dùng cho chế độ phát triển; run_app.py --dev tự đặt giá trị này.
+# Danh sách nguồn (origin) chính xác, ngăn cách bằng dấu phẩy. Để trống thì không bật CORS.
+TIMETABLE_DEV_CORS=

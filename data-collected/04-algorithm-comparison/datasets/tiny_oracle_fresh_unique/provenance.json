@@ -1,0 +1,14 @@
+{
+  "origin": "GENERATED_HANDCRAFTED",
+  "fixture_name": "fresh_unique",
+  "fixture_source": "verification/fixtures.py",
+  "fixture_source_sha256": "2937d92c254336125b146b6ef43f62854030ddcac63c803f68c632dca5037eff",
+  "expected_independent_oracle": {
+    "feasible": true,
+    "solutions": 1,
+    "objective": [
+      0
+    ]
+  },
+  "note": "Explicit correctness/quality toy. Known to developers, not claimed as an unseen empirical workload."
+}

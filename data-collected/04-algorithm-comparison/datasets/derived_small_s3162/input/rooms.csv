@@ -1,0 +1,4 @@
+room_id,capacity,room_type
+SYN:R0,144,normal
+SYN:R1,72,normal
+SYN:R2,36,lab

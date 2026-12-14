@@ -1,0 +1,25 @@
+{
+  "origin": "GENERATED",
+  "source": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\data-collected\\02-generated-harder-data\\suite-v1\\unsat_cut_L2_s3162",
+  "source_case": {
+    "case": "unsat_cut_L2_s3162",
+    "family": "unsat_cut",
+    "level": 2,
+    "seed": 3162,
+    "expected": "UNSAT_CERTIFIED",
+    "sessions": 9,
+    "rooms": 1,
+    "proof": "input/certificate.json",
+    "utilization": 1.125,
+    "sha256": {
+      "input/availability.csv": "1c0da92ca547666b511bcc1bac99ba093e7831f32f89362b25523896e8d6b349",
+      "input/certificate.json": "6b85658fbf95c0478e0d88d25a60c752f909a380ae737662fbcd08052f66114e",
+      "input/config.json": "b05bf4fbadd9967d9871a357aab50dd1564981390bd199747ffbeaefb078b2a1",
+      "input/locked_sessions.csv": "549a54821e285ddb9d5adfbfddbe0885f2f7c8d6c0bcd5f88da48721dfa2e111",
+      "input/room_unavailability.csv": "aea77104da858264f4ded84a066be6f0edbe1233e9f82019d12853437ee7f4f6",
+      "input/rooms.csv": "fa1f94ceb2f19b60f324e7059e15dc9b4c0beff0f57d9069ca16d62224afbb2a",
+      "input/sessions.csv": "174eed5109c0a705ca5ec66fbb6f62ce7393191dd705933f9e245c9aaabd06b2"
+    }
+  },
+  "rule": "Unmodified snapshot; input excludes witnesses and previous schedule. Not official university data."
+}

@@ -1,0 +1,4297 @@
+{
+ "components": {
+  "schemas": {
+   "ApplyRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "confirm": {
+      "const": true,
+      "title": "Confirm",
+      "type": "boolean"
+     },
+     "result_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Result Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "confirm",
+     "result_id"
+    ],
+    "title": "ApplyRequest",
+    "type": "object"
+   },
+   "AvailabilityEdit": {
+    "additionalProperties": false,
+    "properties": {
+     "available": {
+      "title": "Available",
+      "type": "boolean"
+     },
+     "day": {
+      "title": "Day",
+      "type": "string"
+     },
+     "period": {
+      "title": "Period",
+      "type": "integer"
+     },
+     "teacher_id": {
+      "title": "Teacher Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "teacher_id",
+     "day",
+     "period",
+     "available"
+    ],
+    "title": "AvailabilityEdit",
+    "type": "object"
+   },
+   "BaselineRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "source": {
+      "enum": [
+       "dataset",
+       "fresh_result",
+       "repair_result"
+      ],
+      "title": "Source",
+      "type": "string"
+     }
+    },
+    "required": [
+     "source"
+    ],
+    "title": "BaselineRequest",
+    "type": "object"
+   },
+   "BaselineView": {
+    "additionalProperties": false,
+    "properties": {
+     "added": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Added",
+      "type": "array"
+     },
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     },
+     "dataset_available": {
+      "title": "Dataset Available",
+      "type": "boolean"
+     },
+     "diagnosis": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DiagnosisView"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "removed": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Removed",
+      "type": "array"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "enum": [
+         "dataset",
+         "fresh_result",
+         "repair_result",
+         "upload"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source"
+     },
+     "stale": {
+      "title": "Stale",
+      "type": "boolean"
+     },
+     "status": {
+      "enum": [
+       "none",
+       "selected",
+       "rejected"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "valid": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid"
+     }
+    },
+    "required": [
+     "status",
+     "source",
+     "stale",
+     "count",
+     "removed",
+     "added",
+     "valid",
+     "dataset_available",
+     "diagnosis"
+    ],
+    "title": "BaselineView",
+    "type": "object"
+   },
+   "Body_upload_api_workspace_data_files_post": {
+    "properties": {
+     "files": {
+      "items": {
+       "contentMediaType": "application/octet-stream",
+       "format": "binary",
+       "type": "string"
+      },
+      "title": "Files",
+      "type": "array"
+     }
+    },
+    "required": [
+     "files"
+    ],
+    "title": "Body_upload_api_workspace_data_files_post",
+    "type": "object"
+   },
+   "Body_upload_baseline_api_workspace_baseline_upload_post": {
+    "properties": {
+     "file": {
+      "contentMediaType": "application/octet-stream",
+      "format": "binary",
+      "title": "File",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file"
+    ],
+    "title": "Body_upload_baseline_api_workspace_baseline_upload_post",
+    "type": "object"
+   },
+   "CellDTO": {
+    "additionalProperties": false,
+    "properties": {
+     "day": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Day",
+      "type": "string"
+     },
+     "period": {
+      "maximum": 24.0,
+      "minimum": 1.0,
+      "title": "Period",
+      "type": "integer"
+     },
+     "room_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Room Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "room_id",
+     "day",
+     "period"
+    ],
+    "title": "CellDTO",
+    "type": "object"
+   },
+   "ChangeCounts": {
+    "additionalProperties": false,
+    "properties": {
+     "added": {
+      "title": "Added",
+      "type": "integer"
+     },
+     "cost": {
+      "title": "Cost",
+      "type": "number"
+     },
+     "kept": {
+      "title": "Kept",
+      "type": "integer"
+     },
+     "moved": {
+      "title": "Moved",
+      "type": "integer"
+     },
+     "removed": {
+      "title": "Removed",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "kept",
+     "moved",
+     "cost",
+     "added",
+     "removed"
+    ],
+    "title": "ChangeCounts",
+    "type": "object"
+   },
+   "ChangeRow": {
+    "additionalProperties": false,
+    "properties": {
+     "after": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SlotDTO"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "before": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SlotDTO"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "cost": {
+      "title": "Cost",
+      "type": "number"
+     },
+     "day": {
+      "title": "Day",
+      "type": "boolean"
+     },
+     "kind": {
+      "enum": [
+       "added",
+       "removed",
+       "changed",
+       "unchanged"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "period": {
+      "title": "Period",
+      "type": "boolean"
+     },
+     "room": {
+      "title": "Room",
+      "type": "boolean"
+     },
+     "session_id": {
+      "title": "Session Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "session_id",
+     "kind",
+     "before",
+     "after",
+     "day",
+     "period",
+     "room",
+     "cost"
+    ],
+    "title": "ChangeRow",
+    "type": "object"
+   },
+   "ChangesView": {
+    "additionalProperties": false,
+    "properties": {
+     "counts": {
+      "$ref": "#/components/schemas/ChangeCounts"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/ChangeRow"
+      },
+      "title": "Rows",
+      "type": "array"
+     }
+    },
+    "required": [
+     "counts",
+     "rows"
+    ],
+    "title": "ChangesView",
+    "type": "object"
+   },
+   "CostsDTO": {
+    "additionalProperties": false,
+    "properties": {
+     "day": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "ge": 0,
+      "le": 100,
+      "title": "Day"
+     },
+     "period": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "ge": 0,
+      "le": 100,
+      "title": "Period"
+     },
+     "room": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "ge": 0,
+      "le": 100,
+      "title": "Room"
+     }
+    },
+    "required": [
+     "day",
+     "period",
+     "room"
+    ],
+    "title": "CostsDTO",
+    "type": "object"
+   },
+   "CreatedWorkspace": {
+    "additionalProperties": false,
+    "properties": {
+     "workspace": {
+      "$ref": "#/components/schemas/WorkspaceView"
+     },
+     "workspace_token": {
+      "title": "Workspace Token",
+      "type": "string"
+     }
+    },
+    "required": [
+     "workspace_token",
+     "workspace"
+    ],
+    "title": "CreatedWorkspace",
+    "type": "object"
+   },
+   "DataView": {
+    "additionalProperties": false,
+    "properties": {
+     "clamped": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Clamped"
+     },
+     "dims": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Dims"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "files": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Files",
+      "type": "array"
+     },
+     "generation": {
+      "default": 0,
+      "title": "Generation",
+      "type": "integer"
+     },
+     "issues": {
+      "items": {
+       "$ref": "#/components/schemas/IssueDTO"
+      },
+      "title": "Issues",
+      "type": "array"
+     },
+     "optional": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Optional",
+      "type": "array"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "required": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Required",
+      "type": "array"
+     },
+     "status": {
+      "enum": [
+       "NO_DATA",
+       "INPUT_INVALID",
+       "READY"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "summary": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Summary"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "status",
+     "issues",
+     "files",
+     "required",
+     "optional"
+    ],
+    "title": "DataView",
+    "type": "object"
+   },
+   "DiagnoseJob": {
+    "additionalProperties": false,
+    "properties": {
+     "expected_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Expected Fingerprint",
+      "type": "string"
+     },
+     "kind": {
+      "const": "diagnose",
+      "title": "Kind",
+      "type": "string"
+     },
+     "mode": {
+      "enum": [
+       "fresh",
+       "repair"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "result_id": {
+      "anyOf": [
+       {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Result Id"
+     },
+     "target": {
+      "enum": [
+       "result",
+       "baseline"
+      ],
+      "title": "Target",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "mode",
+     "expected_fingerprint",
+     "target"
+    ],
+    "title": "DiagnoseJob",
+    "type": "object"
+   },
+   "DiagnosisView": {
+    "additionalProperties": false,
+    "properties": {
+     "evidence": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence",
+      "type": "array"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Id"
+     },
+     "proofs": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Proofs",
+      "type": "array"
+     },
+     "status": {
+      "enum": [
+       "not_requested",
+       "running",
+       "done",
+       "incomplete",
+       "cancelled",
+       "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "job_id",
+     "proofs",
+     "evidence"
+    ],
+    "title": "DiagnosisView",
+    "type": "object"
+   },
+   "Dims": {
+    "additionalProperties": false,
+    "properties": {
+     "days": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Days",
+      "type": "array"
+     },
+     "periods_per_day": {
+      "title": "Periods Per Day",
+      "type": "integer"
+     },
+     "room_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Room Ids",
+      "type": "array"
+     },
+     "session_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Session Ids",
+      "type": "array"
+     },
+     "teacher_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Teacher Ids",
+      "type": "array"
+     }
+    },
+    "required": [
+     "days",
+     "periods_per_day",
+     "room_ids",
+     "teacher_ids",
+     "session_ids"
+    ],
+    "title": "Dims",
+    "type": "object"
+   },
+   "EditsRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "ops": {
+      "items": {
+       "discriminator": {
+        "mapping": {
+         "availability_set": "#/components/schemas/OpAvailability",
+         "lock": "#/components/schemas/OpLock",
+         "outage_add": "#/components/schemas/OpOutageAdd",
+         "outage_reopen": "#/components/schemas/OpOutageReopen",
+         "reset": "#/components/schemas/OpReset",
+         "size_set": "#/components/schemas/OpSize",
+         "unlock": "#/components/schemas/OpUnlock"
+        },
+        "propertyName": "op"
+       },
+       "oneOf": [
+        {
+         "$ref": "#/components/schemas/OpAvailability"
+        },
+        {
+         "$ref": "#/components/schemas/OpSize"
+        },
+        {
+         "$ref": "#/components/schemas/OpOutageAdd"
+        },
+        {
+         "$ref": "#/components/schemas/OpOutageReopen"
+        },
+        {
+         "$ref": "#/components/schemas/OpLock"
+        },
+        {
+         "$ref": "#/components/schemas/OpUnlock"
+        },
+        {
+         "$ref": "#/components/schemas/OpReset"
+        }
+       ]
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Ops",
+      "type": "array"
+     }
+    },
+    "required": [
+     "ops"
+    ],
+    "title": "EditsRequest",
+    "type": "object"
+   },
+   "EditsView": {
+    "additionalProperties": false,
+    "properties": {
+     "availability": {
+      "items": {
+       "$ref": "#/components/schemas/AvailabilityEdit"
+      },
+      "title": "Availability",
+      "type": "array"
+     },
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     },
+     "lock_candidates": {
+      "items": {
+       "$ref": "#/components/schemas/LockCandidate"
+      },
+      "title": "Lock Candidates",
+      "type": "array"
+     },
+     "lock_origin": {
+      "enum": [
+       "previous",
+       "fresh"
+      ],
+      "title": "Lock Origin",
+      "type": "string"
+     },
+     "lock_stale": {
+      "title": "Lock Stale",
+      "type": "boolean"
+     },
+     "locks": {
+      "items": {
+       "$ref": "#/components/schemas/LockView"
+      },
+      "title": "Locks",
+      "type": "array"
+     },
+     "outages": {
+      "items": {
+       "$ref": "#/components/schemas/OutageView"
+      },
+      "title": "Outages",
+      "type": "array"
+     },
+     "sizes": {
+      "items": {
+       "$ref": "#/components/schemas/SizeEdit"
+      },
+      "title": "Sizes",
+      "type": "array"
+     }
+    },
+    "required": [
+     "count",
+     "availability",
+     "sizes",
+     "outages",
+     "locks",
+     "lock_candidates",
+     "lock_origin",
+     "lock_stale"
+    ],
+    "title": "EditsView",
+    "type": "object"
+   },
+   "ExplainRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "day": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Day",
+      "type": "string"
+     },
+     "room_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Room Id",
+      "type": "string"
+     },
+     "session_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Session Id",
+      "type": "string"
+     },
+     "start_period": {
+      "maximum": 24.0,
+      "minimum": 1.0,
+      "title": "Start Period",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "session_id",
+     "day",
+     "start_period",
+     "room_id"
+    ],
+    "title": "ExplainRequest",
+    "type": "object"
+   },
+   "ExplainView": {
+    "additionalProperties": false,
+    "properties": {
+     "allowed": {
+      "title": "Allowed",
+      "type": "boolean"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+     }
+    },
+    "required": [
+     "allowed",
+     "reasons"
+    ],
+    "title": "ExplainView",
+    "type": "object"
+   },
+   "FreshSettings": {
+    "additionalProperties": false,
+    "properties": {
+     "improve_limit": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "ge": 0,
+      "le": 10,
+      "title": "Improve Limit"
+     },
+     "limit": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "ge": 0,
+      "le": 60,
+      "title": "Limit"
+     },
+     "optimize": {
+      "title": "Optimize",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "limit",
+     "optimize",
+     "improve_limit"
+    ],
+    "title": "FreshSettings",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "Health": {
+    "additionalProperties": false,
+    "properties": {
+     "server_epoch": {
+      "title": "Server Epoch",
+      "type": "string"
+     },
+     "status": {
+      "const": "ok",
+      "title": "Status",
+      "type": "string"
+     },
+     "version": {
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "version",
+     "server_epoch"
+    ],
+    "title": "Health",
+    "type": "object"
+   },
+   "Impact": {
+    "additionalProperties": false,
+    "properties": {
+     "changed": {
+      "title": "Changed",
+      "type": "integer"
+     },
+     "cost": {
+      "title": "Cost",
+      "type": "number"
+     },
+     "optimal": {
+      "title": "Optimal",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "changed",
+     "cost",
+     "optimal"
+    ],
+    "title": "Impact",
+    "type": "object"
+   },
+   "Improvement": {
+    "additionalProperties": false,
+    "properties": {
+     "after": {
+      "title": "After",
+      "type": "number"
+     },
+     "before": {
+      "title": "Before",
+      "type": "number"
+     }
+    },
+    "required": [
+     "before",
+     "after"
+    ],
+    "title": "Improvement",
+    "type": "object"
+   },
+   "IssueDTO": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "field": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Field"
+     },
+     "file": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "File"
+     },
+     "message_vi": {
+      "title": "Message Vi",
+      "type": "string"
+     },
+     "row": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Row"
+     }
+    },
+    "required": [
+     "code",
+     "message_vi"
+    ],
+    "title": "IssueDTO",
+    "type": "object"
+   },
+   "JobError": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "title": "JobError",
+    "type": "object"
+   },
+   "JobView": {
+    "additionalProperties": false,
+    "properties": {
+     "elapsed": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Elapsed"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/JobError"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "input_fingerprint": {
+      "title": "Input Fingerprint",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "solve",
+       "repair",
+       "suggest",
+       "diagnose"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "mode": {
+      "enum": [
+       "fresh",
+       "repair"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "published": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Published"
+     },
+     "queued_position": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Queued Position"
+     },
+     "result_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Result Id"
+     },
+     "server_epoch": {
+      "title": "Server Epoch",
+      "type": "string"
+     },
+     "solver_status": {
+      "anyOf": [
+       {
+        "enum": [
+         "FEASIBLE",
+         "UNSAT",
+         "TIMEOUT"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Solver Status"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "state": {
+      "enum": [
+       "queued",
+       "running",
+       "succeeded",
+       "failed",
+       "cancelled"
+      ],
+      "title": "State",
+      "type": "string"
+     },
+     "submitted_at": {
+      "title": "Submitted At",
+      "type": "string"
+     },
+     "workspace_id": {
+      "title": "Workspace Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "mode",
+     "state",
+     "workspace_id",
+     "server_epoch",
+     "input_fingerprint",
+     "submitted_at",
+     "started_at",
+     "finished_at",
+     "queued_position",
+     "result_id",
+     "solver_status",
+     "published",
+     "error",
+     "elapsed"
+    ],
+    "title": "JobView",
+    "type": "object"
+   },
+   "LockCandidate": {
+    "additionalProperties": false,
+    "properties": {
+     "session_id": {
+      "title": "Session Id",
+      "type": "string"
+     },
+     "slot": {
+      "$ref": "#/components/schemas/SlotDTO"
+     }
+    },
+    "required": [
+     "session_id",
+     "slot"
+    ],
+    "title": "LockCandidate",
+    "type": "object"
+   },
+   "LockView": {
+    "additionalProperties": false,
+    "properties": {
+     "session_id": {
+      "title": "Session Id",
+      "type": "string"
+     },
+     "slot": {
+      "$ref": "#/components/schemas/SlotDTO"
+     },
+     "source": {
+      "enum": [
+       "file",
+       "user"
+      ],
+      "title": "Source",
+      "type": "string"
+     }
+    },
+    "required": [
+     "session_id",
+     "slot",
+     "source"
+    ],
+    "title": "LockView",
+    "type": "object"
+   },
+   "ModeRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "mode": {
+      "enum": [
+       "fresh",
+       "repair"
+      ],
+      "title": "Mode",
+      "type": "string"
+     }
+    },
+    "required": [
+     "mode"
+    ],
+    "title": "ModeRequest",
+    "type": "object"
+   },
+   "OpAvailability": {
+    "additionalProperties": false,
+    "properties": {
+     "available": {
+      "title": "Available",
+      "type": "boolean"
+     },
+     "day": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Day",
+      "type": "string"
+     },
+     "op": {
+      "const": "availability_set",
+      "title": "Op",
+      "type": "string"
+     },
+     "period": {
+      "maximum": 24.0,
+      "minimum": 1.0,
+      "title": "Period",
+      "type": "integer"
+     },
+     "teacher_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Teacher Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "op",
+     "teacher_id",
+     "day",
+     "period",
+     "available"
+    ],
+    "title": "OpAvailability",
+    "type": "object"
+   },
+   "OpLock": {
+    "additionalProperties": false,
+    "properties": {
+     "op": {
+      "const": "lock",
+      "title": "Op",
+      "type": "string"
+     },
+     "session_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Session Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "op",
+     "session_id"
+    ],
+    "title": "OpLock",
+    "type": "object"
+   },
+   "OpOutageAdd": {
+    "additionalProperties": false,
+    "properties": {
+     "day": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Day",
+      "type": "string"
+     },
+     "op": {
+      "const": "outage_add",
+      "title": "Op",
+      "type": "string"
+     },
+     "periods": {
+      "items": {
+       "maximum": 24.0,
+       "minimum": 1.0,
+       "type": "integer"
+      },
+      "maxItems": 24,
+      "minItems": 1,
+      "title": "Periods",
+      "type": "array"
+     },
+     "room_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Room Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "op",
+     "room_id",
+     "day",
+     "periods"
+    ],
+    "title": "OpOutageAdd",
+    "type": "object"
+   },
+   "OpOutageReopen": {
+    "additionalProperties": false,
+    "properties": {
+     "cells": {
+      "items": {
+       "$ref": "#/components/schemas/CellDTO"
+      },
+      "maxItems": 2400,
+      "minItems": 1,
+      "title": "Cells",
+      "type": "array"
+     },
+     "op": {
+      "const": "outage_reopen",
+      "title": "Op",
+      "type": "string"
+     }
+    },
+    "required": [
+     "op",
+     "cells"
+    ],
+    "title": "OpOutageReopen",
+    "type": "object"
+   },
+   "OpReset": {
+    "additionalProperties": false,
+    "properties": {
+     "op": {
+      "const": "reset",
+      "title": "Op",
+      "type": "string"
+     }
+    },
+    "required": [
+     "op"
+    ],
+    "title": "OpReset",
+    "type": "object"
+   },
+   "OpSize": {
+    "additionalProperties": false,
+    "properties": {
+     "op": {
+      "const": "size_set",
+      "title": "Op",
+      "type": "string"
+     },
+     "session_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Session Id",
+      "type": "string"
+     },
+     "size": {
+      "maximum": 2147483647.0,
+      "minimum": 0.0,
+      "title": "Size",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "op",
+     "session_id",
+     "size"
+    ],
+    "title": "OpSize",
+    "type": "object"
+   },
+   "OpUnlock": {
+    "additionalProperties": false,
+    "properties": {
+     "op": {
+      "const": "unlock",
+      "title": "Op",
+      "type": "string"
+     },
+     "session_ids": {
+      "items": {
+       "maxLength": 128,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Session Ids",
+      "type": "array"
+     }
+    },
+    "required": [
+     "op",
+     "session_ids"
+    ],
+    "title": "OpUnlock",
+    "type": "object"
+   },
+   "OutageView": {
+    "additionalProperties": false,
+    "properties": {
+     "day": {
+      "title": "Day",
+      "type": "string"
+     },
+     "period": {
+      "title": "Period",
+      "type": "integer"
+     },
+     "room_id": {
+      "title": "Room Id",
+      "type": "string"
+     },
+     "source": {
+      "enum": [
+       "file",
+       "user"
+      ],
+      "title": "Source",
+      "type": "string"
+     }
+    },
+    "required": [
+     "room_id",
+     "day",
+     "period",
+     "source"
+    ],
+    "title": "OutageView",
+    "type": "object"
+   },
+   "Proof": {
+    "additionalProperties": false,
+    "properties": {
+     "feasibility": {
+      "enum": [
+       "validated",
+       "proven_unsat",
+       "undetermined"
+      ],
+      "title": "Feasibility",
+      "type": "string"
+     },
+     "numeric_exact": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Numeric Exact"
+     },
+     "optimality": {
+      "enum": [
+       "not_applicable",
+       "proven_exact",
+       "unconfirmed"
+      ],
+      "title": "Optimality",
+      "type": "string"
+     },
+     "search_complete": {
+      "title": "Search Complete",
+      "type": "boolean"
+     },
+     "timed_out": {
+      "title": "Timed Out",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "feasibility",
+     "optimality",
+     "search_complete",
+     "numeric_exact",
+     "timed_out"
+    ],
+    "title": "Proof",
+    "type": "object"
+   },
+   "Proposal": {
+    "additionalProperties": false,
+    "properties": {
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "diff": {
+      "$ref": "#/components/schemas/ProposalDiff"
+     },
+     "impact": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Impact"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "proposal_id": {
+      "title": "Proposal Id",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "FEASIBLE",
+       "UNSAT",
+       "TIMEOUT"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "verified": {
+      "title": "Verified",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "proposal_id",
+     "status",
+     "verified",
+     "diff",
+     "description",
+     "impact"
+    ],
+    "title": "Proposal",
+    "type": "object"
+   },
+   "ProposalDiff": {
+    "additionalProperties": false,
+    "properties": {
+     "open_availability": {
+      "items": {
+       "$ref": "#/components/schemas/TeacherCellDTO"
+      },
+      "title": "Open Availability",
+      "type": "array"
+     },
+     "open_room": {
+      "items": {
+       "$ref": "#/components/schemas/RoomCellDTO"
+      },
+      "title": "Open Room",
+      "type": "array"
+     },
+     "unlock": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Unlock",
+      "type": "array"
+     }
+    },
+    "required": [
+     "unlock",
+     "open_room",
+     "open_availability"
+    ],
+    "title": "ProposalDiff",
+    "type": "object"
+   },
+   "Quality": {
+    "additionalProperties": false,
+    "properties": {
+     "gaps": {
+      "title": "Gaps",
+      "type": "number"
+     },
+     "late": {
+      "title": "Late",
+      "type": "number"
+     },
+     "preference": {
+      "title": "Preference",
+      "type": "number"
+     },
+     "total": {
+      "title": "Total",
+      "type": "number"
+     }
+    },
+    "required": [
+     "late",
+     "gaps",
+     "preference",
+     "total"
+    ],
+    "title": "Quality",
+    "type": "object"
+   },
+   "Record": {
+    "additionalProperties": false,
+    "properties": {
+     "changed": {
+      "title": "Changed",
+      "type": "boolean"
+     },
+     "course_id": {
+      "title": "Course Id",
+      "type": "string"
+     },
+     "day": {
+      "title": "Day",
+      "type": "string"
+     },
+     "duration": {
+      "title": "Duration",
+      "type": "integer"
+     },
+     "group_id": {
+      "title": "Group Id",
+      "type": "string"
+     },
+     "locked": {
+      "title": "Locked",
+      "type": "boolean"
+     },
+     "room_id": {
+      "title": "Room Id",
+      "type": "string"
+     },
+     "session_id": {
+      "title": "Session Id",
+      "type": "string"
+     },
+     "start_period": {
+      "title": "Start Period",
+      "type": "integer"
+     },
+     "teacher_id": {
+      "title": "Teacher Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "session_id",
+     "course_id",
+     "teacher_id",
+     "group_id",
+     "day",
+     "start_period",
+     "duration",
+     "room_id",
+     "locked",
+     "changed"
+    ],
+    "title": "Record",
+    "type": "object"
+   },
+   "RepairJob": {
+    "additionalProperties": false,
+    "properties": {
+     "expected_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Expected Fingerprint",
+      "type": "string"
+     },
+     "kind": {
+      "const": "repair",
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "expected_fingerprint"
+    ],
+    "title": "RepairJob",
+    "type": "object"
+   },
+   "RepairSettings": {
+    "additionalProperties": false,
+    "properties": {
+     "costs": {
+      "$ref": "#/components/schemas/CostsDTO"
+     },
+     "limit": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "ge": 0,
+      "le": 60,
+      "title": "Limit"
+     }
+    },
+    "required": [
+     "limit",
+     "costs"
+    ],
+    "title": "RepairSettings",
+    "type": "object"
+   },
+   "ResultRef": {
+    "additionalProperties": false,
+    "properties": {
+     "result_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Result Id"
+     },
+     "state": {
+      "title": "State",
+      "type": "string"
+     }
+    },
+    "required": [
+     "result_id",
+     "state"
+    ],
+    "title": "ResultRef",
+    "type": "object"
+   },
+   "ResultView": {
+    "additionalProperties": false,
+    "properties": {
+     "changes": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ChangesView"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "costs": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CostsDTO"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "diagnosis": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DiagnosisView"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "elapsed": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Elapsed"
+     },
+     "formula_risk": {
+      "title": "Formula Risk",
+      "type": "boolean"
+     },
+     "improvement": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Improvement"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "mode": {
+      "enum": [
+       "fresh",
+       "repair"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "previous_utility": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Previous Utility"
+     },
+     "proof": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Proof"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "quality": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Quality"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "result_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Result Id"
+     },
+     "schedule": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ScheduleView"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "solver_status": {
+      "anyOf": [
+       {
+        "enum": [
+         "FEASIBLE",
+         "UNSAT",
+         "TIMEOUT"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Solver Status"
+     },
+     "stale_parts": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Stale Parts",
+      "type": "array"
+     },
+     "state": {
+      "title": "State",
+      "type": "string"
+     },
+     "suggestions": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SuggestionsView"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "mode",
+     "state",
+     "result_id",
+     "reference",
+     "stale_parts",
+     "solver_status",
+     "proof",
+     "elapsed",
+     "schedule",
+     "quality",
+     "improvement",
+     "previous_utility",
+     "changes",
+     "costs",
+     "formula_risk",
+     "diagnosis",
+     "suggestions"
+    ],
+    "title": "ResultView",
+    "type": "object"
+   },
+   "RoomCellDTO": {
+    "additionalProperties": false,
+    "properties": {
+     "day": {
+      "title": "Day",
+      "type": "string"
+     },
+     "period": {
+      "title": "Period",
+      "type": "integer"
+     },
+     "room_id": {
+      "title": "Room Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "room_id",
+     "day",
+     "period"
+    ],
+    "title": "RoomCellDTO",
+    "type": "object"
+   },
+   "SampleInfo": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "enum": [
+       "demo",
+       "repair_demo"
+      ],
+      "title": "Name",
+      "type": "string"
+     },
+     "task": {
+      "enum": [
+       "fresh",
+       "repair"
+      ],
+      "title": "Task",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "task"
+    ],
+    "title": "SampleInfo",
+    "type": "object"
+   },
+   "SampleRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "enum": [
+       "demo",
+       "repair_demo"
+      ],
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "SampleRequest",
+    "type": "object"
+   },
+   "SamplesView": {
+    "additionalProperties": false,
+    "properties": {
+     "samples": {
+      "items": {
+       "$ref": "#/components/schemas/SampleInfo"
+      },
+      "title": "Samples",
+      "type": "array"
+     }
+    },
+    "required": [
+     "samples"
+    ],
+    "title": "SamplesView",
+    "type": "object"
+   },
+   "ScheduleView": {
+    "additionalProperties": false,
+    "properties": {
+     "days": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Days",
+      "type": "array"
+     },
+     "periods_per_day": {
+      "title": "Periods Per Day",
+      "type": "integer"
+     },
+     "previous_records": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/Record"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Previous Records"
+     },
+     "records": {
+      "items": {
+       "$ref": "#/components/schemas/Record"
+      },
+      "title": "Records",
+      "type": "array"
+     }
+    },
+    "required": [
+     "days",
+     "periods_per_day",
+     "records",
+     "previous_records"
+    ],
+    "title": "ScheduleView",
+    "type": "object"
+   },
+   "SettingsDTO": {
+    "additionalProperties": false,
+    "properties": {
+     "fresh": {
+      "$ref": "#/components/schemas/FreshSettings"
+     },
+     "repair": {
+      "$ref": "#/components/schemas/RepairSettings"
+     },
+     "weights": {
+      "$ref": "#/components/schemas/WeightsDTO"
+     }
+    },
+    "required": [
+     "weights",
+     "fresh",
+     "repair"
+    ],
+    "title": "SettingsDTO",
+    "type": "object"
+   },
+   "SizeEdit": {
+    "additionalProperties": false,
+    "properties": {
+     "after": {
+      "title": "After",
+      "type": "integer"
+     },
+     "before": {
+      "title": "Before",
+      "type": "integer"
+     },
+     "fits": {
+      "title": "Fits",
+      "type": "boolean"
+     },
+     "session_id": {
+      "title": "Session Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "session_id",
+     "before",
+     "after",
+     "fits"
+    ],
+    "title": "SizeEdit",
+    "type": "object"
+   },
+   "SlotDTO": {
+    "additionalProperties": false,
+    "properties": {
+     "day": {
+      "title": "Day",
+      "type": "string"
+     },
+     "room_id": {
+      "title": "Room Id",
+      "type": "string"
+     },
+     "start_period": {
+      "title": "Start Period",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "day",
+     "start_period",
+     "room_id"
+    ],
+    "title": "SlotDTO",
+    "type": "object"
+   },
+   "SolveJob": {
+    "additionalProperties": false,
+    "properties": {
+     "expected_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Expected Fingerprint",
+      "type": "string"
+     },
+     "kind": {
+      "const": "solve",
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "expected_fingerprint"
+    ],
+    "title": "SolveJob",
+    "type": "object"
+   },
+   "SuggestJob": {
+    "additionalProperties": false,
+    "properties": {
+     "expected_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Expected Fingerprint",
+      "type": "string"
+     },
+     "kind": {
+      "const": "suggest",
+      "title": "Kind",
+      "type": "string"
+     },
+     "mode": {
+      "enum": [
+       "fresh",
+       "repair"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "result_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Result Id",
+      "type": "string"
+     },
+     "suggest": {
+      "$ref": "#/components/schemas/SuggestOptions"
+     }
+    },
+    "required": [
+     "kind",
+     "mode",
+     "expected_fingerprint",
+     "result_id",
+     "suggest"
+    ],
+    "title": "SuggestJob",
+    "type": "object"
+   },
+   "SuggestOptions": {
+    "additionalProperties": false,
+    "properties": {
+     "allowed": {
+      "items": {
+       "enum": [
+        "unlock",
+        "open_room",
+        "open_availability"
+       ],
+       "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "title": "Allowed",
+      "type": "array"
+     },
+     "max_trials": {
+      "maximum": 50.0,
+      "minimum": 1.0,
+      "title": "Max Trials",
+      "type": "integer"
+     },
+     "time_limit": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "ge": 0,
+      "le": 30,
+      "title": "Time Limit"
+     }
+    },
+    "required": [
+     "allowed",
+     "max_trials",
+     "time_limit"
+    ],
+    "title": "SuggestOptions",
+    "type": "object"
+   },
+   "SuggestionsView": {
+    "additionalProperties": false,
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/Proposal"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Id"
+     },
+     "status": {
+      "enum": [
+       "not_requested",
+       "running",
+       "done",
+       "failed",
+       "cancelled"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "job_id",
+     "items"
+    ],
+    "title": "SuggestionsView",
+    "type": "object"
+   },
+   "Summary": {
+    "additionalProperties": false,
+    "properties": {
+     "days": {
+      "title": "Days",
+      "type": "integer"
+     },
+     "groups": {
+      "title": "Groups",
+      "type": "integer"
+     },
+     "periods": {
+      "title": "Periods",
+      "type": "integer"
+     },
+     "rooms": {
+      "title": "Rooms",
+      "type": "integer"
+     },
+     "sessions": {
+      "title": "Sessions",
+      "type": "integer"
+     },
+     "teachers": {
+      "title": "Teachers",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "sessions",
+     "rooms",
+     "teachers",
+     "groups",
+     "days",
+     "periods"
+    ],
+    "title": "Summary",
+    "type": "object"
+   },
+   "TableView": {
+    "additionalProperties": false,
+    "properties": {
+     "columns": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Columns",
+      "type": "array"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "limit": {
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "title": "Offset",
+      "type": "integer"
+     },
+     "rows": {
+      "items": {
+       "items": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "type": "array"
+      },
+      "title": "Rows",
+      "type": "array"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "kind",
+     "columns",
+     "rows",
+     "total",
+     "offset",
+     "limit"
+    ],
+    "title": "TableView",
+    "type": "object"
+   },
+   "TeacherCellDTO": {
+    "additionalProperties": false,
+    "properties": {
+     "day": {
+      "title": "Day",
+      "type": "string"
+     },
+     "period": {
+      "title": "Period",
+      "type": "integer"
+     },
+     "teacher_id": {
+      "title": "Teacher Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "teacher_id",
+     "day",
+     "period"
+    ],
+    "title": "TeacherCellDTO",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   },
+   "WeightsDTO": {
+    "additionalProperties": false,
+    "properties": {
+     "late_periods": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "ge": 0,
+      "le": 100,
+      "title": "Late Periods"
+     },
+     "preference_penalty": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "ge": 0,
+      "le": 100,
+      "title": "Preference Penalty"
+     },
+     "student_gaps": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "ge": 0,
+      "le": 100,
+      "title": "Student Gaps"
+     }
+    },
+    "required": [
+     "late_periods",
+     "student_gaps",
+     "preference_penalty"
+    ],
+    "title": "WeightsDTO",
+    "type": "object"
+   },
+   "WorkspaceView": {
+    "additionalProperties": false,
+    "properties": {
+     "active_job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Active Job Id"
+     },
+     "baseline": {
+      "$ref": "#/components/schemas/BaselineView"
+     },
+     "data": {
+      "$ref": "#/components/schemas/DataView"
+     },
+     "edits": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EditsView"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "expires_at": {
+      "title": "Expires At",
+      "type": "string"
+     },
+     "fingerprints": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "title": "Fingerprints",
+      "type": "object"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "mode": {
+      "enum": [
+       "fresh",
+       "repair"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "reset_notice": {
+      "title": "Reset Notice",
+      "type": "boolean"
+     },
+     "results": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/ResultRef"
+      },
+      "title": "Results",
+      "type": "object"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "server_epoch": {
+      "title": "Server Epoch",
+      "type": "string"
+     },
+     "settings": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SettingsDTO"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "source": {
+      "anyOf": [
+       {
+        "enum": [
+         "demo",
+         "repair_demo",
+         "upload"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "server_epoch",
+     "revision",
+     "mode",
+     "source",
+     "status",
+     "data",
+     "settings",
+     "edits",
+     "baseline",
+     "fingerprints",
+     "active_job_id",
+     "results",
+     "reset_notice",
+     "expires_at"
+    ],
+    "title": "WorkspaceView",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "Timetable API",
+  "version": "2.0.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/health": {
+   "get": {
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health"
+   }
+  },
+  "/api/jobs/{job_id}": {
+   "get": {
+    "operationId": "get_job_api_jobs__job_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "job_id",
+      "required": true,
+      "schema": {
+       "title": "Job Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Job"
+   }
+  },
+  "/api/jobs/{job_id}/cancel": {
+   "post": {
+    "operationId": "cancel_job_api_jobs__job_id__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "job_id",
+      "required": true,
+      "schema": {
+       "title": "Job Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel Job"
+   }
+  },
+  "/api/samples": {
+   "get": {
+    "operationId": "samples_api_samples_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SamplesView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Samples"
+   }
+  },
+  "/api/samples/templates.zip": {
+   "get": {
+    "operationId": "templates_api_samples_templates_zip_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Templates"
+   }
+  },
+  "/api/workspace": {
+   "delete": {
+    "operationId": "delete_workspace_api_workspace_delete",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Workspace"
+   },
+   "get": {
+    "operationId": "get_workspace_api_workspace_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Workspace"
+   }
+  },
+  "/api/workspace/baseline": {
+   "delete": {
+    "operationId": "delete_baseline_api_workspace_baseline_delete",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Baseline"
+   },
+   "get": {
+    "operationId": "get_baseline_api_workspace_baseline_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BaselineView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Baseline"
+   },
+   "put": {
+    "operationId": "put_baseline_api_workspace_baseline_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BaselineRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Baseline"
+   }
+  },
+  "/api/workspace/baseline/upload": {
+   "post": {
+    "operationId": "upload_baseline_api_workspace_baseline_upload_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_baseline_api_workspace_baseline_upload_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Upload Baseline"
+   }
+  },
+  "/api/workspace/data/files": {
+   "delete": {
+    "operationId": "clear_files_api_workspace_data_files_delete",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Clear Files"
+   },
+   "post": {
+    "operationId": "upload_api_workspace_data_files_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_api_workspace_data_files_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Upload"
+   }
+  },
+  "/api/workspace/data/files/{name}": {
+   "delete": {
+    "operationId": "remove_file_api_workspace_data_files__name__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "name",
+      "required": true,
+      "schema": {
+       "title": "Name",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Remove File"
+   }
+  },
+  "/api/workspace/data/sample": {
+   "post": {
+    "operationId": "use_sample_api_workspace_data_sample_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SampleRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Use Sample"
+   }
+  },
+  "/api/workspace/data/tables/{kind}": {
+   "get": {
+    "operationId": "data_table_api_workspace_data_tables__kind__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "kind",
+      "required": true,
+      "schema": {
+       "title": "Kind",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "default": "",
+       "maxLength": 128,
+       "title": "Q",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "maximum": 10000000,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "effective",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Effective",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TableView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Data Table"
+   }
+  },
+  "/api/workspace/edits": {
+   "patch": {
+    "operationId": "patch_edits_api_workspace_edits_patch",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EditsRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Patch Edits"
+   }
+  },
+  "/api/workspace/jobs": {
+   "post": {
+    "operationId": "create_job_api_workspace_jobs_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     },
+     {
+      "in": "header",
+      "name": "idempotency-key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "discriminator": {
+         "mapping": {
+          "diagnose": "#/components/schemas/DiagnoseJob",
+          "repair": "#/components/schemas/RepairJob",
+          "solve": "#/components/schemas/SolveJob",
+          "suggest": "#/components/schemas/SuggestJob"
+         },
+         "propertyName": "kind"
+        },
+        "oneOf": [
+         {
+          "$ref": "#/components/schemas/SolveJob"
+         },
+         {
+          "$ref": "#/components/schemas/RepairJob"
+         },
+         {
+          "$ref": "#/components/schemas/SuggestJob"
+         },
+         {
+          "$ref": "#/components/schemas/DiagnoseJob"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Job"
+   }
+  },
+  "/api/workspace/mode": {
+   "put": {
+    "operationId": "put_mode_api_workspace_mode_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ModeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Mode"
+   }
+  },
+  "/api/workspace/results/{mode}": {
+   "get": {
+    "operationId": "get_result_api_workspace_results__mode__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "mode",
+      "required": true,
+      "schema": {
+       "title": "Mode",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResultView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Result"
+   }
+  },
+  "/api/workspace/results/{mode}/adopt-baseline": {
+   "post": {
+    "operationId": "adopt_api_workspace_results__mode__adopt_baseline_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "mode",
+      "required": true,
+      "schema": {
+       "title": "Mode",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Adopt"
+   }
+  },
+  "/api/workspace/results/{mode}/explain": {
+   "post": {
+    "operationId": "explain_api_workspace_results__mode__explain_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "mode",
+      "required": true,
+      "schema": {
+       "title": "Mode",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExplainRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExplainView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Explain"
+   }
+  },
+  "/api/workspace/results/{mode}/export/{name}": {
+   "get": {
+    "operationId": "export_api_workspace_results__mode__export__name__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "mode",
+      "required": true,
+      "schema": {
+       "title": "Mode",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "name",
+      "required": true,
+      "schema": {
+       "title": "Name",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "confirm_formula",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Confirm Formula",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Export"
+   }
+  },
+  "/api/workspace/results/{mode}/suggestions/{proposal_id}/apply": {
+   "post": {
+    "operationId": "apply_suggestion_api_workspace_results__mode__suggestions__proposal_id__apply_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "mode",
+      "required": true,
+      "schema": {
+       "title": "Mode",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "proposal_id",
+      "required": true,
+      "schema": {
+       "title": "Proposal Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ApplyRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Apply Suggestion"
+   }
+  },
+  "/api/workspace/settings": {
+   "put": {
+    "operationId": "put_settings_api_workspace_settings_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-Workspace-Token",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Workspace-Token"
+      }
+     },
+     {
+      "in": "header",
+      "name": "if-match",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "If-Match"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SettingsDTO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorkspaceView"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Settings"
+   }
+  },
+  "/api/workspaces": {
+   "post": {
+    "operationId": "create_workspace_api_workspaces_post",
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CreatedWorkspace"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Create Workspace"
+   }
+  }
+ }
+}

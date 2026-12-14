@@ -1,0 +1,37 @@
+{
+  "origin": "GENERATED",
+  "source": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\data-collected\\02-generated-harder-data\\suite-v1\\repair_L1_s3161",
+  "source_case": {
+    "case": "repair_L1_s3161",
+    "family": "repair",
+    "level": 1,
+    "seed": 3161,
+    "expected": "FEASIBLE_WITNESS",
+    "sessions": 24,
+    "rooms": 3,
+    "witness": "witness.csv",
+    "utilization": 0.6666666666666666,
+    "availability_probability_before_planting": 0.7,
+    "teacher_pool": 6,
+    "large_room_demand_sessions": 4,
+    "incident_targets": 1,
+    "sha256": {
+      "before/availability.csv": "36600f02843e969deb232f2117e622edcfc09b0f1d4e2d78f1abc15c34703488",
+      "before/config.json": "ff71ac591ad9ba76f1b741061e9bd36c8425908aee5eda453913c97e34272c6f",
+      "before/locked_sessions.csv": "549a54821e285ddb9d5adfbfddbe0885f2f7c8d6c0bcd5f88da48721dfa2e111",
+      "before/room_unavailability.csv": "aea77104da858264f4ded84a066be6f0edbe1233e9f82019d12853437ee7f4f6",
+      "before/rooms.csv": "ff1dd681ff4691b7011e5d0f3cf4a35b3409a4fe92403be3d0ecf390db85dd2a",
+      "before/sessions.csv": "78110fd390bcefff1c893a605f524195392fff6283554f93b63c832bc84efc78",
+      "incidents.json": "61099c3f06535f9c64f6803411e1486a5d1bbc01a480f5f8e70889efda792cdb",
+      "input/availability.csv": "7f419e56d5aa70602dabf59588e18ec6513f0a0ad84dfb3545485db145110463",
+      "input/config.json": "ff71ac591ad9ba76f1b741061e9bd36c8425908aee5eda453913c97e34272c6f",
+      "input/locked_sessions.csv": "3a3b6e290d493b169bf3443f4f09855e738cc793a1b58fc8091468acc87f4cf1",
+      "input/room_unavailability.csv": "c70867f1f6080bfebd81dd8848ef026b515c68443ea68cb9c58253a86bf6bb55",
+      "input/rooms.csv": "ff1dd681ff4691b7011e5d0f3cf4a35b3409a4fe92403be3d0ecf390db85dd2a",
+      "input/sessions.csv": "1ebf4f97cae391a6d5795c799709e96d088da3c0dc245ae6d8fd1b5c6b62d072",
+      "previous.csv": "1cf72c59b4b3094c58f535f741e85c2ae9051996fc5861ec7608be99ed7e353e",
+      "witness.csv": "f8f55cce5ea1833b0ce806b833b0eefdd96d6ba69765d0be0a5378856d84c2a3"
+    }
+  },
+  "rule": "Unmodified snapshot; input excludes witnesses and previous schedule. Not official university data."
+}

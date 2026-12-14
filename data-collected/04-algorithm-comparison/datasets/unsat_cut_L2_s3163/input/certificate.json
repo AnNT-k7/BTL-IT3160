@@ -1,0 +1,7 @@
+{
+  "kind": "room_time_cut",
+  "room_type": "special",
+  "required_periods": 18,
+  "available_room_periods": 16,
+  "explanation": "Mỗi buổi cần phòng special; tổng số tiết cần lớn hơn toàn bộ phòng-tiết của loại này."
+}

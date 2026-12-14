@@ -1,0 +1,13 @@
+teacher_id,day,period,available
+SYN:T0,T2,1,True
+SYN:T0,T2,2,True
+SYN:T0,T2,3,True
+SYN:T0,T2,4,True
+SYN:T4,T2,1,True
+SYN:T4,T2,2,True
+SYN:T4,T2,3,False
+SYN:T4,T2,4,False
+SYN:T5,T2,1,True
+SYN:T5,T2,2,True
+SYN:T5,T2,3,True
+SYN:T5,T2,4,True

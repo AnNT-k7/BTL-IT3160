@@ -1,0 +1,4 @@
+session_id,day,start_period,room_id
+SYN:S000,T2,1,SYN:R0
+SYN:S001,T2,3,SYN:R0
+SYN:S002,T2,3,SYN:R1

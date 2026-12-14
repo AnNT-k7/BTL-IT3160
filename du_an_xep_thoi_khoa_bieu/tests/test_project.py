@@ -1,3 +1,5 @@
+
+from data_paths import DATA_ROOT
 import unittest
 import subprocess
 import sys
@@ -13,7 +15,7 @@ from timetable_ai.core import (
 )
 
 
-DATA = Path(__file__).resolve().parents[1] / 'data'
+DATA = (DATA_ROOT / '03-application-data')
 
 
 class TimetableTests(unittest.TestCase):
@@ -146,10 +148,10 @@ class TimetableTests(unittest.TestCase):
             export_csv(altered, assignment)
 
     def test_cli_non_solution_exit_codes(self):
-        root = DATA.parent
-        unsat = subprocess.run([sys.executable, '-m', 'timetable_ai', 'solve', '--data', 'data/unsat'],
+        root = Path(__file__).resolve().parents[1]
+        unsat = subprocess.run([sys.executable, '-m', 'timetable_ai', 'solve', '--data', str(DATA_ROOT / '03-application-data/unsat')],
                                cwd=root, capture_output=True, text=True)
-        timeout = subprocess.run([sys.executable, '-m', 'timetable_ai', 'solve', '--data', 'data/demo',
+        timeout = subprocess.run([sys.executable, '-m', 'timetable_ai', 'solve', '--data', str(DATA_ROOT / '03-application-data/demo'),
                                   '--time-limit', '0'], cwd=root, capture_output=True, text=True)
         self.assertEqual(unsat.returncode, 3)
         self.assertEqual(timeout.returncode, 4)
