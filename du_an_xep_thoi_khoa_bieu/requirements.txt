@@ -1,4 +1,0 @@
-streamlit==1.66.0
-reportlab==4.5.1
-markdown==3.11.1
-weasyprint==70.0

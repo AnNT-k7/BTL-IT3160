@@ -1,8 +1,6 @@
 __pycache__/
 *.py[cod]
 .venv/
-.streamlit/
-.pytest_cache/
 schedule.csv
 *.log
 .DS_Store
