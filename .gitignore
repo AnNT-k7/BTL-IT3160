@@ -6,7 +6,7 @@ schedule.csv
 *.log
 .DS_Store
 cpp/bin/
-results/
+/results/
 data/cb_ctt/raw/
 data/cb_ctt/processed/
 data/cb_ctt/bks/
