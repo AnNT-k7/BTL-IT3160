@@ -1,0 +1,4 @@
+instance,algorithm,seed,time_limit_s,threads,status,feasible,hard,lectures,conflicts,availability,room_occupancy,soft,room_capacity,min_working_days,curriculum_compactness,room_stability,runtime_s,time_to_best_s,lower_bound,has_timetable,skipped_entries,courses,lectures_required,rooms,periods,curricula,info
+comp02,cpsat,0,120.0,4,FEASIBLE,True,0,0,0,0,0,99,0,15,74,10,122.368,119.307,-82.0,True,0,82,283,16,25,70,"{""variables"":28033,""constraints"":30608,""build_seconds"":1.66,""solutions"":134,""model_objective"":99.0}"
+comp07,cpsat,0,120.0,4,FEASIBLE,True,0,0,0,0,0,268,32,65,108,63,120.636,119.729,-131.0,True,0,131,434,20,25,77,"{""variables"":57412,""constraints"":60504,""build_seconds"":2.97,""solutions"":179,""model_objective"":268.0}"
+comp12,cpsat,0,120.0,4,FEASIBLE,True,0,0,0,0,0,557,0,305,248,4,120.304,110.717,-50.0,True,0,88,218,11,36,150,"{""variables"":25717,""constraints"":31664,""build_seconds"":1.98,""solutions"":82,""model_objective"":557.0}"

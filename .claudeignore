@@ -1,0 +1,4 @@
+﻿.venv/
+data-collected/
+*.ctt
+__pycache__/

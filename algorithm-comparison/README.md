@@ -8,6 +8,7 @@ Module sử dụng mô hình dữ liệu và bộ kiểm tra của `../du_an_xep
 - `experiments/`: tạo manifest, chạy benchmark trong tiến trình riêng và tổng hợp.
 - `tests/`: kiểm thử thuật toán.
 - `verification/`, `diagnostics/`: mã kiểm tra và phân tích; các script kiểm toán lịch sử cần kết quả đo tương ứng, không đi kèm repo.
+- `cbctt/`: benchmark riêng trên bộ chuẩn ITC-2007 CB-CTT (comp01–comp21) với CP-SAT, LNS, Tabu Search, dom/wdeg và MILP; cần thêm OR-Tools và HiGHS. Xem [cbctt/README.md](cbctt/README.md) và [BENCHMARK_REPORT.md](../BENCHMARK_REPORT.md).
 
 Module dùng thư viện chuẩn Python. Từ thư mục `algorithm-comparison`:
 

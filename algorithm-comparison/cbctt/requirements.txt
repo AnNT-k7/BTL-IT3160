@@ -1,0 +1,5 @@
+# Solvers for the CB-CTT benchmark (algorithm-comparison/cbctt) only.
+# The web application and the other comparison modules do not need them.
+ortools==9.15.6755
+highspy==1.16.1
+numpy==2.4.6

@@ -2,7 +2,7 @@
 
 Dự án môn Nhập môn trí tuệ nhân tạo: xếp thời khóa biểu học phần theo mô hình bài toán thỏa mãn ràng buộc (CSP), với giao diện React và API FastAPI.
 
-Ứng dụng hỗ trợ tạo lịch mới, sửa lịch sau sự cố, khóa các buổi cần giữ nguyên, kiểm tra xung đột và xuất lịch CSV. Bộ giải gồm quay lui cơ bản và quay lui kết hợp MRV, degree heuristic, forward checking; có tìm kiếm cục bộ để giảm điểm phạt. Module riêng so sánh BFS, DFS, UCS, A* và Greedy với phương pháp của dự án.
+Ứng dụng hỗ trợ tạo lịch mới, sửa lịch sau sự cố, khóa các buổi cần giữ nguyên, kiểm tra xung đột và xuất lịch CSV. Bộ giải gồm quay lui cơ bản và quay lui kết hợp MRV, degree heuristic, forward checking; có tìm kiếm cục bộ để giảm điểm phạt. Module riêng so sánh BFS, DFS, UCS, A* và Greedy với phương pháp của dự án. Module `algorithm-comparison/cbctt` đo CP-SAT, LNS, Tabu Search, dom/wdeg và MILP trên bộ chuẩn ITC-2007 CB-CTT; kết quả trong [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md).
 
 ## Yêu cầu
 
