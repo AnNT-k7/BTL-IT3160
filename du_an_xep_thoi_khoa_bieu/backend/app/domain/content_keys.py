@@ -13,7 +13,7 @@ CONTENT_FILES = {
     'input.vi.toml': ('app', 'start', 'task', 'data', 'previous', 'settings', 'run', 'empty', 'error.input', 'privacy',
                       'nav', 'screen.data', 'screen.setup', 'screen.flow',
                       # React/FastAPI migration namespaces
-                      'api.error', 'web.data', 'web.setup', 'web.workspace', 'web.editor'),
+                      'api.error', 'web.data', 'web.setup', 'web.workspace', 'web.editor', 'ud2'),
     'results.vi.toml': ('outcome', 'metric', 'result', 'view', 'change', 'incident', 'suggest', 'explain', 'export',
                         'error.system', 'limits', 'screen.results', 'screen.repair',
                         # React/FastAPI migration namespaces
@@ -24,6 +24,10 @@ STATES = ('NO_DATA', 'INPUT_INVALID', 'NOT_RUN', 'STALE', 'FEASIBLE_LOCAL', 'FEA
           'FEASIBLE_INCUMBENT', 'UNSAT', 'TIMEOUT', 'SYSTEM_ERROR', 'INVALID_RESULT')
 
 REQUIRED = {
+    'ud2.title': (), 'ud2.upload': (), 'ud2.help': (), 'ud2.fixed': (),
+    'ud2.capacity': (), 'ud2.stability': (), 'ud2.days': (), 'ud2.isolated': (),
+    'ud2.cap': (), 'ud2.invalid': (),
+    'ud2.report': ('capacity', 'stability', 'days', 'isolated', 'total'),
     # input.vi.toml
     'app.title': (), 'app.subtitle': (), 'app.provenance': (), 'start.help': (), 'start.workflow': (),
     'task.label': (), 'task.fresh': (), 'task.repair': (), 'task.fresh.help': (), 'task.repair.help': (),

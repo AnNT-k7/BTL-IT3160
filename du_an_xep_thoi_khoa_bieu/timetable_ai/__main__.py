@@ -28,6 +28,10 @@ def main():
     args = parser.parse_args()
     try:
         problem = load_directory(args.data)
+        if problem.formulation == 'ud2':
+            sys.setrecursionlimit(max(sys.getrecursionlimit(), len(problem.sessions) + 256))
+        if problem.formulation == 'ud2' and args.command == 'repair':
+            raise InputError('CB-CTT/UD2 hiện hỗ trợ xếp lịch mới; sửa lịch dùng chế độ CSV.')
         if args.command == 'repair':
             previous = import_csv(Path(args.previous).read_text(encoding='utf-8-sig'))
             result = repair_schedule(problem, previous, args.time_limit)
@@ -57,6 +61,9 @@ def main():
             if args.command == 'solve':
                 exit_status = {'FEASIBLE': 0, 'UNSAT': 3, 'TIMEOUT': 4}[result['status']]
             errors = validate_schedule(problem, result['assignment']) if result['assignment'] else []
+            if problem.formulation == 'ud2' and result['assignment']:
+                from .cbctt import independent_check
+                independent_check(problem, result['assignment'])
             row = {'solver': solver, 'status': result['status'], 'elapsed_seconds': round(result['elapsed_seconds'], 6),
                    'nodes': result['nodes'], 'backtracks': result['backtracks'], 'pruned': result['pruned'],
                    'hard_violations': len(errors) if result['assignment'] else '',
@@ -65,7 +72,12 @@ def main():
             print(row)
             if args.command == 'solve' and result['assignment']:
                 content = export_csv(problem, result['assignment'])
+                if problem.formulation == 'ud2':
+                    from .cbctt import export_sol
+                    if args.output and Path(args.output).suffix.lower() == '.sol':
+                        content = export_sol(problem, result['assignment'])
                 if args.output:
+                    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
                     Path(args.output).write_text(content, encoding='utf-8')
                 else:
                     print(content, end='')

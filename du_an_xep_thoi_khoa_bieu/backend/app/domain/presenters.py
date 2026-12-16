@@ -86,8 +86,12 @@ def plain_message(message):
 def quality(problem, score_parts):
     if not score_parts:
         return None
-    return {'late': score_parts['late_periods'], 'gaps': score_parts['student_gaps'],
-            'preference': score_parts['preference_penalty'], 'total': score_parts['total']}
+    result = {'late': score_parts['late_periods'], 'gaps': score_parts['student_gaps'],
+              'preference': score_parts['preference_penalty'], 'total': score_parts['total']}
+    if problem.formulation == 'ud2':
+        result.update(formulation='ud2', **{k: score_parts[k] for k in
+                      ('room_capacity', 'room_stability', 'min_working_days', 'isolated_lectures')})
+    return result
 
 
 def change_counts(changes):
@@ -128,7 +132,8 @@ def schedule_records(problem, assignment, locked=(), changed=()):
             marks.append(t('view.changed_mark'))
         records.append({'session': sid, 'course': session.course_id, 'day': slot.day, 'period': slot.period,
                         'duration': session.duration, 'room': slot.room_id, 'teacher': session.teacher_id,
-                        'group': session.group_id, 'marks': ' '.join(marks)})
+                        'group': ', '.join(session.curriculum_ids) if problem.formulation == 'ud2' else session.group_id,
+                        'marks': ' '.join(marks)})
     return records
 
 
@@ -182,8 +187,13 @@ def user_report(*, task, source, state, quality_values, counts, elapsed, session
              t('export.report.outcome', title=texts['title']), t('export.report.meaning', meaning=texts['meaning']),
              t('export.report.sessions', count=sessions)]
     if quality_values:
-        lines.append(t('export.report.quality', late=number(quality_values['late']), gaps=number(quality_values['gaps']),
-                       preference=number(quality_values['preference'])))
+        if quality_values.get('formulation') == 'ud2':
+            lines.append(t('ud2.report', capacity=number(quality_values['room_capacity']),
+                           stability=number(quality_values['room_stability']), days=number(quality_values['min_working_days']),
+                           isolated=number(quality_values['isolated_lectures']), total=number(quality_values['total'])))
+        else:
+            lines.append(t('export.report.quality', late=number(quality_values['late']), gaps=number(quality_values['gaps']),
+                           preference=number(quality_values['preference'])))
     if counts:
         lines.append(t('export.report.changes', kept=counts['kept'], moved=counts['moved'], cost=number(counts['cost']),
                        added=counts['added'], removed=counts['removed']))

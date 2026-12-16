@@ -22,7 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 DEFAULT_CONFIGS = ['bfs', 'dfs', 'ucs', 'astar_zero', 'astar_informed', 'greedy_informed',
-                   'current_feasibility', 'current_with_local_improvement', 'current_repair']
+                   'current_feasibility', 'current_with_local_improvement', 'current_repair',
+                   'generate_and_test', 'csp_mrv_fc', 'csp_mrv_fc_lcv', 'csp_mac', 'csp_mac_lcv',
+                   'hill_climbing', 'simulated_annealing', 'local_beam', 'genetic_algorithm', 'min_conflicts']
 
 
 def main(argv=None) -> int:
@@ -39,6 +41,7 @@ def main(argv=None) -> int:
     parser.add_argument('--time-limit', type=float, required=True)
     parser.add_argument('--memory-limit-mb', type=float)
     parser.add_argument('--repeats', type=int, default=1)
+    parser.add_argument('--seed', type=int, default=0)
     args = parser.parse_args(argv)
 
     catalog = json.loads((ROOT / args.catalog).read_text(encoding='utf-8'))
@@ -67,7 +70,7 @@ def main(argv=None) -> int:
         'select': {'keys': [[e['instance_id'], e['task_type']] for e in chosen]},
         'configurations': args.configs, 'time_limit': args.time_limit,
         'memory_limit_mb': args.memory_limit_mb, 'repeats': args.repeats, 'rotate_order_by_repeat': True,
-        'options': {},
+        'options': {}, 'seed': args.seed,
     }
     out = Path(args.output)
     if out.exists():

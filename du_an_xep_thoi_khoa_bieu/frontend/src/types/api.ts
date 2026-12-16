@@ -9,6 +9,7 @@ export interface Summary { sessions: number; rooms: number; teachers: number; gr
 export interface Dims { days: string[]; periods_per_day: number; room_ids: string[]; teacher_ids: string[]; session_ids: string[] }
 
 export interface DataView {
+  formulation?: 'legacy' | 'ud2';
   status: 'NO_DATA' | 'INPUT_INVALID' | 'READY';
   reason: string | null;
   issues: Issue[];
@@ -95,6 +96,7 @@ export interface Job {
 }
 
 export interface RecordRow {
+  curriculum_ids?: string[];
   session_id: string; course_id: string; teacher_id: string; group_id: string;
   day: string; start_period: number; duration: number; room_id: string; locked: boolean; changed: boolean;
 }
@@ -125,7 +127,8 @@ export interface ResultView {
   proof: { feasibility: string; optimality: string; search_complete: boolean; numeric_exact: boolean | null; timed_out: boolean } | null;
   elapsed: number | null;
   schedule: { days: string[]; periods_per_day: number; records: RecordRow[]; previous_records: RecordRow[] | null } | null;
-  quality: { late: number; gaps: number; preference: number; total: number } | null;
+  quality: { late: number; gaps: number; preference: number; total: number; formulation?: 'legacy' | 'ud2';
+    room_capacity?: number | null; room_stability?: number | null; min_working_days?: number | null; isolated_lectures?: number | null } | null;
   improvement: { before: number; after: number } | null;
   previous_utility: number | null;
   changes: { counts: { kept: number; moved: number; cost: number; added: number; removed: number }; rows: ChangeRow[] } | null;

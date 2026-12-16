@@ -112,7 +112,7 @@ def run_current(problem, name, task_type, previous, time_limit, memory_limit_mb,
             'attempted_assignments': core['value_attempts'], 'accepted_assignments': core['accepted_assignments'],
             'constraint_checks': core['constraint_checks'], 'backtracks': core['backtracks'],
             'core_pruned_values': core['pruned'], 'core_elapsed_seconds': core['elapsed_seconds'],
-            'time_to_first_solution': core_elapsed if found else None,
+            'time_to_first_solution': core.get('time_to_first_solution', core_elapsed) if found else None,
         })
         if task_type == 'repair':
             result['notes'] = 'fresh solver run on repair input; previous used only for evaluation'

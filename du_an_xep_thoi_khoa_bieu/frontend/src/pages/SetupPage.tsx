@@ -106,7 +106,7 @@ export function SettingsAndRun({ before }: { before?: ReactNode }) {
           ) : null}
         </div>
 
-        <details className="advanced">
+        {workspace.data.formulation === 'ud2' ? <p>{t('ud2.fixed')}</p> : <details className="advanced">
           <summary>{t(mode === 'fresh' ? 'screen.setup.advanced' : 'screen.repair.advanced')}</summary>
           {workspace.data.clamped?.weights ? <p className="warning">{t('settings.weights.clamped', { maximum: 100 })}</p> : null}
           {mode === 'repair' ? (
@@ -132,7 +132,7 @@ export function SettingsAndRun({ before }: { before?: ReactNode }) {
             <NumberField label={t('settings.weight.preference')} value={draft.weights.preference_penalty} min={0} max={100}
               onChange={(v) => update((c) => { c.weights.preference_penalty = v; })} />
           </div>
-        </details>
+        </details>}
 
         <p className="muted small">{t('web.setup.time_range')}</p>
         <div className="row wrap">
@@ -142,7 +142,7 @@ export function SettingsAndRun({ before }: { before?: ReactNode }) {
         </fieldset>
       </section>
 
-      {mode === 'fresh' ? (
+      {mode === 'fresh' && workspace.data.formulation !== 'ud2' ? (
         <details className="card conditions-card" open={editorPending || undefined}>
           <summary><strong>{t('screen.setup.conditions')}</strong><span className="muted small">{t('screen.flow.optional')}</span></summary>
           <p className="muted small">{t('settings.hard.help')}</p>

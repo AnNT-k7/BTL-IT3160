@@ -20,20 +20,21 @@ from __future__ import annotations
 
 import json
 
-STATUSES = ('OPTIMAL', 'FEASIBLE', 'UNSAT', 'TIMEOUT', 'MEMORY_LIMIT', 'INVALID_INPUT', 'ERROR')
+STATUSES = ('OPTIMAL', 'FEASIBLE', 'UNSAT', 'TIMEOUT', 'MEMORY_LIMIT', 'NO_SOLUTION', 'INVALID_INPUT', 'ERROR')
 TERMINATIONS = ('goal', 'optimal_goal', 'exhausted', 'time_limit', 'memory_limit', 'hard_timeout_kill',
                 'hard_memory_kill', 'local_search_finished', 'invalid_input', 'error', 'worker_crash')
 
 FIELDS = (
     # identity
     'run_id', 'job_id', 'instance_id', 'dataset_origin', 'dataset_hash', 'tier', 'family', 'expected',
-    'task_type', 'algorithm', 'configuration', 'heuristic', 'seed', 'repeat',
+    'task_type', 'algorithm', 'configuration', 'heuristic', 'seed', 'repeat', 'formulation',
     # outcome
     'status', 'solution_found', 'termination_reason', 'optimality_proven', 'infeasibility_proven',
     'hard_violations', 'objective_kind', 'objective', 'objective_exact', 'path_cost_matches_objective',
     'moved_sessions', 'change_cost', 'day_changes', 'time_changes', 'room_changes',
     'added_sessions', 'removed_sessions',
     'utility_penalty', 'late_periods', 'student_gaps', 'preference_penalty', 'core_score_total',
+    'room_capacity', 'room_stability', 'min_working_days', 'isolated_lectures',
     # time
     'time_to_first_solution', 'search_wall_time', 'improvement_wall_time', 'worker_wall_time',
     'total_wall_time', 'process_wall_time', 'time_limit', 'memory_limit_mb',
@@ -71,6 +72,8 @@ def status_from(solution_found: bool, optimal: bool, unsat: bool, termination: s
         return 'TIMEOUT'
     if termination == 'invalid_input':
         return 'INVALID_INPUT'
+    if termination == 'local_search_finished':
+        return 'NO_SOLUTION'
     return 'ERROR'
 
 

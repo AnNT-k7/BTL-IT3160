@@ -18,6 +18,7 @@ class Session:
     size: int
     duration: int
     room_type: str
+    curriculum_ids: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,10 @@ class Problem:
     late_periods: set[int] | None = None
     room_unavailability: set[tuple[str, str, int]] = field(default_factory=set)
     locked_sessions: dict[str, Slot] = field(default_factory=dict)
+    formulation: str = 'legacy'
+    course_unavailability: set[tuple[str, str, int]] = field(default_factory=set)
+    min_working_days: dict[str, int] = field(default_factory=dict)
+    metadata: dict = field(default_factory=dict)
 
 
 class InputError(ValueError):
@@ -173,12 +178,20 @@ def load_text(files: dict[str, str]) -> Problem:
 
 def load_directory(path: str | Path) -> Problem:
     directory = Path(path)
+    if directory.is_file() and directory.suffix.lower() in ('.ectt', '.ctt'):
+        from .cbctt import load_cbctt
+        return load_cbctt(directory)
     names = ('sessions.csv', 'rooms.csv', 'availability.csv', 'preferences.csv', 'config.json',
              'room_unavailability.csv', 'locked_sessions.csv')
     try:
         return load_text({name: (directory / name).read_text(encoding='utf-8-sig') for name in names if (directory / name).exists()})
     except OSError as exc:
         raise InputError(str(exc)) from exc
+
+
+def available(problem: Problem, session: Session, day: str, period: int) -> bool:
+    return (problem.availability.get((session.teacher_id, day, period), False)
+            and (session.course_id, day, period) not in problem.course_unavailability)
 
 
 def domain(problem: Problem, session: Session, deadline: float | None = None) -> list[Slot]:
@@ -188,9 +201,9 @@ def domain(problem: Problem, session: Session, deadline: float | None = None) ->
             for room in problem.rooms:
                 if deadline is not None and time.perf_counter() >= deadline:
                     raise TimeoutError('Hết thời gian khi tạo miền giá trị')
-                if (room.capacity >= session.size
+                if ((problem.formulation == 'ud2' or room.capacity >= session.size)
                         and (not session.room_type or room.room_type == session.room_type)
-                        and all(problem.availability.get((session.teacher_id, day, p), False)
+                        and all(available(problem, session, day, p)
                                 for p in range(period, period + session.duration))):
                     slot = Slot(day, period, room.room_id)
                     if any((room.room_id, day, p) in problem.room_unavailability for p in range(period, period + session.duration)):
@@ -205,8 +218,30 @@ def overlap(a: Session, av: Slot, b: Session, bv: Slot) -> bool:
     return av.day == bv.day and av.period < bv.period + b.duration and bv.period < av.period + a.duration
 
 
+def build_domains(problem, sessions, deadline=None):
+    """Share initial UD2 domains of equivalent lectures within a single solve.
+
+    Propagation replaces lists, never mutates them. No caching across edits/runs.
+    """
+    cache, result = {}, []
+    for s in sessions:
+        if deadline is not None and time.perf_counter() >= deadline:
+            raise TimeoutError('Domain construction time limit')
+        key = (s.course_id, s.teacher_id, s.size, s.duration, s.room_type,
+               problem.locked_sessions.get(s.session_id))
+        if problem.formulation != 'ud2' or key not in cache:
+            values = domain(problem, s, deadline)
+            if problem.formulation == 'ud2':
+                cache[key] = values
+        else:
+            values = cache[key]
+        result.append(values)
+    return result
+
+
 def conflict(a: Session, av: Slot, b: Session, bv: Slot) -> bool:
-    return overlap(a, av, b, bv) and (av.room_id == bv.room_id or a.teacher_id == b.teacher_id or a.group_id == b.group_id)
+    return overlap(a, av, b, bv) and (av.room_id == bv.room_id or a.teacher_id == b.teacher_id
+            or a.group_id == b.group_id or any(c in b.curriculum_ids for c in a.curriculum_ids))
 
 
 def validate_schedule(problem: Problem, assignment: dict[str, Slot]) -> list[str]:
@@ -226,11 +261,11 @@ def validate_schedule(problem: Problem, assignment: dict[str, Slot]) -> list[str
         if any((slot.room_id, slot.day, p) in problem.room_unavailability for p in range(slot.period, slot.period + s.duration)):
             errors.append(f'room_unavailable:{sid}')
         room = rooms.get(slot.room_id)
-        if room is None or room.capacity < s.size or (s.room_type and room.room_type != s.room_type):
+        if room is None or (problem.formulation != 'ud2' and room.capacity < s.size) or (s.room_type and room.room_type != s.room_type):
             errors.append(f'room:{sid}')
         if slot.day not in problem.days or slot.period < 1 or slot.period + s.duration - 1 > problem.periods_per_day:
             errors.append(f'time:{sid}')
-        elif any(not problem.availability.get((s.teacher_id, slot.day, p), False) for p in range(slot.period, slot.period + s.duration)):
+        elif any(not available(problem, s, slot.day, p) for p in range(slot.period, slot.period + s.duration)):
             errors.append(f'availability:{sid}')
     ordered = [(s, assignment[s.session_id]) for s in problem.sessions if s.session_id in assignment]
     for i, (a, av) in enumerate(ordered):
@@ -239,6 +274,8 @@ def validate_schedule(problem: Problem, assignment: dict[str, Slot]) -> list[str
                 for kind, same in (('room', av.room_id == bv.room_id), ('teacher', a.teacher_id == b.teacher_id), ('group', a.group_id == b.group_id)):
                     if same:
                         errors.append(f'{kind}_conflict:{a.session_id}:{b.session_id}')
+                if any(c in b.curriculum_ids for c in a.curriculum_ids):
+                    errors.append(f'curriculum_conflict:{a.session_id}:{b.session_id}')
     return sorted(errors)
 
 
@@ -257,7 +294,7 @@ def explain_slot(problem: Problem, assignment: dict[str, Slot], session_id: str,
     if room is None:
         reasons.append(f'Phòng {slot.room_id} không tồn tại')
     else:
-        if room.capacity < session.size:
+        if problem.formulation != 'ud2' and room.capacity < session.size:
             reasons.append(f'Phòng {slot.room_id} chỉ chứa {room.capacity}/{session.size} sinh viên')
         if session.room_type and room.room_type != session.room_type:
             reasons.append(f'Phòng {slot.room_id} không đúng loại {session.room_type}')
@@ -267,8 +304,11 @@ def explain_slot(problem: Problem, assignment: dict[str, Slot], session_id: str,
     for period in range(slot.period, slot.period + session.duration):
         if (slot.room_id, slot.day, period) in problem.room_unavailability:
             reasons.append(f'Phòng {slot.room_id} không khả dụng {slot.day} tiết {period} cho buổi {session_id}')
-        if not problem.availability.get((session.teacher_id, slot.day, period), False):
-            reasons.append(f'Giảng viên {session.teacher_id} không rảnh {slot.day} tiết {period}')
+        if not available(problem, session, slot.day, period):
+            if (session.course_id, slot.day, period) in problem.course_unavailability:
+                reasons.append(f'Học phần {session.course_id} không được xếp {slot.day} tiết {period}')
+            else:
+                reasons.append(f'Giảng viên {session.teacher_id} không rảnh {slot.day} tiết {period}')
     for other_id, other_slot in assignment.items():
         if other_id == session_id or other_id not in sessions:
             continue
@@ -283,7 +323,13 @@ def explain_slot(problem: Problem, assignment: dict[str, Slot], session_id: str,
         if session.teacher_id == other.teacher_id:
             reasons.append(f'Trùng giảng viên {session.teacher_id} với buổi {other_id} ({when})')
         if session.group_id == other.group_id:
-            reasons.append(f'Trùng nhóm {session.group_id} với buổi {other_id} ({when})')
+            if problem.formulation == 'ud2':
+                reasons.append(f'Trùng môn {session.course_id} với buổi {other_id} ({when})')
+            else:
+                reasons.append(f'Trùng nhóm {session.group_id} với buổi {other_id} ({when})')
+        shared = set(session.curriculum_ids).intersection(other.curriculum_ids)
+        if shared:
+            reasons.append(f'Trùng curriculum {sorted(shared)} với buổi {other_id} ({when})')
     return reasons
 
 
@@ -291,6 +337,9 @@ def score(problem: Problem, assignment: dict[str, Slot]) -> dict[str, float]:
     errors = validate_schedule(problem, assignment)
     if errors:
         raise ValueError(f'Không chấm lịch sai: {errors}')
+    if problem.formulation == 'ud2':
+        from .cbctt import score_parts
+        return score_parts(problem, assignment)
     late = gaps = pref = 0
     group_periods = {}
     for s in problem.sessions:
@@ -307,7 +356,7 @@ def score(problem: Problem, assignment: dict[str, Slot]) -> dict[str, float]:
 
 def solve(problem: Problem, solver: str = 'enhanced', time_limit: float | None = None,
           *, use_mrv: bool | None = None, use_degree: bool | None = None,
-          use_forward_checking: bool | None = None) -> dict:
+          use_forward_checking: bool | None = None, use_lcv: bool = False) -> dict:
     if solver not in ('baseline', 'enhanced'):
         raise ValueError('solver phải là baseline hoặc enhanced')
     use_mrv = solver == 'enhanced' if use_mrv is None else use_mrv
@@ -323,12 +372,14 @@ def solve(problem: Problem, solver: str = 'enhanced', time_limit: float | None =
     domains = {}
     assignment = {}
     metrics = {'nodes': 0, 'accepted_assignments': 0, 'constraint_checks': 0,
-               'backtracks': 0, 'pruned': 0, 'trace': []}
+               'backtracks': 0, 'pruned': 0, 'trace': [], 'time_to_first_solution': None}
     neighbors = {}
     class TimedOut(Exception):
         pass
 
     def checked_conflict(a, av, b, bv):
+        if time.perf_counter() >= deadline:
+            raise TimedOut
         metrics['constraint_checks'] += 1
         return conflict(a, av, b, bv)
 
@@ -336,6 +387,7 @@ def solve(problem: Problem, solver: str = 'enhanced', time_limit: float | None =
         if time.perf_counter() >= deadline:
             raise TimedOut
         if len(assignment) == len(ids):
+            metrics['time_to_first_solution'] = time.perf_counter() - start
             return True
         unassigned = [sid for sid in ids if sid not in assignment]
         sid = min(unassigned, key=lambda x: (len(domains[x]) if use_mrv else 0,
@@ -343,7 +395,13 @@ def solve(problem: Problem, solver: str = 'enhanced', time_limit: float | None =
                                              ids.index(x)))
         if len(metrics['trace']) < 20:
             metrics['trace'].append(f"Chọn {sid}: {len(domains[sid])} giá trị còn lại")
-        for slot in list(domains[sid]):
+        values = list(domains[sid])
+        if use_lcv:
+            values.sort(key=lambda slot: sum(
+                checked_conflict(sessions[sid], slot, sessions[other], candidate)
+                for other in unassigned if other != sid and other in neighbors[sid]
+                for candidate in domains[other]))
+        for slot in values:
             if time.perf_counter() >= deadline:
                 raise TimedOut
             metrics['nodes'] += 1
@@ -371,7 +429,11 @@ def solve(problem: Problem, solver: str = 'enhanced', time_limit: float | None =
                             if sessions[sid].teacher_id == sessions[other].teacher_id:
                                 reasons.append(f'giảng viên {sessions[sid].teacher_id}')
                             if sessions[sid].group_id == sessions[other].group_id:
-                                reasons.append(f'nhóm {sessions[sid].group_id}')
+                                reasons.append(f'môn {sessions[sid].course_id}' if problem.formulation == 'ud2'
+                                               else f'nhóm {sessions[sid].group_id}')
+                            shared = set(sessions[sid].curriculum_ids).intersection(sessions[other].curriculum_ids)
+                            if shared:
+                                reasons.append(f"curriculum {', '.join(sorted(shared))}")
                             metrics['trace'].append(
                                 f"{sid}={slot.day}/{slot.period}/{slot.room_id}: loại {len(old)-len(new)} giá trị của {other}; "
                                 f"ví dụ {example.day}/{example.period}/{example.room_id} trùng {', '.join(reasons)}")
@@ -389,7 +451,7 @@ def solve(problem: Problem, solver: str = 'enhanced', time_limit: float | None =
         return False
 
     try:
-        domains = {sid: domain(problem, sessions[sid], deadline) for sid in ids}
+        domains = dict(zip(ids, build_domains(problem, [sessions[sid] for sid in ids], deadline)))
         possible_rooms = {}
         for sid in ids:
             if time.perf_counter() >= deadline:
@@ -401,6 +463,7 @@ def solve(problem: Problem, solver: str = 'enhanced', time_limit: float | None =
             neighbors[a] = {b for b in ids if a != b and (
                 sessions[a].teacher_id == sessions[b].teacher_id
                 or sessions[a].group_id == sessions[b].group_id
+                or any(c in sessions[b].curriculum_ids for c in sessions[a].curriculum_ids)
                 or bool(possible_rooms[a] & possible_rooms[b]))}
         found = search()
         status = 'FEASIBLE' if found else 'UNSAT'
@@ -409,7 +472,8 @@ def solve(problem: Problem, solver: str = 'enhanced', time_limit: float | None =
     elapsed = time.perf_counter() - start
     result = {'status': status, 'assignment': dict(assignment) if status == 'FEASIBLE' else None,
               'elapsed_seconds': elapsed, 'value_attempts': metrics['nodes'],
-              'heuristics': {'mrv': use_mrv, 'degree': use_degree, 'forward_checking': use_forward_checking}, **metrics}
+              'heuristics': {'mrv': use_mrv, 'degree': use_degree, 'forward_checking': use_forward_checking,
+                             'lcv': use_lcv}, **metrics}
     if status == 'FEASIBLE':
         errors = validate_schedule(problem, result['assignment'])
         if errors:

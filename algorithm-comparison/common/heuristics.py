@@ -71,10 +71,17 @@ class InformedHeuristic:
         # Per session: values sorted by (edge vector, original index) so the first
         # compatible one is the lexicographic minimum.
         self.sorted_values = []
+        shared_sorted = {}
         for i in range(space.n):
             space.budget.check()
+            key = (id(space.domains[i]), id(space.edge_costs[i]))
+            if key in shared_sorted:
+                self.sorted_values.append(shared_sorted[key])
+                continue
             order = sorted(range(len(space.domains[i])), key=lambda v, i=i: (space.edge_costs[i][v], v))
-            self.sorted_values.append([(space.edge_costs[i][v], space.domains[i][v]) for v in order])
+            values = [(space.edge_costs[i][v], space.domains[i][v]) for v in order]
+            shared_sorted[key] = values
+            self.sorted_values.append(values)
 
     def __call__(self, depth: int, assigned: list):
         space = self.space

@@ -157,7 +157,8 @@ def evaluate(source, files, upload_problems, limits: Limits):
         return {'status': 'INPUT_INVALID', 'reason': 'pending', 'issues': issues}
     if not files:
         return {'status': 'NO_DATA', 'issues': []}
-    if any(name not in files for name in REQUIRED_FILES):
+    is_ud2 = 'instance.ectt' in files
+    if not is_ud2 and any(name not in files for name in REQUIRED_FILES):
         missing = next(name for name in REQUIRED_FILES if name not in files)
         return {'status': 'INPUT_INVALID', 'reason': 'load',
                 'issues': [issue('input', t('error.input.missing_file', filename=missing), file=missing)]}
@@ -165,8 +166,16 @@ def evaluate(source, files, upload_problems, limits: Limits):
     if capped:
         return {'status': 'INPUT_INVALID', 'reason': 'caps', 'issues': [capped]}
     try:
-        problem = load_text(files)
+        if is_ud2:
+            from timetable_ai.cbctt import load_cbctt
+            problem = load_cbctt('instance.ectt', text=files['instance.ectt'], limits=limits)
+        else:
+            problem = load_text(files)
     except InputError as exc:
+        if is_ud2:
+            key = 'ud2.cap' if 'exceeds web resource caps' in str(exc) else 'ud2.invalid'
+            return {'status': 'INPUT_INVALID', 'reason': 'load',
+                    'issues': [issue('input.cbctt', t(key), file='instance.ectt')]}
         return {'status': 'INPUT_INVALID', 'reason': 'load', 'issues': [input_issue(exc)]}
     product = len(problem.sessions) * len(problem.days) * problem.periods_per_day * len(problem.rooms)
     if product > limits.max_domain_product:

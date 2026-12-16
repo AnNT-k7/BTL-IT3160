@@ -22,11 +22,14 @@ def data_view(workspace):
             'issues': workspace.candidate['issues'], 'files': files, 'required': list(REQUIRED_FILES),
             'optional': [name for name in DATA_FILES if name not in REQUIRED_FILES], 'summary': None, 'dims': None,
             'clamped': None, 'generation': workspace.data_generation}
+    view['formulation'] = workspace.base.formulation if workspace.ready else ('ud2' if 'instance.ectt' in files else 'legacy')
+    if view['formulation'] == 'ud2':
+        view['required'], view['optional'] = ['instance.ectt'], []
     if workspace.ready:
         base = workspace.base
         view['summary'] = {'sessions': len(base.sessions), 'rooms': len(base.rooms),
                            'teachers': len({s.teacher_id for s in base.sessions}),
-                           'groups': len({s.group_id for s in base.sessions}), 'days': len(base.days),
+                           'groups': len(base.metadata.get('curricula', {})) if base.formulation == 'ud2' else len({s.group_id for s in base.sessions}), 'days': len(base.days),
                            'periods': base.periods_per_day}
         view['dims'] = {'days': list(base.days), 'periods_per_day': base.periods_per_day,
                         'room_ids': [r.room_id for r in base.rooms],
@@ -72,12 +75,19 @@ def table(workspace, kind, q, offset, limit, effective):
         columns = ['session_id', 'course_id', 'teacher_id', 'group_id', 'size', 'duration', 'room_type']
         rows = [[s.session_id, s.course_id, s.teacher_id, s.group_id, s.size, s.duration, s.room_type]
                 for s in base.sessions]
+        if base.formulation == 'ud2':
+            columns += ['curriculum_ids', 'min_working_days']
+            rows = [row + [', '.join(s.curriculum_ids), base.min_working_days[s.course_id]]
+                    for row, s in zip(rows, base.sessions)]
     elif kind == 'rooms':
         columns = ['room_id', 'capacity', 'room_type']
         rows = [[r.room_id, r.capacity, r.room_type] for r in base.rooms]
     elif kind == 'availability':
         columns = ['teacher_id', 'day', 'period', 'available']
         rows = [[k[0], k[1], k[2], v] for k, v in sorted(base.availability.items())]
+        if base.formulation == 'ud2':
+            columns = ['course_id', 'day', 'period', 'available']
+            rows = [[c, d, p, False] for c, d, p in sorted(base.course_unavailability)]
     elif kind == 'preferences':
         columns = ['teacher_id', 'day', 'period', 'preference']
         rows = [[k[0], k[1], k[2], v] for k, v in sorted(base.preferences.items())]

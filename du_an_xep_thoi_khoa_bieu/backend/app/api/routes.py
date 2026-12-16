@@ -99,6 +99,8 @@ def delete_workspace(request: Request, token: str | None = Header(None, alias=TO
 def put_mode(body: S.ModeRequest, request: Request, token: str | None = Header(None, alias=TOKEN),
              if_match: str | None = Header(None)):
     def change(workspace):
+        if workspace.ready and workspace.base.formulation == 'ud2' and body.mode != 'fresh':
+            raise ApiError(409, 'not_ready')
         workspace.mode = body.mode
     return _mutate(request, token, if_match, change)
 

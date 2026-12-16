@@ -2,7 +2,7 @@
 import math
 import time
 
-from .core import InputError, Slot, conflict, domain, score, validate_schedule
+from .core import InputError, Slot, conflict, domain, build_domains, score, validate_schedule
 
 
 DEFAULT_COSTS = {'day': 3, 'period': 2, 'room': 1}
@@ -40,6 +40,9 @@ def change_summary(previous, assignment, costs=None):
 def _fixed_utility(problem, sessions, assignment):
     """Weighted late+preference penalty of assigned sessions: a lower bound on the
     final utility, because both terms only grow and student gaps are non-negative."""
+    if problem.formulation == 'ud2':
+        capacity = {r.room_id: r.capacity for r in problem.rooms}
+        return sum(max(0, sessions[sid].size - capacity[slot.room_id]) for sid, slot in assignment.items())
     late = pref = 0
     for sid, slot in assignment.items():
         session = sessions[sid]
@@ -193,7 +196,7 @@ def repair_schedule(problem, previous, time_limit=None, costs=None):
             phase_deadline = deadline
 
     try:
-        domains = {sid: domain(problem, session, deadline) for sid, session in sessions.items()}
+        domains = dict(zip(sessions, build_domains(problem, sessions.values(), deadline)))
         usable_old.update(sid for sid in sessions if previous.get(sid) in set(domains[sid]))
         # Local phases: fix a conflict-free subset of still-valid old positions and
         # search only the affected sessions, widening the region to neighbours when it

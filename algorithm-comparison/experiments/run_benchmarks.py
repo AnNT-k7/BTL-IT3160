@@ -137,7 +137,7 @@ def environment(python: str, snapshot: dict, args) -> dict:
         'sample_interval_s': args.sample_interval, 'hard_memory_factor': args.hard_memory_factor,
         'hard_timeout_grace_s': args.grace, 'hard_timeout_grace_fraction': args.grace_fraction,
         'definitions': {
-            'search_wall_time': 'from solve() call: domains + objective/heuristic precompute + search (budgeted)',
+            'search_wall_time': 'legacy: from solve(); UD2: input loading + domains + objective/heuristic precompute + search (budgeted)',
             'worker_wall_time': 'in-process: module imports + load + solve + validate + export',
             'total_wall_time': 'end-to-end runner-measured process spawn->exit incl. interpreter start-up',
             'sampled_process_rss_bytes': 'max of supervisor samples of absolute child working set/RSS; '
@@ -324,7 +324,9 @@ def main(argv=None) -> int:
             'run_id': run_id, 'job_id': job['job_id'], 'instance_id': inst['instance_id'],
             'dataset_origin': inst.get('dataset_origin'), 'dataset_hash': inst.get('dataset_hash'),
             'tier': inst.get('tier'), 'family': inst.get('family'), 'expected': inst.get('expected'),
-            'task_type': job['task_type'], 'configuration': config, 'seed': inst.get('seed'),
+            'task_type': job['task_type'], 'configuration': config,
+            'seed': job.get('options', {}).get('seed', inst.get('seed')),
+            'dataset_seed': inst.get('seed'),
             'repeat': job['repeat'], 'order_index': job['order_index'],
             'time_limit': limit, 'memory_limit_mb': mem,
             'total_wall_time': info['wall'], 'process_wall_time': info['wall'],

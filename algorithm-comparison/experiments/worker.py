@@ -38,6 +38,8 @@ def file_sha256(path: Path) -> str:
 def input_hash(input_dir: Path, previous: Path | None) -> str:
     """Same scheme as the dataset preparation step (catalog dataset_hash):
     sha256 of json.dumps({name: sha256} of input *.csv/*.json (+ 'previous.csv'), sort_keys)."""
+    if input_dir.is_file():
+        return file_sha256(input_dir)
     hashes = {p.name: file_sha256(p) for p in sorted(input_dir.iterdir())
               if p.is_file() and p.suffix in ('.csv', '.json')}
     if previous is not None:
@@ -53,6 +55,7 @@ def write_json_atomic(path: Path, data) -> None:
 
 
 def run_job(job: dict) -> dict:
+    budget_started = time.perf_counter()
     base = Path(job['base_dir'])
     inst = job['instance']
     input_dir = (base / inst['input_path']).resolve()
@@ -71,22 +74,48 @@ def run_job(job: dict) -> dict:
             if not result['dataset_hash_verified']:
                 raise InputError('dataset hash mismatch: input files differ from the catalog')
         problem = load_directory(input_dir)
+        if problem.formulation == 'ud2':
+            # One worker per process; large instances exceed Python's default
+            # recursion depth for backtracking / MAC / branch-and-bound.
+            sys.setrecursionlimit(max(sys.getrecursionlimit(), len(problem.sessions) + 256))
+        if problem.formulation == 'ud2' and task_type != 'fresh':
+            raise InputError('CB-CTT benchmark supports fresh timetabling only')
         previous = None
         if task_type == 'repair':
             if previous_path is None:
                 raise InputError('repair task without previous_path')
             previous = import_csv(previous_path.read_text(encoding='utf-8-sig'), previous_path.name)
+        loading_elapsed = time.perf_counter() - budget_started
+        remaining = job.get('time_limit')
+        if problem.formulation == 'ud2' and remaining is not None:
+            remaining = max(0, remaining - loading_elapsed)
         out = solve(problem, job['configuration'], task_type, previous, job.get('heuristic'),
-                    job.get('time_limit'), job.get('memory_limit_mb'), job.get('change_costs'),
+                    remaining, job.get('memory_limit_mb'), job.get('change_costs'),
                     job.get('options'))
+        out['loading_wall_time'] = loading_elapsed
+        out['formulation'] = problem.formulation
+        if problem.formulation == 'ud2':
+            out['search_wall_time'] = out.get('search_wall_time', 0) + loading_elapsed
+            if out.get('time_to_first_solution') is not None:
+                out['time_to_first_solution'] += loading_elapsed
+            out['time_limit'] = job.get('time_limit')
+            out['input_normalizations'] = problem.metadata['normalizations']
         assignment = deserialise_assignment(out.pop('assignment', None))
         first = deserialise_assignment(out.pop('first_schedule', None))
         result.update(out)
         if assignment is not None and not result.get('hard_violations'):
+            if problem.formulation == 'ud2':
+                from timetable_ai.cbctt import independent_check, export_sol
+                verified = independent_check(problem, assignment)
+                if result['utility_penalty'] != verified['cost']:
+                    raise ValueError('Reported objective differs from independent UD2 cost')
+                result['independent_validation'] = verified
             path = Path(job['schedule_path'])
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(export_csv(problem, assignment), encoding='utf-8')
             result['schedule_path'] = job.get('schedule_path_rel', str(path))
+            if problem.formulation == 'ud2':
+                path.with_suffix('.sol').write_text(export_sol(problem, assignment) + f"Cost: {result['utility_penalty']:g}\n", encoding='utf-8')
         if first is not None and job.get('first_schedule_path'):
             path = Path(job['first_schedule_path'])
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -95,6 +124,9 @@ def run_job(job: dict) -> dict:
     except InputError as exc:
         result.update({'status': 'INVALID_INPUT', 'termination_reason': 'invalid_input', 'solution_found': False,
                        'optimality_proven': False, 'infeasibility_proven': False, 'notes': str(exc)})
+    except MemoryError:
+        result.update(status='MEMORY_LIMIT', termination_reason='memory_limit', solution_found=False,
+                      optimality_proven=False, infeasibility_proven=False, notes='Process memory exhausted')
     except Exception as exc:  # recorded, never hidden
         result.update({'status': 'ERROR', 'termination_reason': 'error', 'solution_found': False,
                        'optimality_proven': False, 'infeasibility_proven': False,

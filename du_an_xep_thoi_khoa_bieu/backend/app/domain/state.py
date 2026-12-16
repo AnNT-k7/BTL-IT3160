@@ -150,7 +150,7 @@ def settings_defaults(base):
     effective configuration (and therefore the fingerprint) has one default source.
     """
     limit = min(float(base.time_limit_seconds), RUN_MAX)
-    defaults = {f'w_weight_{key}': min(float(base.weights[key]), WEIGHT_MAX) for key in WEIGHT_KEYS}
+    defaults = {f'w_weight_{key}': min(float(base.weights.get(key, 1.0)), WEIGHT_MAX) for key in WEIGHT_KEYS}
     defaults.update({'w_limit': limit, 'w_optimize': True, 'w_opt_limit': IMPROVE_DEFAULT, 'w_repair_limit': limit})
     defaults.update({f'w_cost_{key}': value for key, value in COST_DEFAULTS.items()})
     return defaults

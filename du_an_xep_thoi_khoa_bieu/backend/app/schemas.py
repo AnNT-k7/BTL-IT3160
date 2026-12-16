@@ -210,6 +210,7 @@ class Dims(Closed):
 
 
 class DataView(Closed):
+    formulation: Literal['legacy', 'ud2'] = 'legacy'
     status: Literal['NO_DATA', 'INPUT_INVALID', 'READY']
     reason: str | None = None
     issues: list[IssueDTO]
@@ -349,6 +350,7 @@ class Record(Closed):
     course_id: str
     teacher_id: str
     group_id: str
+    curriculum_ids: list[str] = Field(default_factory=list)
     day: str
     start_period: int
     duration: int
@@ -369,6 +371,11 @@ class Quality(Closed):
     gaps: float
     preference: float
     total: float
+    formulation: Literal['legacy', 'ud2'] = 'legacy'
+    room_capacity: float | None = None
+    room_stability: float | None = None
+    min_working_days: float | None = None
+    isolated_lectures: float | None = None
 
 
 class ChangeRow(Closed):

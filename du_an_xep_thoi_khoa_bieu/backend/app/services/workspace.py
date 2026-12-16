@@ -229,6 +229,8 @@ def reset_for_source(workspace, evaluation):
     workspace.signature = evaluation['signature']
     workspace.data_generation += 1
     workspace.base = evaluation['problem']
+    if workspace.base.formulation == 'ud2':
+        workspace.mode = FRESH
     workspace.dataset_previous = evaluation['previous_text']
     workspace.edits = empty_edits(workspace.base)
     workspace.settings = {}
@@ -312,6 +314,8 @@ def effective_settings(workspace):
 
 
 def put_settings(workspace, settings):
+    if workspace.base.formulation == 'ud2' and settings['weights'] != effective_settings(workspace)['weights']:
+        raise ApiError(422, 'edit_reference')
     values = {f'w_weight_{k}': float(settings['weights'][k]) for k in WEIGHT_KEYS}
     values.update({'w_limit': float(settings['fresh']['limit']), 'w_optimize': bool(settings['fresh']['optimize']),
                    'w_opt_limit': float(settings['fresh']['improve_limit']),
@@ -343,6 +347,8 @@ def apply_ops(workspace, ops):
     """Apply typed ops atomically: validate all against a working copy, then commit."""
     import copy
     base = workspace.base
+    if base.formulation == 'ud2':
+        raise ApiError(422, 'edit_reference')
     edits = copy.deepcopy(workspace.edits)
     days = set(base.days)
     periods = range(1, base.periods_per_day + 1)
@@ -489,6 +495,8 @@ def baseline_view(workspace):
 
 
 def adopt_result(workspace, mode):
+    if workspace.ready and workspace.base.formulation == 'ud2':
+        raise ApiError(409, 'not_ready')
     entry = current_entry(workspace, mode)
     set_baseline(workspace, entry.result['assignment'], 'fresh_result' if mode == FRESH else 'repair_result')
     workspace.mode = REPAIR

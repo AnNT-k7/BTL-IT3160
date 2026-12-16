@@ -29,7 +29,8 @@ def _records(problem, assignment, locked=(), changed=()):
         if session is None:
             continue  # removed sessions appear in the change table only
         out.append({'session_id': sid, 'course_id': session.course_id, 'teacher_id': session.teacher_id,
-                    'group_id': session.group_id, 'day': slot.day, 'start_period': slot.period,
+                    'group_id': ', '.join(session.curriculum_ids) if problem.formulation == 'ud2' else session.group_id,
+                    'curriculum_ids': list(session.curriculum_ids), 'day': slot.day, 'start_period': slot.period,
                     'duration': session.duration, 'room_id': slot.room_id,
                     'locked': sid in locked, 'changed': sid in changed})
     return out

@@ -14,7 +14,7 @@ from .app.domain.copytext import public_catalog
 PUBLIC_PREFIXES = (
     'app.', 'nav.', 'screen.', 'outcome.', 'view.', 'export.', 'settings.', 'task.', 'data.', 'run.', 'result.',
     'web.', 'job.', 'metric.', 'change.', 'incident.', 'suggest.', 'diagnose.', 'cancel.', 'api.error.',
-    'explain.', 'previous.',
+    'explain.', 'previous.', 'ud2.',
 )
 TARGET = APP_DIR / 'frontend' / 'src' / 'copy' / 'vi.json'
 

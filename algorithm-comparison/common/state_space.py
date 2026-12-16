@@ -28,7 +28,7 @@ Counters (shared definitions for all baselines):
 from __future__ import annotations
 
 from . import paths  # noqa: F401
-from timetable_ai.core import Problem, conflict, domain  # noqa: E402
+from timetable_ai.core import Problem, conflict, build_domains  # noqa: E402
 
 from .objectives import ObjectiveModel, add
 
@@ -76,11 +76,22 @@ class SearchSpace:
         self.n = len(self.sessions)
         deadline = budget.deadline
         # Unary-consistent initial domains, shared by every baseline.
-        self.domains = [domain(problem, s, deadline) for s in self.sessions]
+        self.domains = build_domains(problem, self.sessions, deadline)
         self.edge_costs = []
+        shared_costs = {}
         for i, session in enumerate(self.sessions):
             budget.check()
-            self.edge_costs.append([objective.edge_cost(session, slot) for slot in self.domains[i]])
+            cache_key = id(self.domains[i]) if problem.formulation == 'ud2' and objective.kind in ('fresh', 'unit') else None
+            if cache_key is not None and cache_key in shared_costs:
+                values = shared_costs[cache_key]
+            else:
+                values = []
+                for slot in self.domains[i]:
+                    budget.check()
+                    values.append(objective.edge_cost(session, slot))
+                if cache_key is not None:
+                    shared_costs[cache_key] = values
+            self.edge_costs.append(values)
 
     def root(self) -> Node:
         return Node(None, 0, -1, None, self.objective.zero)

@@ -59,6 +59,9 @@ def run_solve(payload):
         optimization = improve_schedule(problem, result['assignment'], time_limit=payload['extra'])
         result['assignment'] = optimization['assignment']
         result['score'] = optimization['after']
+    if problem.formulation == 'ud2' and result['assignment']:
+        from timetable_ai.cbctt import independent_check
+        independent_check(problem, result['assignment'])
     return {'status': result['status'], 'assignment': plain_assignment(result['assignment']),
             'score': result.get('score'), 'timed_out': result['status'] == 'TIMEOUT',
             'optimization': None if optimization is None else {

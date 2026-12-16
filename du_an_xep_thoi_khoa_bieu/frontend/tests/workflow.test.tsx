@@ -67,6 +67,43 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('task-specific guided workflow', () => {
+  it('accepts benchmark uploads and keeps UD2 in fresh mode', async () => {
+    current.data.formulation = 'ud2';
+    await open('/data');
+    expect((screen.getByRole('radio', { name: t('task.repair') }) as HTMLInputElement).disabled).toBe(true);
+    const file = document.querySelector('input[type="file"]') as HTMLInputElement;
+    expect(file.accept).toContain('.ectt');
+    expect(screen.getByText(t('ud2.help'))).toBeTruthy();
+  });
+
+  it('keeps benchmark weights fixed while retaining time and optimization settings', async () => {
+    current.data.formulation = 'ud2';
+    await open('/setup');
+    expect(screen.getByText(t('ud2.fixed'))).toBeTruthy();
+    expect(screen.queryByText(t('settings.weight.late'))).toBeNull();
+    expect(screen.queryByText(t('settings.hard.help'))).toBeNull();
+    expect((screen.getByRole('spinbutton') as HTMLInputElement).value).toBe('10');
+  });
+
+  it('shows UD2 penalties and filters lectures by each overlapping curriculum', async () => {
+    current.data.formulation = 'ud2';
+    const ud2 = result();
+    ud2.quality = { late: 0, gaps: 0, preference: 0, total: 14, formulation: 'ud2',
+      room_capacity: 3, room_stability: 2, min_working_days: 1, isolated_lectures: 2 };
+    ud2.schedule!.records[0].curriculum_ids = ['C1', 'C2'];
+    ud2.schedule!.records[1].curriculum_ids = ['C1'];
+    ud2.schedule!.records[2].curriculum_ids = ['C2'];
+    mocks.result.mockResolvedValue(ud2);
+    await open('/results');
+    await screen.findByText(t('ud2.days'));
+    expect(screen.queryByText(t('metric.late'))).toBeNull();
+    expect(screen.queryByRole('button', { name: t('screen.results.to_repair') })).toBeNull();
+    fireEvent.change(screen.getByLabelText(t('view.layout')), { target: { value: 'list' } });
+    fireEvent.change(screen.getByLabelText(t('view.by')), { target: { value: 'group' } });
+    fireEvent.change(screen.getByLabelText(t('view.choose')), { target: { value: 'C2' } });
+    expect(screen.getAllByRole('row')).toHaveLength(3); // S1 and S3; S1 is not duplicated.
+  });
+
   it('locks incomplete steps and explains the prerequisite without navigating away', async () => {
     current.data.status = 'NO_DATA'; current.data.summary = null;
     current.results.fresh = { result_id: null, state: 'NOT_RUN' };

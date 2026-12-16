@@ -33,7 +33,8 @@ EXTRA_FIELDS = ('order_index', 'computed_input_hash', 'dataset_hash_verified', '
                 'numeric_exactness_ok', 'prune_infinite_h', 'first_schedule_path', 'improvement_budget',
                 'optimization_wall_time', 'bound_prunes', 'core_pruned_values', 'hard_time_limit',
                 'hard_memory_limit_bytes', 'worker_returncode', 'soft_memory_max_rss_seen', 'soft_memory_metric',
-                'optimality_scope', 'validation_errors')
+                'optimality_scope', 'validation_errors', 'search_options', 'uses_lcv', 'uses_ac3', 'dataset_seed',
+                'loading_wall_time', 'input_normalizations', 'independent_validation')
 
 
 def load_rows(run: Path) -> list:
@@ -111,6 +112,7 @@ def first_solution_table(rows: list) -> list:
             'solved': len(solved), 'solved_rate': len(solved) / len(items) if items else None,
             'TIMEOUT': sum(r['status'] == 'TIMEOUT' for r in items),
             'MEMORY_LIMIT': sum(r['status'] == 'MEMORY_LIMIT' for r in items),
+            'NO_SOLUTION': sum(r['status'] == 'NO_SOLUTION' for r in items),
             'ERROR_or_INVALID': sum(r['status'] in ('ERROR', 'INVALID_INPUT') for r in items),
             'median_time_to_first_solution_solved_only': median(r.get('time_to_first_solution') for r in solved),
             'median_search_wall_time_all_jobs': median(r.get('search_wall_time') for r in items),
@@ -174,6 +176,7 @@ def proof_table(rows: list) -> list:
             'UNSAT_proven': sum(r['status'] == 'UNSAT' for r in items),
             'undetermined_TIMEOUT': sum(r['status'] == 'TIMEOUT' for r in items),
             'undetermined_MEMORY_LIMIT': sum(r['status'] == 'MEMORY_LIMIT' for r in items),
+            'undetermined_NO_SOLUTION': sum(r['status'] == 'NO_SOLUTION' for r in items),
             'ERROR_or_INVALID': sum(r['status'] in ('ERROR', 'INVALID_INPUT') for r in items),
             'expected_unsat_jobs': sum(str(r.get('expected', '')).startswith('UNSAT') for r in items),
             'contradictions_with_expected': sum(
@@ -193,6 +196,7 @@ def tier_table(rows: list) -> list:
              'UNSAT': sum(r['status'] == 'UNSAT' for r in items),
              'TIMEOUT': sum(r['status'] == 'TIMEOUT' for r in items),
              'MEMORY_LIMIT': sum(r['status'] == 'MEMORY_LIMIT' for r in items),
+             'NO_SOLUTION': sum(r['status'] == 'NO_SOLUTION' for r in items),
              'median_search_wall_time_all_jobs': median(r.get('search_wall_time') for r in items)}
             for (tier, config), items in sorted(groups.items(), key=lambda kv: (str(kv[0][0]), kv[0][1]))]
 

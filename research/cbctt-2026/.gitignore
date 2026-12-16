@@ -1,0 +1,7 @@
+vendor/
+build/
+downloads/
+r-library/
+results/
+__pycache__/
+

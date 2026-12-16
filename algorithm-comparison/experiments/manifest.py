@@ -44,6 +44,9 @@ DEFAULT_TASKS = {
 }
 ALLOWED_TASKS = dict(DEFAULT_TASKS, current_feasibility=('fresh', 'repair'),
                      current_feasibility_baseline=('fresh', 'repair'))
+from algorithms.extended import NAMES as EXTENDED
+DEFAULT_TASKS.update({name: ('fresh', 'repair') for name in EXTENDED})
+ALLOWED_TASKS.update({name: ('fresh', 'repair') for name in EXTENDED})
 REQUIRED_INSTANCE_KEYS = ('instance_id', 'task_type', 'input_path')
 
 
@@ -137,6 +140,9 @@ def expand_jobs(manifest: dict, run_id: str) -> list:
                 if inst['task_type'] not in config['task_types']:
                     continue
                 options = {**manifest.get('options', {}), **config['options']}
+                # Explicit seed stays fixed; otherwise repeats get deterministic distinct seeds.
+                if config['name'] in EXTENDED or manifest.get('protocol', {}).get('formulation') == 'ud2':
+                    options.setdefault('seed', int(manifest.get('seed', 0)) + repeat)
                 jobs.append({
                     'job_id': f"{inst['instance_id']}__{inst['task_type']}__{config['name']}__r{repeat}",
                     'run_id': run_id, 'instance': inst, 'base_dir': str(base),

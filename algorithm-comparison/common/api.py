@@ -20,6 +20,7 @@ from .objectives import ObjectiveModel, exact_str, objective_components, to_floa
 from .result_schema import empty_result, status_from
 from .search_engine import SearchOutcome, frontier_search
 from .state_space import Metrics, SearchSpace
+from algorithms.extended import NAMES as EXTENDED
 
 BASELINES = ('bfs', 'dfs', 'ucs', 'ucs_unit', 'astar', 'greedy')
 CURRENT = ('current_feasibility', 'current_feasibility_baseline', 'current_with_local_improvement',
@@ -27,6 +28,7 @@ CURRENT = ('current_feasibility', 'current_feasibility_baseline', 'current_with_
 
 # configuration name -> (algorithm, heuristic, prune_infinite_h)
 CONFIGURATIONS = {
+    **{name: (name, None, False) for name in EXTENDED},
     'bfs': ('bfs', None, False),
     'dfs': ('dfs', None, False),
     'ucs': ('ucs', None, False),
@@ -143,6 +145,11 @@ def solve(problem: Problem, algorithm: str, task_type: str = 'fresh', previous: 
     if task_type == 'repair' and previous is None:
         raise ValueError('repair task needs previous')
     options = dict(options or {})
+    if algorithm in EXTENDED:
+        if heuristic is not None:
+            raise ValueError(f'{algorithm} has no configurable heuristic argument')
+        from algorithms.extended import run
+        return run(problem, algorithm, task_type, previous, time_limit, memory_limit_mb, change_costs, options)
     if algorithm in CURRENT:
         from adapters.current_method import run_current
         return run_current(problem, algorithm, task_type, previous, time_limit, memory_limit_mb,

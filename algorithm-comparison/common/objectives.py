@@ -104,6 +104,7 @@ class ObjectiveModel:
         if kind == 'repair' and previous is None:
             raise ValueError('repair objective needs a previous timetable')
         self.problem = problem
+        self.room_capacity = {r.room_id: r.capacity for r in problem.rooms}
         self.kind = kind
         self.previous = dict(previous or {})
         costs = DEFAULT_COSTS if change_costs is None else change_costs
@@ -120,6 +121,8 @@ class ObjectiveModel:
 
     # ----- per-edge pieces -------------------------------------------------
     def session_utility(self, session, slot: Slot):
+        if self.problem.formulation == 'ud2':
+            return max(0, session.size - self.room_capacity[slot.room_id])
         late = pref = 0
         for p in range(slot.period, slot.period + session.duration):
             late += is_late(self.problem, p)
@@ -148,6 +151,11 @@ class ObjectiveModel:
         """Deferred, non-negative gap term charged on the completing edge."""
         if self.kind == 'unit':
             return (0,)
+        if self.problem.formulation == 'ud2':
+            from timetable_ai.cbctt import score_parts
+            parts = score_parts(self.problem, {s.session_id: v for s, v in zip(sessions, slots)})
+            term = parts['total'] - parts['room_capacity']
+            return (term,) if self.kind == 'fresh' else (0, 0, term)
         gaps = student_gaps(sessions, slots)
         term = self.w_gap * gaps
         return (term,) if self.kind == 'fresh' else (0, 0, term)
@@ -159,8 +167,9 @@ class ObjectiveModel:
         if self.kind == 'unit':
             return (len(assignment),)
         parts = score(self.problem, assignment)  # raises on invalid schedules
-        utility = (self.w_late * parts['late_periods'] + self.w_gap * parts['student_gaps']
-                   + self.w_pref * parts['preference_penalty'])
+        utility = parts['total'] if self.problem.formulation == 'ud2' else (
+            self.w_late * parts['late_periods'] + self.w_gap * parts['student_gaps']
+            + self.w_pref * parts['preference_penalty'])
         if self.kind == 'fresh':
             return (utility,)
         summary = change_summary(self.previous, assignment, self.raw_costs)
@@ -175,6 +184,12 @@ def objective_upper_bounds(problem: Problem, change_costs: dict | None = None) -
     late <= sum(durations); pref <= sum(duration * max teacher preference);
     gaps <= groups * days * periods; change_cost <= (c_day+c_period+c_room) * n."""
     costs = DEFAULT_COSTS if change_costs is None else change_costs
+    if problem.formulation == 'ud2':
+        n = len(problem.sessions)
+        capacity = min(r.capacity for r in problem.rooms)
+        utility = (sum(max(0, s.size - capacity) + 2 * len(s.curriculum_ids) for s in problem.sessions)
+                   + n + 5 * sum(problem.min_working_days.values()))
+        return {'utility': utility, 'change_cost': sum(costs.values()) * n, 'moved_sessions': n}
     w = problem.weights
     max_pref = {}
     for (teacher, _day, _period), value in problem.preferences.items():
@@ -223,6 +238,10 @@ def objective_components(problem: Problem, assignment: dict, previous: dict | No
         'day_changes': None, 'time_changes': None, 'room_changes': None,
         'added_sessions': None, 'removed_sessions': None,
     }
+    if problem.formulation == 'ud2':
+        out.update({k: parts[k] for k in ('room_capacity', 'room_stability', 'min_working_days', 'isolated_lectures')})
+        out['formulation'] = 'ud2'
+        out.update(late_periods=None, student_gaps=None, preference_penalty=None)
     if previous is not None:
         summary = change_summary(previous, assignment, change_costs)
         rows = summary['rows']

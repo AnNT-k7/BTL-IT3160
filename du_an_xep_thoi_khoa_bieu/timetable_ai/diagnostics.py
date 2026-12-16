@@ -36,10 +36,23 @@ def diagnose(problem, previous=None):
         if required > available:
             messages.append(f'Bất khả thi: giảng viên {teacher} cần {required} tiết nhưng chỉ rảnh {available} tiết')
     total_periods = len(problem.days) * problem.periods_per_day
-    for group in sorted({s.group_id for s in problem.sessions}):
-        required = sum(s.duration for s in problem.sessions if s.group_id == group)
-        if required > total_periods:
-            messages.append(f'Bất khả thi: nhóm {group} cần {required} tiết nhưng tuần chỉ có {total_periods} tiết')
+    if problem.formulation == 'ud2':
+        # Lectures of one course, or of one curriculum, must all use different periods.
+        for course in sorted({s.course_id for s in problem.sessions}):
+            required = sum(s.duration for s in problem.sessions if s.course_id == course)
+            usable = total_periods - sum(key[0] == course for key in problem.course_unavailability)
+            if required > usable:
+                messages.append(f'Bất khả thi: môn {course} cần {required} tiết nhưng chỉ được xếp trong {usable} tiết')
+        for curriculum in sorted({c for s in problem.sessions for c in s.curriculum_ids}):
+            required = sum(s.duration for s in problem.sessions if curriculum in s.curriculum_ids)
+            if required > total_periods:
+                messages.append(f'Bất khả thi: curriculum {curriculum} cần {required} tiết '
+                                f'nhưng tuần chỉ có {total_periods} tiết')
+    else:
+        for group in sorted({s.group_id for s in problem.sessions}):
+            required = sum(s.duration for s in problem.sessions if s.group_id == group)
+            if required > total_periods:
+                messages.append(f'Bất khả thi: nhóm {group} cần {required} tiết nhưng tuần chỉ có {total_periods} tiết')
     for room_type in sorted({s.room_type for s in problem.sessions if s.room_type}):
         required = sum(s.duration for s in problem.sessions if s.room_type == room_type)
         usable = sum(1 for r in problem.rooms if r.room_type == room_type

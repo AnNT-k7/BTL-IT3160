@@ -43,6 +43,8 @@ def submit(manager, workspace, if_match, key, body):
         if active is not None and active.state not in TERMINAL:
             raise ApiError(409, 'job_active', extra={'job_id': active.id})
         kind = body['kind']
+        if workspace.base.formulation == 'ud2' and kind != 'solve':
+            raise ApiError(409, 'not_ready')
         mode = KIND_MODE.get(kind, body.get('mode'))
         parts = workspace.parts(mode)
         current = canonical_hash(parts)

@@ -1,0 +1,19 @@
+{
+  "paper": "https://doi.org/10.1016/j.cor.2026.107621",
+  "solver": {
+    "url": "https://github.com/iolab-uniud/cb-ctt.git",
+    "commit": "9cb3eb63040241fd1954ba49abcaba64461702f6",
+    "license": "CC-BY-4.0"
+  },
+  "easylocal": {
+    "url": "https://bitbucket.org/satt/easylocal-3.git",
+    "branch": "no_output",
+    "commit": "cc951564bb53074923fa6620fa9860153de465ff"
+  },
+  "irace": {
+    "version": "4.2.0",
+    "url": "https://cran.r-project.org/src/contrib/Archive/irace/irace_4.2.0.tar.gz",
+    "sha256": "58cfe6487141981a79411557e709061ffafca15a36289a71dd4e50a8afe4a7b1",
+    "role": "Offline parameter tuning; not needed to run the scheduling solver"
+  }
+}

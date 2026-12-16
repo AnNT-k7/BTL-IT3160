@@ -10,8 +10,9 @@ import type { Mode, RecordRow, ResultView } from '../types/api';
 
 type By = 'room' | 'teacher' | 'group';
 
-function keyOf(record: RecordRow, by: By) {
-  return by === 'room' ? record.room_id : by === 'teacher' ? record.teacher_id : record.group_id;
+function keysOf(record: RecordRow, by: By) {
+  return by === 'room' ? [record.room_id] : by === 'teacher' ? [record.teacher_id]
+    : record.curriculum_ids?.length ? record.curriculum_ids : [record.group_id || '—'];
 }
 
 function Grid({ result }: { result: ResultView }) {
@@ -19,10 +20,10 @@ function Grid({ result }: { result: ResultView }) {
   const [by, setBy] = useState<By>('room');
   const [layout, setLayout] = useState<'week' | 'list'>('week');
   const [changedOnly, setChangedOnly] = useState(false);
-  const keys = useMemo(() => [...new Set(schedule.records.map((r) => keyOf(r, by)))].sort(), [schedule, by]);
+  const keys = useMemo(() => [...new Set(schedule.records.flatMap((r) => keysOf(r, by)))].sort(), [schedule, by]);
   const [selected, setSelected] = useState('');
   const active = keys.includes(selected) ? selected : layout === 'week' ? keys[0] ?? '' : '';
-  const records = schedule.records.filter((r) => (!changedOnly || r.changed) && (!active || keyOf(r, by) === active));
+  const records = schedule.records.filter((r) => (!changedOnly || r.changed) && (!active || keysOf(r, by).includes(active)));
   const periods = Array.from({ length: schedule.periods_per_day }, (_, i) => i + 1);
 
   const cell = (day: string, period: number) =>
@@ -400,7 +401,7 @@ export function ResultsPage() {
               {t(mode === 'repair' ? 'screen.flow.repair_again' : 'screen.results.to_setup')}
             </button>
           )}
-          {feasible && mode === 'fresh' ? (
+          {feasible && mode === 'fresh' && workspace.data.formulation !== 'ud2' ? (
             <button type="button" className="secondary" disabled={running || state.busy} onClick={async () => {
               // One atomic request: adopting the result also switches the workspace to repair.
               if (await mutate((rev) => api.adoptBaseline(rev, 'fresh'), t('web.repair.baseline.adopt'))) navigate('/repair');
@@ -412,8 +413,8 @@ export function ResultsPage() {
 
       {feasible && result.quality ? <dl className="metrics result-metrics" aria-label={t('metric.title')}>
         <div><dt>{t('metric.utility')}</dt><dd>{num(result.quality.total)}</dd><small>{t('screen.flow.lower_better')}</small></div>
-        <div><dt>{t(result.changes ? 'screen.flow.moved_count' : 'metric.late')}</dt><dd>{num(result.changes ? result.changes.counts.moved : result.quality.late)}</dd></div>
-        <div><dt>{t(result.changes ? 'metric.cost' : 'metric.gaps')}</dt><dd>{num(result.changes ? result.changes.counts.cost : result.quality.gaps)}</dd></div>
+        <div><dt>{t(result.quality.formulation === 'ud2' ? 'ud2.capacity' : result.changes ? 'screen.flow.moved_count' : 'metric.late')}</dt><dd>{num(result.quality.formulation === 'ud2' ? result.quality.room_capacity ?? 0 : result.changes ? result.changes.counts.moved : result.quality.late)}</dd></div>
+        <div><dt>{t(result.quality.formulation === 'ud2' ? 'ud2.stability' : result.changes ? 'metric.cost' : 'metric.gaps')}</dt><dd>{num(result.quality.formulation === 'ud2' ? result.quality.room_stability ?? 0 : result.changes ? result.changes.counts.cost : result.quality.gaps)}</dd></div>
       </dl> : null}
 
       {feasible && result.schedule ? <ResultPanes result={result} /> : null}
@@ -423,14 +424,21 @@ export function ResultsPage() {
           <summary><strong>{t('metric.title')}</strong><span className="muted small">{t('screen.flow.quality_details')}</span></summary>
           <dl className="metrics">
             <div><dt>{t('metric.utility')}</dt><dd>{num(result.quality.total)}</dd></div>
-            <div><dt>{t('metric.late')}</dt><dd>{num(result.quality.late)}</dd></div>
-            <div><dt>{t('metric.gaps')}</dt><dd>{num(result.quality.gaps)}</dd></div>
-            <div><dt>{t('metric.preference')}</dt><dd>{num(result.quality.preference)}</dd></div>
+            {result.quality.formulation === 'ud2' ? <>
+              <div><dt>{t('ud2.capacity')}</dt><dd>{num(result.quality.room_capacity ?? 0)}</dd></div>
+              <div><dt>{t('ud2.stability')}</dt><dd>{num(result.quality.room_stability ?? 0)}</dd></div>
+              <div><dt>{t('ud2.days')}</dt><dd>{num(result.quality.min_working_days ?? 0)}</dd></div>
+              <div><dt>{t('ud2.isolated')}</dt><dd>{num(result.quality.isolated_lectures ?? 0)}</dd></div>
+            </> : <>
+              <div><dt>{t('metric.late')}</dt><dd>{num(result.quality.late)}</dd></div>
+              <div><dt>{t('metric.gaps')}</dt><dd>{num(result.quality.gaps)}</dd></div>
+              <div><dt>{t('metric.preference')}</dt><dd>{num(result.quality.preference)}</dd></div>
+            </>}
             {result.previous_utility !== null ? (
               <div><dt>{t('metric.previous_utility')}</dt><dd>{num(result.previous_utility)}</dd></div>
             ) : null}
           </dl>
-          <p className="muted small">{t('metric.quality_help')}</p>
+          <p className="muted small">{t(result.quality.formulation === 'ud2' ? 'ud2.fixed' : 'metric.quality_help')}</p>
           {result.improvement ? (
             <p>{t('result.improved', { before: num(result.improvement.before), after: num(result.improvement.after) })}</p>
           ) : null}
@@ -445,7 +453,7 @@ export function ResultsPage() {
           <span className="muted small">{t('screen.flow.optional')}</span></summary><Explain mode={mode} result={result} /></details>
       ) : null}
 
-      {['UNSAT', 'TIMEOUT'].includes(stateKey) ? <Recovery mode={mode} result={result} /> : null}
+      {['UNSAT', 'TIMEOUT'].includes(stateKey) && workspace.data.formulation !== 'ud2' ? <Recovery mode={mode} result={result} /> : null}
     </div>
   );
 }

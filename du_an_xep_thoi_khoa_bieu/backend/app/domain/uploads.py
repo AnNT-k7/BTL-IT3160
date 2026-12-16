@@ -4,9 +4,9 @@ Only the supported names are accepted; anything else is rejected without echoing
 the submitted name. Moved unchanged from the retired ``timetable_ui.uploads``.
 """
 DATA_FILES = ('sessions.csv', 'rooms.csv', 'availability.csv', 'config.json',
-              'preferences.csv', 'room_unavailability.csv', 'locked_sessions.csv', 'previous.csv')
+              'preferences.csv', 'room_unavailability.csv', 'locked_sessions.csv', 'previous.csv', 'instance.ectt')
 REQUIRED_FILES = DATA_FILES[:4]
-MAX_FILES = len(DATA_FILES)
+MAX_FILES = 8  # Eight CSV/JSON files, or ONE standalone benchmark file.
 MAX_FILE_BYTES = 2 * 1024 * 1024
 MAX_TOTAL_BYTES = 8 * 1024 * 1024
 
@@ -17,6 +17,15 @@ def merge_batch(cache, batch):
     ``problems`` is a list of ``(code, filename_or_None)``; a filename is only ever
     one of ``DATA_FILES``. Valid files of a batch are accepted even if others fail.
     """
+    benchmark = [(name, content) for name, content in batch
+                 if name.lower().endswith(('.ectt', '.ctt')) and not any(c in name for c in '/\\:')]
+    if benchmark:
+        if len(batch) != 1:
+            return dict(cache), [('unsupported', None)]
+        batch = [('instance.ectt', benchmark[0][1])]
+        cache = {}
+    elif batch:
+        cache = {k: v for k, v in cache.items() if k != 'instance.ectt'}
     merged = dict(cache)
     problems = []
     if len(batch) > MAX_FILES:

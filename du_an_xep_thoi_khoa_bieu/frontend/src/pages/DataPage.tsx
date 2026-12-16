@@ -102,7 +102,7 @@ export function DataPage() {
         <div className="choices" role="radiogroup" aria-label={t('task.label')}>
           {(['fresh', 'repair'] as Mode[]).map((mode) => (
             <label key={mode} className={`choice ${workspace.mode === mode ? 'selected' : ''}`}>
-              <input type="radio" name="task" aria-label={t(`task.${mode}`)} checked={workspace.mode === mode} disabled={locked} onChange={() => setMode(mode)} />
+              <input type="radio" name="task" aria-label={t(`task.${mode}`)} checked={workspace.mode === mode} disabled={locked || (data.formulation === 'ud2' && mode === 'repair')} onChange={() => setMode(mode)} />
               <span><strong>{t(`task.${mode}`)}</strong><span className="choice-description">{t(`task.${mode}.help`)}</span>
                 <span className="choice-route">{t(`screen.flow.route.${mode}`)} <span aria-hidden="true">→</span></span></span>
             </label>
@@ -126,13 +126,14 @@ export function DataPage() {
           <span className="eyebrow">{t('screen.flow.own_eyebrow')}</span>
           <h3>{t('data.source.upload')}</h3>
           <p className="muted small">{t('web.data.upload.help')}</p>
+          <p className="muted small">{t('ud2.upload')}</p>
         <div className="field upload-control">
           <span id="upload-label">{t('data.upload.label')}</span>
           <div className="row wrap">
             <label className={`button secondary file-button ${locked ? 'disabled' : ''}`}>
               {t('web.data.upload.choose')}
               <input ref={fileInput} className="sr-only" type="file" multiple aria-labelledby="upload-label"
-                accept=".csv,.json,text/csv,application/json" disabled={locked}
+                accept=".csv,.json,.ectt,.ctt,text/csv,application/json" disabled={locked}
                 onChange={(e) => void upload(e.target.files)} />
             </label>
           </div>
@@ -182,6 +183,7 @@ export function DataPage() {
         <p>{data.status === 'READY' ? t(`screen.data.ready.${workspace.mode}`) : t(`outcome.${data.status}.meaning`)}</p>
         <Issues items={data.issues} />
         {data.summary ? <p><strong>{t('data.summary', { ...data.summary })}</strong></p> : null}
+        {data.formulation === 'ud2' ? <p>{t('ud2.help')}</p> : null}
         {data.status === 'READY' ? (
           <div className="row wrap">
             {workspace.mode === 'repair' ? (
