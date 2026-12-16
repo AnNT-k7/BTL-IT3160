@@ -19,35 +19,35 @@ SUMMARY_CSV = ROOT / "data" / "cb_ctt" / "instances_summary.csv"
 BKS_JSON = ROOT / "data" / "cb_ctt" / "bks_reference.json"
 
 SOLVER_ORDER = [
-    "existing_as_is",
-    "csp_mrv_degree",
+    "csp_direct_ls",
+    "csp_period_mrv",
     "dom_wdeg",
     "tabu",
     "lns",
-    "cpsat_1w",
-    "cpsat_8w",
+    "cpsat_1t",
+    "cpsat_8t",
     "milp",
 ]
 
 SOLVER_LABELS = {
-    "existing_as_is": "Existing (as-is)",
-    "csp_mrv_degree": "CSP MRV+Deg",
+    "csp_direct_ls": "CSP Direct + LS",
+    "csp_period_mrv": "CSP Period (MRV+Deg)",
     "dom_wdeg": "dom/wdeg",
     "tabu": "Tabu Search",
     "lns": "LNS (ALNS)",
-    "cpsat_1w": "CP-SAT (1w)",
-    "cpsat_8w": "CP-SAT (8w)",
+    "cpsat_1t": "CP-SAT (1 thread)",
+    "cpsat_8t": "CP-SAT (8 threads)",
     "milp": "MILP (SCIP)",
 }
 
 SOLVER_COLORS = {
-    "existing_as_is": "#7f7f7f",
-    "csp_mrv_degree": "#bcbd22",
+    "csp_direct_ls": "#7f7f7f",
+    "csp_period_mrv": "#bcbd22",
     "dom_wdeg": "#1f77b4",
     "tabu": "#ff7f0e",
     "lns": "#2ca02c",
-    "cpsat_1w": "#9467bd",
-    "cpsat_8w": "#d62728",
+    "cpsat_1t": "#9467bd",
+    "cpsat_8t": "#d62728",
     "milp": "#8c564b",
 }
 
@@ -247,7 +247,7 @@ def analyze_run(
 
     # ---- Plot 1: Normalized Gap comparison across 21 comp instances ----
     fig, ax = plt.subplots(figsize=(13, 6))
-    plot_solvers = [s for s in ("existing_as_is", "dom_wdeg", "tabu", "lns", "cpsat_1w", "cpsat_8w", "milp") if s in solvers_present]
+    plot_solvers = [s for s in ("csp_direct_ls", "dom_wdeg", "tabu", "lns", "cpsat_1t", "cpsat_8t", "milp") if s in solvers_present]
     x = np.arange(len(instances_present))
     w = 0.8 / max(1, len(plot_solvers))
     for idx, s in enumerate(plot_solvers):
@@ -354,11 +354,11 @@ def analyze_run(
         mrv_bt = []
         wdeg_bt = []
         for ti in t_insts:
-            s_m = tight_df[(tight_df["instance"] == ti) & (tight_df["solver"] == "csp_mrv_degree")]
+            s_m = tight_df[(tight_df["instance"] == ti) & (tight_df["solver"] == "csp_period_mrv")]
             s_w = tight_df[(tight_df["instance"] == ti) & (tight_df["solver"] == "dom_wdeg")]
             mrv_bt.append(max(1.0, float(s_m["backtracks"].median())) if not s_m.empty else 1.0)
             wdeg_bt.append(max(1.0, float(s_w["backtracks"].median())) if not s_w.empty else 1.0)
-        ax.bar(x - 0.18, mrv_bt, width=0.36, label="CSP MRV+Degree (Period)")
+        ax.bar(x - 0.18, mrv_bt, width=0.36, label="CSP Period (MRV+Deg)")
         ax.bar(x + 0.18, wdeg_bt, width=0.36, label="dom/wdeg + Luby Restart")
         ax.set_yscale("log")
         ax.set_xticks(x)

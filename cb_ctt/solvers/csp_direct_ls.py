@@ -10,13 +10,13 @@ from ..models import CBCTTInstance, CBCTTSolution, SolveResult
 from .base import load_processed_instance, write_meta
 
 
-def solve_existing_as_is(
+def solve_csp_direct_ls(
     instance: CBCTTInstance,
     time_limit: float = 60.0,
     seed: int = 0,
     max_passes: int = 10,
 ) -> tuple[CBCTTSolution | None, SolveResult]:
-    """Faithful port of `timetable_ai/solver.py` (MRV + dynamic live_degree + FC + first-improvement LS) on UD2."""
+    """Direct `(period, room)` CSP backtracking (MRV + dynamic live degree + FC) followed by first-improvement LS."""
     start = time.perf_counter()
     deadline = start + time_limit
 
@@ -26,7 +26,7 @@ def solve_existing_as_is(
     unavail = set(instance.unavailable_pairs)
     conflict_sets = [set(adj) for adj in instance.course_conflicts]
 
-    # Full (period, room) domain per lecture — mirroring timetable_ai/constraints.py:domain()
+    # Full (period, room) domain per lecture (mirroring timetable_ai direct formulation)
     domains: list[list[tuple[int, int]]] = []
     for lec in instance.lectures:
         c = lec.course_idx
@@ -38,8 +38,7 @@ def solve_existing_as_is(
                 slots.append((p, r))
         domains.append(slots)
 
-    # Neighbor graph mirroring timetable_ai/solver.py L86-L95:
-    # conflict if same course, shared teacher/curriculum, OR shared possible room (which is all pairs in UD2).
+    # Neighbor graph: conflict if same course, shared teacher/curriculum, or shared candidate room
     possible_rooms = [{r for _, r in domains[i]} for i in range(n_lec)]
     neighbors: list[set[int]] = []
     for a in range(n_lec):
@@ -119,7 +118,7 @@ def solve_existing_as_is(
     if status != "FEASIBLE":
         elapsed = time.perf_counter() - start
         return None, SolveResult(
-            solver="existing_as_is",
+            solver="csp_direct_ls",
             instance=instance.name,
             seed=seed,
             threads=1,
@@ -138,7 +137,7 @@ def solve_existing_as_is(
         )
 
     ttff = time.perf_counter() - start
-    # Build solution & run Phase 2 local search (first-improvement 1-move + swap without delta eval)
+    # Phase 2 local search (first-improvement 1-move + swap without delta evaluation)
     cur_p = [assignment[i][0] for i in range(n_lec)]
     cur_r = [assignment[i][1] for i in range(n_lec)]
     current_sol = CBCTTSolution(lecture_period=cur_p, lecture_room=cur_r)
@@ -146,7 +145,6 @@ def solve_existing_as_is(
     best_cost = rep.soft_cost
     history: list[list[float | int]] = [[round(ttff, 4), best_cost]]
 
-    # Restore full unary domains for local search
     ls_domains: list[list[tuple[int, int]]] = []
     for lec in instance.lectures:
         c = lec.course_idx
@@ -160,7 +158,6 @@ def solve_existing_as_is(
         if time.perf_counter() >= deadline:
             break
         changed = False
-        # 1-move pass
         for sid in range(n_lec):
             if time.perf_counter() >= deadline:
                 break
@@ -186,7 +183,6 @@ def solve_existing_as_is(
             if changed:
                 break
 
-        # Swap pass
         if not changed and time.perf_counter() < deadline:
             for a in range(n_lec):
                 if time.perf_counter() >= deadline:
@@ -232,7 +228,7 @@ def solve_existing_as_is(
     final_rep = evaluate_ud2(instance, final_sol)
     elapsed = time.perf_counter() - start
     return final_sol, SolveResult(
-        solver="existing_as_is",
+        solver="csp_direct_ls",
         instance=instance.name,
         seed=seed,
         threads=1,
@@ -263,7 +259,7 @@ def main() -> int:
     args = parser.parse_args()
 
     inst = load_processed_instance(args.input)
-    sol, res = solve_existing_as_is(inst, time_limit=args.time_limit, seed=args.seed)
+    sol, res = solve_csp_direct_ls(inst, time_limit=args.time_limit, seed=args.seed)
     if sol is not None:
         write_sol(args.out_sol, inst, sol)
     else:

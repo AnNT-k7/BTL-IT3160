@@ -33,7 +33,7 @@ int main(int argc, char** argv) {
     }
     Instance inst = Instance::load(args.input);
     const std::string solver_name =
-        (args.heuristic == "mrv_degree") ? "csp_mrv_degree" : "dom_wdeg";
+        (args.heuristic == "mrv_degree") ? "csp_period_mrv" : "dom_wdeg";
 
     auto t0 = std::chrono::steady_clock::now();
     auto elapsed = [&]() {
@@ -322,7 +322,7 @@ int main(int argc, char** argv) {
                 history.emplace_back(now, best_cost);
             }
             if (args.stop_first || !use_dom_wdeg) {
-                break; // csp_mrv_degree or stop-first mode finishes once feasible
+                break; // csp_period_mrv or stop-first mode finishes once feasible
             }
             ++restarts;
         } else {

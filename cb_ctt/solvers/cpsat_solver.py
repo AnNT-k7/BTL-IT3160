@@ -173,7 +173,7 @@ def solve_cpsat(
         cp_model.UNKNOWN: "TIMEOUT",
     }
     status_str = status_map.get(raw_status, "TIMEOUT")
-    solver_name = f"cpsat_{threads}w"
+    solver_name = f"cpsat_{threads}t"
 
     if raw_status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         return None, SolveResult(

@@ -83,9 +83,9 @@ C:\msys64\ucrt64\bin\g++.exe -O3 -std=c++17 -static-libgcc -static-libstdc++ dat
 | :--- | :---: | :---: | ---: | :---: | :--- |
 | **LNS (ALNS C++20)** | **100.0%** | 0.0% | **81.57** | **1.64** | Lịch toàn trường chất lượng cao nhất trên 1 CPU |
 | **Tabu Search (C++20)** | **100.0%** | 0.0% | 89.57 | 2.02 | Hội tụ cực nhanh (15–60s) và ổn định trên bài lớn |
-| **CP-SAT (8 workers)** | **100.0%** | **33.3% (7/21)** | 116.90 | 2.33 | Quy mô nhỏ–vừa có máy đa nhân, cần chứng minh `OPTIMAL` |
+| **CP-SAT (8 threads)** | **100.0%** | **33.3% (7/21)** | 116.90 | 2.33 | Quy mô nhỏ–vừa có máy đa nhân, cần chứng minh `OPTIMAL` |
 | **`dom/wdeg` (C++20)** | **100.0%** | 0.0% | 402.71 | 4.14 | Kiểm tra khả thi / sửa lịch khẩn cấp khi thiếu phòng |
-| `CSP MRV+Degree` (C++20) | 95.2% | 0.0% | 789.50 | 5.43 | Đối chứng tác động của phân rã Period–Room |
-| CP-SAT (1 worker) | 100.0% | 0.0% | 4290.19 | 6.14 | Đối chứng công bằng 1 CPU cho CP-SAT |
-| **MILP (SCIP, 1 worker)** | 38.1% | 0.0% | 2127.12 | 7.05 | Tìm cận dưới toán học (Dual Bound) & bài toán nhỏ |
-| `CSP (p,r) + LS` (Python) | 81.0% | 0.0% | 5772.65 | 7.24 | Mô hình trực tiếp trên Python cho dữ liệu nhỏ |
+| `CSP Period (MRV+Deg)` | 95.2% | 0.0% | 789.50 | 5.43 | Đối chứng tác động của phân rã Period–Room |
+| CP-SAT (1 thread) | 100.0% | 0.0% | 4290.19 | 6.14 | Đối chứng công bằng 1 CPU cho CP-SAT |
+| **MILP (SCIP, 1 thread)** | 38.1% | 0.0% | 2127.12 | 7.05 | Tìm cận dưới toán học (Dual Bound) & bài toán nhỏ |
+| `CSP Direct + LS` (Python) | 81.0% | 0.0% | 5772.65 | 7.24 | Mô hình trực tiếp trên Python cho dữ liệu nhỏ |

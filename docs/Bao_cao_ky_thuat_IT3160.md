@@ -63,12 +63,12 @@ Hệ thống khảo sát **4 nhóm phương pháp AI / Tối ưu tổ hợp** (t
 
 | Nhóm phương pháp | Cấu hình | Ngôn ngữ / Lõi | Cơ chế hoạt động chính |
 | :--- | :--- | :--- | :--- |
-| **1. CSP Backtracking cổ điển** | `existing_as_is` | Python | Quay lui MRV + bậc động + Forward Checking trên miền trực tiếp `(period, room)`, kết hợp tìm kiếm cục bộ `1-move`/`swap` không đánh giá tăng dần (cài đặt theo [timetable_ai/solver.py](file:///d:/BTL-IT3160/timetable_ai/solver.py)). |
-| **1b. CSP có phân rã Period–Room** | `csp_mrv_degree` | C++20 | Cùng thuật toán MRV + bậc động + Forward Checking, nhưng chạy trên miền `period` (`uint64_t`) và gán phòng bằng Hungarian — giúp tách bạch rõ tác động của mô hình hóa. |
+| **1. CSP Backtracking cổ điển** | `csp_direct_ls` | Python | Quay lui MRV + bậc động + Forward Checking trên miền trực tiếp `(period, room)`, kết hợp tìm kiếm cục bộ `1-move`/`swap` không đánh giá tăng dần (cài đặt theo [timetable_ai/solver.py](file:///d:/BTL-IT3160/timetable_ai/solver.py)). |
+| **1b. CSP có phân rã Period–Room** | `csp_period_mrv` | C++20 | Cùng thuật toán MRV + bậc động + Forward Checking, nhưng chạy trên miền `period` (`uint64_t`) và gán phòng bằng Hungarian — giúp tách bạch rõ tác động của mô hình hóa. |
 | **2. CSP học trọng số ràng buộc** | `dom_wdeg` | C++20 | Thuật toán **dom/wdeg** (Boussemart et al., 2004): ưu tiên chọn biến có tỷ số $|D(X)| / \text{wdeg}(X)$ nhỏ nhất, tự tăng trọng số cạnh xung đột ($w_{\text{edge}}$) và sức chứa khung giờ ($w_{\text{cap}}$) khi xảy ra rỗng miền, kết hợp **Luby Restarts** và tối ưu anytime. |
 | **3. Metaheuristic Tìm kiếm cục bộ & Lân cận lớn** | `tabu` | C++20 | **Tabu Search** sử dụng bộ đánh giá tăng dần $\Delta$ $O(1)$ ([ud2_core.hpp](file:///d:/BTL-IT3160/cpp/include/ud2_core.hpp)) trên 4 cấu trúc láng giềng (`LectureMove`, `RoomMove`, `LectureSwap`, `KempeChainMove` + Hungarian), danh sách cấm động, tiêu chuẩn Aspiration và phá bế tắc (Diversification). |
 | | `lns` | C++20 | **Adaptive Large Neighborhood Search (ALNS)**: phá hủy thích nghi 10–28% số tiết qua 4 toán tử (`worst_penalty`, `curriculum_block`, `day_block`, `random`) và tái thiết qua 3 toán tử (`greedy_min_delta`, `regret_2`, `kempe_repair`) + Hungarian, chấp nhận nghiệm kiểu Simulated Annealing. |
-| **4. Tối ưu chính xác (Exact Solvers)** | `cpsat_1w`, `cpsat_8w` | Python $\to$ C++ (OR-Tools) | **CP-SAT** trên mô hình nhị phân phân tầng $(t_{c,p}, x_{c,p,r})$ với gộp clique xung đột; thử nghiệm cả **1 luồng (`1w`)** để công bằng CPU với metaheuristic và **8 luồng (`8w`)** để đo hiệu năng đa nhân tối đa. |
+| **4. Tối ưu chính xác (Exact Solvers)** | `cpsat_1t`, `cpsat_8t` | Python $\to$ C++ (OR-Tools) | **CP-SAT** trên mô hình nhị phân phân tầng $(t_{c,p}, x_{c,p,r})$ với gộp clique xung đột; thử nghiệm cả **1 luồng (`1 thread`)** để công bằng CPU với metaheuristic và **8 luồng (`8 threads`)** để đo hiệu năng đa nhân tối đa. |
 | | `milp` | Python $\to$ C++ (SCIP / HiGHS) | **MILP** trên cùng mô hình tuyến tính phân tầng (liên kết `RoomStability` dạng gộp hàng $\sum_p x_{c,p,r} \le L_c u_{c,r}$), cung cấp nghiệm nguyên và **cận dưới đối ngẫu (Dual Bound)**. |
 
 ---
@@ -86,38 +86,38 @@ Mọi cấu hình thuật toán đều xuất file `.sol` chuẩn ITC-2007 và �
    - Kiểm tra gói gọn nhẹ `python -m timetable_ai --data data --no-optimize`: **PASSED** (`FEASIBLE`, `score = 48.0`, `hard_violations = 0`).
 3. **Kiểm chứng toàn bộ 404 lượt chạy Benchmark**:
    - Toàn bộ **294 lượt Tier 1 + 78 lượt Tier 2 + 32 lượt Tight = 404 lượt** đều đạt **0 `oracle_mismatch`** và **0 vi phạm ràng buộc cứng** ở các nghiệm khả thi.
-   - Đối chiếu chéo 3 file `.sol` sinh ra trực tiếp bằng `validator.exe UD2`: `comp01__tabu__s0.sol` (**5**), `comp07__lns__s0.sol` (**43**), `comp04__cpsat_8w__s0.sol` (**35**) đều khớp tuyệt đối.
+   - Đối chiếu chéo 3 file `.sol` sinh ra trực tiếp bằng `validator.exe UD2`: `comp01__tabu__s0.sol` (**5**), `comp07__lns__s0.sol` (**43**), `comp04__cpsat_8t__s0.sol` (**35**) đều khớp tuyệt đối.
 
 ---
 
 ## 5. Kết quả Thực nghiệm Định lượng
 
 ### 5.1. Tier 1 — Toàn bộ 21 bài toán `comp01`–`comp21` (Giới hạn `60s`)
-Chạy công bằng trên máy 14 CPU (tối đa 10 tiến trình 1 luồng chạy song song; `cpsat_8w` chạy tuần tự từng bài toán). Thuật toán ngẫu nhiên (`dom_wdeg`, `tabu`, `lns`) chạy **3 seed/bài** (63 lượt); thuật toán tất định/đa luồng chạy **1 lượt/bài** (21 lượt). Khoảng cách chuẩn hóa tính theo $\text{NormGap} = \frac{\text{cost} - \text{ref\_best}}{\text{ref\_best} + 1}$ để tránh chia cho 0 tại `comp11` (`ref_best = 0`).
+Chạy công bằng trên máy 14 CPU (tối đa 10 tiến trình 1 luồng chạy song song; `cpsat_8t` chạy tuần tự từng bài toán). Thuật toán ngẫu nhiên (`dom_wdeg`, `tabu`, `lns`) chạy **3 seed/bài** (63 lượt); thuật toán tất định/đa luồng chạy **1 lượt/bài** (21 lượt). Khoảng cách chuẩn hóa tính theo $\text{NormGap} = \frac{\text{cost} - \text{ref\_best}}{\text{ref\_best} + 1}$ để tránh chia cho 0 tại `comp11` (`ref_best = 0`).
 
 | Cấu hình | Số lượt | Khả thi (%) | Tối ưu (%) | Mean Best | Mean Median | Mean Norm. Gap (%) | Avg Rank | Median TTFF (s) |
 | :--- | :---: | :---: | :---: | ---: | ---: | ---: | :---: | ---: |
 | **LNS (ALNS)** | 63 | **100.0%** | 0.0% | **81.57** | **88.00** | **19.28%** | **1.64** | 0.0008 |
 | **Tabu Search** | 63 | **100.0%** | 0.0% | 89.57 | 93.33 | 32.34% | 2.02 | **0.0007** |
-| **CP-SAT (8w)** | 21 | **100.0%** | **33.3% (7/21)** | 116.90 | 116.90 | 102.75% | 2.33 | 2.6386 |
+| **CP-SAT (8 threads)** | 21 | **100.0%** | **33.3% (7/21)** | 116.90 | 116.90 | 102.75% | 2.33 | 2.6386 |
 | **dom/wdeg** | 63 | **100.0%** | 0.0% | 402.71 | 413.62 | 1423.39% | 4.14 | 0.0016 |
-| **CSP MRV+Deg** | 21 | 95.2% | 0.0% | 789.50 | 789.50 | 3923.00% | 5.43 | 0.0007 |
-| **CP-SAT (1w)** | 21 | **100.0%** | 0.0% | 4290.19 | 4290.19 | 11070.34% | 6.14 | 9.9272 |
+| **CSP Period (MRV+Deg)** | 21 | 95.2% | 0.0% | 789.50 | 789.50 | 3923.00% | 5.43 | 0.0007 |
+| **CP-SAT (1 thread)** | 21 | **100.0%** | 0.0% | 4290.19 | 4290.19 | 11070.34% | 6.14 | 9.9272 |
 | **MILP (SCIP)** | 21 | 38.1% | 0.0% | 2127.12 | 2127.12 | 5159.63% | 7.05 | - |
-| **Existing (as-is)** | 21 | 81.0% | 0.0% | 5772.65 | 5772.65 | 19676.06% | 7.24 | 1.2578 |
+| **CSP Direct + LS** | 21 | 81.0% | 0.0% | 5772.65 | 5772.65 | 19676.06% | 7.24 | 1.2578 |
 
 ![Tier 1 Normalized Gap](results/plots/01_tier1_normalized_gap.png)
 
 ![Soft Constraint Penalty Breakdown](results/plots/02_soft_breakdown.png)
 
 **Kiểm định thống kê Wilcoxon theo cặp trên Tier 1 ($n=21$):**
-- `lns` vượt trội có ý nghĩa thống kê trước `tabu` ($W = 26.0, p = 0.009478$, thắng 13 / thua 5 / hòa 3) và trước `cpsat_8w` ($W = 31.5, p = 0.010599$, thắng 13 / thua 6 / hòa 2).
-- `tabu` vượt trội có ý nghĩa thống kê trước `cpsat_8w` ($W = 37.5, p = 0.020608$, thắng 13 / thua 6 / hòa 2).
-- Trên **cùng ngân sách 1 luồng CPU**, `lns`, `tabu` và `dom/wdeg` đều thắng áp đảo `cpsat_1w` và `milp` ($p \le 9.2 \times 10^{-5}$).
+- `lns` vượt trội có ý nghĩa thống kê trước `tabu` ($W = 26.0, p = 0.009478$, thắng 13 / thua 5 / hòa 3) và trước `cpsat_8t` ($W = 31.5, p = 0.010599$, thắng 13 / thua 6 / hòa 2).
+- `tabu` vượt trội có ý nghĩa thống kê trước `cpsat_8t` ($W = 37.5, p = 0.020608$, thắng 13 / thua 6 / hòa 2).
+- Trên **cùng ngân sách 1 luồng CPU**, `lns`, `tabu` và `dom/wdeg` đều thắng áp đảo `cpsat_1t` và `milp` ($p \le 9.2 \times 10^{-5}$).
 
 ### 5.2. Tier 2 — Khả năng hội tụ trong `180s` trên 6 bài toán đại diện
 
-| Bài toán | `ref_best` | `existing_as_is` | `dom_wdeg` | `tabu` | `lns` | `cpsat_1w` | `cpsat_8w` | `milp` |
+| Bài toán | `ref_best` | `csp_direct_ls` | `dom_wdeg` | `tabu` | `lns` | `cpsat_1t` | `cpsat_8t` | `milp` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `comp01` (Nhỏ) | 5 | TIMEOUT | 174 (med 186.0) | **5** (med 5.0) | **5** (med 5.0) | 11 | **5 (OPT)** | 65 |
 | `comp11` (Nhỏ) | 0 | 1468 | 110 (med 119.0) | **0** (med 0.0) | **0** (med 0.0) | 42 | **0 (OPT)** | 28 |
@@ -133,9 +133,9 @@ Chạy công bằng trên máy 14 CPU (tối đa 10 tiến trình 1 luồng ch�
 ![Tight CSP Backtracks Reduction](results/plots/04_tight_csp_backtracks.png)
 
 - Trên biến thể khả thi siết phòng **`comp05_tight_r5`** (`utilization = 0.8444`):
-  - `csp_mrv_degree`: **TIMEOUT 30s** sau `53.162.130` nút (`29.267.554` backtracks).
+  - `csp_period_mrv`: **TIMEOUT 30s** sau `53.162.130` nút (`29.267.554` backtracks).
   - `dom/wdeg`: Giải thành công cả **3/3 seed trong `0.030–0.041s`** chỉ với `2.394–2.416` nút (`1.230–1.240` backtracks) — **giảm backtrack hơn 23.000 lần**.
-- Trên `comp05` gốc trong Tier 1 (`60s`): `csp_mrv_degree` và `existing_as_is` đều hết giờ không tìm được lịch, trong khi `dom/wdeg` đạt **100%** khả thi trên toàn bộ 21 bài toán.
+- Trên `comp05` gốc trong Tier 1 (`60s`): `csp_period_mrv` và `csp_direct_ls` đều hết giờ không tìm được lịch, trong khi `dom/wdeg` đạt **100%** khả thi trên toàn bộ 21 bài toán.
 - Trên biến thể vô nghiệm `comp05_tight_p5`, cả hai chứng minh `UNSAT` dưới 1 giây; riêng biến thể cực gắt `comp18_tight_r4` (`UNSAT` tại `util=0.9583`), cả hai hết giờ 30s do không có học mệnh đề xung đột (CDCL).
 
 ---
@@ -149,21 +149,21 @@ Từ số liệu thực nghiệm trên, dự án tổng hợp **5 nhận định
 | Nhu cầu cụ thể của người sử dụng | Thuật toán khuyến nghị | Cơ sở từ kết quả thực nghiệm |
 | :--- | :--- | :--- |
 | **1. Xếp lịch toàn trường / nhiều khoa, ưu tiên chất lượng cao nhất trong 1–3 phút (máy cá nhân hoặc 1 CPU)** | **LNS (ALNS)** *(hoặc **Tabu Search** nếu muốn hội tụ cực nhanh trong 15–30s đầu)* | Đứng **#1** (`avg_rank = 1.64`, mean `81.57` ở 60s) và **#2** (`avg_rank = 2.02`, mạnh nhất trên `comp07` = `22` ở 180s), thắng có ý nghĩa thống kê toàn bộ các phương pháp khác ($p \le 0.021$) và chỉ cần **1 luồng CPU**. |
-| **2. Quy mô nhỏ–vừa có máy đa nhân (8+ CPU), cần bằng chứng tối ưu toàn cục (`OPTIMAL`)** | **CP-SAT (8 workers)** | Chứng minh thành công **`OPTIMAL` trên 7/21 bài toán** ngay trong 60s (`comp01, comp04, comp08, comp11, comp13, comp14, comp16`). *Lưu ý quan trọng*: không nên dùng CP-SAT nếu chỉ cấp 1 luồng CPU (`cpsat_1w` tụt xuống mean `4290.19`). |
+| **2. Quy mô nhỏ–vừa có máy đa nhân (8+ CPU), cần bằng chứng tối ưu toàn cục (`OPTIMAL`)** | **CP-SAT (8 threads)** | Chứng minh thành công **`OPTIMAL` trên 7/21 bài toán** ngay trong 60s (`comp01, comp04, comp08, comp11, comp13, comp14, comp16`). *Lưu ý quan trọng*: không nên dùng CP-SAT nếu chỉ cấp 1 luồng CPU (`cpsat_1t` tụt xuống mean `4290.19`). |
 | **3. Kiểm tra nhanh tính khả thi hoặc sửa lịch khẩn cấp khi thiếu phòng / đổi giờ hàng loạt** | **`dom/wdeg` (kết hợp phân rã Period–Room)** | Đạt **100% khả thi** trên cả 21 `comp` (kể cả `comp05` mà `MRV+Degree` thất bại), tìm lịch hợp lệ trong **~1.6 ms** và giảm số lần quay lui **>23.000×** trên `comp05_tight_r5`. |
 | **4. Nghiên cứu đối chiếu cận dưới toán học hoặc bài toán quy mô nhỏ với ràng buộc tuyến tính thuần** | **MILP (SCIP / HiGHS)** | Chứng minh `OPTIMAL = 0` trên `toy` (`SCIP`) và `comp11` (`HIGHS` trong `7.29s`), cung cấp cận dưới đối ngẫu (`comp01 = 4.0`, `comp04 = 35.0`), nhưng không phù hợp để chạy thực tế cho bài toán lớn (`38.1%` khả thi ở 60s). |
-| **5. Bài toán tuần học đơn giản (~20–30 buổi), cần hệ thống Python thuần dễ nhúng, không cài thư viện ngoài** | **CSP Backtracking + Local Search (`timetable_ai`)** | Chạy tức thời trên dữ liệu nhỏ (`0.006s` trên `data/` mẫu, `score = 48.0`), không phụ thuộc trình biên dịch hay thư viện ngoài; nhưng không mở rộng sang dữ liệu lớn nhiều ràng buộc (`existing_as_is` chỉ đạt `81%` khả thi trên `comp`). |
+| **5. Bài toán tuần học đơn giản (~20–30 buổi), cần hệ thống Python thuần dễ nhúng, không cài thư viện ngoài** | **CSP Backtracking + Local Search (`timetable_ai`)** | Chạy tức thời trên dữ liệu nhỏ (`0.006s` trên `data/` mẫu, `score = 48.0`), không phụ thuộc trình biên dịch hay thư viện ngoài; nhưng không mở rộng sang dữ liệu lớn nhiều ràng buộc (`csp_direct_ls` chỉ đạt `81%` khả thi trên `comp`). |
 
 ### 6.2. Ba bài học kỹ thuật rút ra từ thực nghiệm
-1. **Cách mô hình hóa quyết định một nửa hiệu năng**: Chỉ riêng việc chuyển từ miền trực tiếp `(period, room)` (`existing_as_is`, mean `5772.65`) sang phân rã **Period–Room + Hungarian** (`csp_mrv_degree`, mean `789.50`) đã giảm điểm phạt trung bình **hơn 7 lần** trước cả khi dùng metaheuristic.
+1. **Cách mô hình hóa quyết định một nửa hiệu năng**: Chỉ riêng việc chuyển từ miền trực tiếp `(period, room)` (`csp_direct_ls`, mean `5772.65`) sang phân rã **Period–Room + Hungarian** (`csp_period_mrv`, mean `789.50`) đã giảm điểm phạt trung bình **hơn 7 lần** trước cả khi dùng metaheuristic.
 2. **Đánh đổi giữa tốc độ lặp $\Delta$-eval và suy luận toàn cục**: Trên bài toán nhiều tiết cô lập (`CurriculumCompactness`), mô hình CP-SAT phải tạo hàng nghìn biến phụ nhị phân nên cây tìm kiếm lớn; ngược lại, `LNS` và `Tabu` viết bằng C++20 `-O3` đánh giá hàng chục nghìn bước $\Delta$ $O(1)$ mỗi giây nên hạ điểm phạt sâu hơn hẳn trên bài toán lớn (`comp07`, `comp20`).
-3. **Đa nhân là yếu tố sống còn với CP-SAT**: Chênh lệch giữa `cpsat_1w` (mean `4290.19`, `0/21 OPTIMAL`) và `cpsat_8w` (mean `116.90`, `7/21 OPTIMAL`) cho thấy không thể đánh giá CP-SAT công bằng nếu bỏ qua thông số số luồng CPU.
+3. **Đa nhân là yếu tố sống còn với CP-SAT**: Chênh lệch giữa `cpsat_1t` (mean `4290.19`, `0/21 OPTIMAL`) và `cpsat_8t` (mean `116.90`, `7/21 OPTIMAL`) cho thấy không thể đánh giá CP-SAT công bằng nếu bỏ qua thông số số luồng CPU.
 
 ---
 
 ## 7. Hạn chế & Hướng phát triển
 
-- **Hạn chế hiện tại**: Thực nghiệm tập trung vào bộ ràng buộc chuẩn UD2 (chưa xét ràng buộc cứng theo phòng chuyên dụng của biến thể UD3/UD4 hoặc khoảng cách di chuyển giữa các tòa nhà của UD5); `existing_as_is` chạy trên Python thuần trong khi `dom_wdeg`/`tabu`/`lns` chạy trên C++20 (tuy nhiên yếu tố ngôn ngữ đã được kiểm soát riêng thông qua mốc `csp_mrv_degree` viết cùng C++20 và `cpsat_1w` cùng 1 luồng).
+- **Hạn chế hiện tại**: Thực nghiệm tập trung vào bộ ràng buộc chuẩn UD2 (chưa xét ràng buộc cứng theo phòng chuyên dụng của biến thể UD3/UD4 hoặc khoảng cách di chuyển giữa các tòa nhà của UD5); `csp_direct_ls` chạy trên Python thuần trong khi `dom_wdeg`/`tabu`/`lns` chạy trên C++20 (tuy nhiên yếu tố ngôn ngữ đã được kiểm soát riêng thông qua mốc `csp_period_mrv` viết cùng C++20 và `cpsat_1t` cùng 1 luồng).
 - **Hướng phát triển tiếp theo**:
   1. **Kiến trúc lai (Matheuristic Warm-Start)**: Dùng `LNS` hoặc `Tabu Search` chạy 10–15 giây tạo nghiệm cận tối ưu làm gợi ý ban đầu (`AddHint`) cho `CP-SAT` để vừa đạt chất lượng nghiệm cao nhất vừa rút ngắn thời gian chứng minh `OPTIMAL`.
   2. **Mở rộng sang UD3/UD4 và dữ liệu thực tế HUST**: Tích hợp ràng buộc phòng thí nghiệm/thực hành, tiết đôi liên tiếp và dữ liệu học phần thực tế từ hệ thống quản lý đào tạo.

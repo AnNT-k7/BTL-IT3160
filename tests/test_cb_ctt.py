@@ -13,7 +13,7 @@ from cb_ctt.parser import parse_ectt
 from cb_ctt.rooms import assign_all_rooms
 from cb_ctt.solvers.base import load_processed_instance
 from cb_ctt.solvers.cpsat_solver import solve_cpsat
-from cb_ctt.solvers.existing import solve_existing_as_is
+from cb_ctt.solvers.csp_direct_ls import solve_csp_direct_ls
 from cb_ctt.solvers.milp_solver import solve_milp
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,7 +81,7 @@ def test_cross_solver_exact_toy_and_comp11():
 def test_all_solvers_valid_and_cross_language_eval_match(tmp_path):
     inst = load_processed_instance(PROCESSED / "comp01.json")
 
-    # Test C++ binaries: csp_mrv_degree, dom_wdeg, tabu, lns
+    # Test C++ binaries: csp_period_mrv, dom_wdeg, tabu, lns
     cpp_cases = [
         ("csp_solver.exe", ["--heuristic", "mrv_degree", "--stop-first"]),
         ("csp_solver.exe", ["--heuristic", "dom_wdeg"]),
@@ -113,9 +113,9 @@ def test_all_solvers_valid_and_cross_language_eval_match(tmp_path):
         assert rep.soft_cost == meta["soft_cost"]
         assert rep.soft_breakdown() == meta["soft_breakdown"]
 
-    # Test Python existing_as_is, cpsat_1w, milp on comp01 (short time budget)
-    # Note: existing_as_is uses full (period, room) domain without symmetry breaking, so 3s on tight comp01 may TIMEOUT
-    sol_ex, res_ex = solve_existing_as_is(inst, time_limit=3.0, seed=0)
+    # Test Python csp_direct_ls, cpsat_1t, milp on comp01 (short time budget)
+    # Note: csp_direct_ls uses full (period, room) domain without symmetry breaking, so 3s on tight comp01 may TIMEOUT
+    sol_ex, res_ex = solve_csp_direct_ls(inst, time_limit=3.0, seed=0)
     assert res_ex.status in ("FEASIBLE", "TIMEOUT")
     if res_ex.feasible:
         assert res_ex.hard_violations == 0 and sol_ex is not None
@@ -127,10 +127,10 @@ def test_all_solvers_valid_and_cross_language_eval_match(tmp_path):
     assert res_mp.feasible and res_mp.hard_violations == 0 and sol_mp is not None
 
 
-def test_existing_tie_break_fidelity():
-    # Verify existing_as_is solves toy cleanly with zero hard violations
+def test_csp_direct_ls_on_toy():
+    # Verify csp_direct_ls solves toy cleanly with zero hard violations
     toy = load_processed_instance(PROCESSED / "toy.json")
-    sol, res = solve_existing_as_is(toy, time_limit=5.0, seed=0)
+    sol, res = solve_csp_direct_ls(toy, time_limit=5.0, seed=0)
     assert res.feasible
     assert res.hard_violations == 0
     assert sol is not None

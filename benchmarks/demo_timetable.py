@@ -24,12 +24,12 @@ CPP_BIN = ROOT / "cpp" / "bin"
 PY_EXE = sys.executable
 
 SOLVER_LABELS = {
-    "existing_as_is": "Existing (as-is)",
-    "csp_mrv_degree": "CSP MRV+Degree",
-    "dom_wdeg": "dom/wdeg",
+    "csp_direct_ls": "CSP Direct + LS (Python)",
+    "csp_period_mrv": "CSP Period (MRV+Deg)",
+    "dom_wdeg": "dom/wdeg (C++20)",
     "tabu": "Tabu Search (C++20)",
     "lns": "LNS / ALNS (C++20)",
-    "cpsat_8w": "CP-SAT (8 workers)",
+    "cpsat_8t": "CP-SAT (8 threads)",
 }
 
 
@@ -39,9 +39,9 @@ def _run_solver(cfg: str, inst_name: str, time_limit: float, tmp_dir: Path) -> t
     sol_path = tmp_dir / f"{inst_name}__{cfg}.sol"
     meta_path = tmp_dir / f"{inst_name}__{cfg}.json"
 
-    if cfg == "existing_as_is":
-        cmd = [PY_EXE, "-m", "cb_ctt.solvers.existing", "--input", str(json_file), "--time-limit", str(time_limit), "--seed", "0", "--threads", "1", "--out-sol", str(sol_path), "--out-meta", str(meta_path)]
-    elif cfg == "csp_mrv_degree":
+    if cfg == "csp_direct_ls":
+        cmd = [PY_EXE, "-m", "cb_ctt.solvers.csp_direct_ls", "--input", str(json_file), "--time-limit", str(time_limit), "--seed", "0", "--threads", "1", "--out-sol", str(sol_path), "--out-meta", str(meta_path)]
+    elif cfg == "csp_period_mrv":
         cmd = [str(CPP_BIN / "csp_solver.exe"), "--input", str(in_file), "--heuristic", "mrv_degree", "--stop-first", "--time-limit", str(time_limit), "--seed", "0", "--threads", "1", "--out-sol", str(sol_path), "--out-meta", str(meta_path)]
     elif cfg == "dom_wdeg":
         cmd = [str(CPP_BIN / "csp_solver.exe"), "--input", str(in_file), "--heuristic", "dom_wdeg", "--time-limit", str(time_limit), "--seed", "0", "--threads", "1", "--out-sol", str(sol_path), "--out-meta", str(meta_path)]
@@ -49,7 +49,7 @@ def _run_solver(cfg: str, inst_name: str, time_limit: float, tmp_dir: Path) -> t
         cmd = [str(CPP_BIN / "tabu_solver.exe"), "--input", str(in_file), "--time-limit", str(time_limit), "--seed", "0", "--threads", "1", "--out-sol", str(sol_path), "--out-meta", str(meta_path)]
     elif cfg == "lns":
         cmd = [str(CPP_BIN / "lns_solver.exe"), "--input", str(in_file), "--time-limit", str(time_limit), "--seed", "0", "--threads", "1", "--out-sol", str(sol_path), "--out-meta", str(meta_path)]
-    elif cfg == "cpsat_8w":
+    elif cfg == "cpsat_8t":
         cmd = [PY_EXE, "-m", "cb_ctt.solvers.cpsat_solver", "--input", str(json_file), "--time-limit", str(time_limit), "--seed", "0", "--threads", "8", "--out-sol", str(sol_path), "--out-meta", str(meta_path)]
     else:
         raise ValueError(f"Unsupported demo solver: {cfg}")
@@ -314,7 +314,7 @@ def main() -> int:
     parser.add_argument("--instance", default="comp01", help="Instance name in data/cb_ctt/processed (e.g. toy, comp01, comp04)")
     parser.add_argument("--time-limit", type=float, default=3.0, help="Seconds per solver")
     parser.add_argument("--out", default="docs/demo_comp01.html", help="Output HTML file path")
-    parser.add_argument("--include-existing", action="store_true", help="Also run existing_as_is Python port")
+    parser.add_argument("--include-direct-csp", action="store_true", help="Also run csp_direct_ls Python solver")
     args = parser.parse_args()
 
     json_file = PROCESSED_DIR / f"{args.instance}.json"
@@ -322,9 +322,9 @@ def main() -> int:
         raise FileNotFoundError(f"Processed instance not found: {json_file}")
     inst = load_processed_instance(json_file)
 
-    solvers = ["csp_mrv_degree", "dom_wdeg", "tabu", "lns", "cpsat_8w"]
-    if args.include_existing or args.instance == "toy":
-        solvers.insert(0, "existing_as_is")
+    solvers = ["csp_period_mrv", "dom_wdeg", "tabu", "lns", "cpsat_8t"]
+    if args.include_direct_csp or args.instance == "toy":
+        solvers.insert(0, "csp_direct_ls")
 
     results: list[dict[str, Any]] = []
     solutions: dict[str, CBCTTSolution] = {}

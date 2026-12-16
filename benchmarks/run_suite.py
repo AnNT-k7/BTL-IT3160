@@ -41,9 +41,9 @@ def _build_command(
     in_file = data_dir / f"{inst_name}.in"
     json_file = data_dir / f"{inst_name}.json"
 
-    if solver_cfg == "existing_as_is":
+    if solver_cfg == "csp_direct_ls":
         cmd = [
-            PY_EXE, "-m", "cb_ctt.solvers.existing",
+            PY_EXE, "-m", "cb_ctt.solvers.csp_direct_ls",
             "--input", str(json_file),
             "--time-limit", str(time_limit),
             "--seed", str(seed),
@@ -52,7 +52,7 @@ def _build_command(
             "--out-meta", str(out_meta),
         ]
         return cmd, 1
-    if solver_cfg == "csp_mrv_degree":
+    if solver_cfg == "csp_period_mrv":
         cmd = [
             str(CPP_BIN / "csp_solver.exe"),
             "--input", str(in_file),
@@ -102,7 +102,7 @@ def _build_command(
             "--out-meta", str(out_meta),
         ]
         return cmd, 1
-    if solver_cfg == "cpsat_1w":
+    if solver_cfg == "cpsat_1t":
         cmd = [
             PY_EXE, "-m", "cb_ctt.solvers.cpsat_solver",
             "--input", str(json_file),
@@ -113,7 +113,7 @@ def _build_command(
             "--out-meta", str(out_meta),
         ]
         return cmd, 1
-    if solver_cfg == "cpsat_8w":
+    if solver_cfg == "cpsat_8t":
         cmd = [
             PY_EXE, "-m", "cb_ctt.solvers.cpsat_solver",
             "--input", str(json_file),
@@ -233,14 +233,14 @@ def build_jobs(profile: str, run_dir: Path, custom_time: float | None = None) ->
     if profile == "pilot":
         t = custom_time if custom_time is not None else 30.0
         for inst in PILOT_INSTANCES:
-            for cfg in ("existing_as_is", "csp_mrv_degree", "dom_wdeg", "tabu", "lns", "cpsat_1w", "cpsat_8w", "milp"):
+            for cfg in ("csp_direct_ls", "csp_period_mrv", "dom_wdeg", "tabu", "lns", "cpsat_1t", "cpsat_8t", "milp"):
                 jobs.append(
                     {"instance": inst, "solver": cfg, "seed": 0, "time_limit": t, "data_dir": str(PROCESSED_DIR), "run_dir": str(run_dir)}
                 )
     elif profile == "tier1":
         t = custom_time if custom_time is not None else 60.0
         for inst in ALL_COMP:
-            for cfg in ("existing_as_is", "csp_mrv_degree", "cpsat_1w", "cpsat_8w", "milp"):
+            for cfg in ("csp_direct_ls", "csp_period_mrv", "cpsat_1t", "cpsat_8t", "milp"):
                 jobs.append(
                     {"instance": inst, "solver": cfg, "seed": 0, "time_limit": t, "data_dir": str(PROCESSED_DIR), "run_dir": str(run_dir)}
                 )
@@ -252,7 +252,7 @@ def build_jobs(profile: str, run_dir: Path, custom_time: float | None = None) ->
     elif profile == "tier2":
         t = custom_time if custom_time is not None else 180.0
         for inst in TIER2_INSTANCES:
-            for cfg in ("existing_as_is", "cpsat_1w", "cpsat_8w", "milp"):
+            for cfg in ("csp_direct_ls", "cpsat_1t", "cpsat_8t", "milp"):
                 jobs.append(
                     {"instance": inst, "solver": cfg, "seed": 0, "time_limit": t, "data_dir": str(PROCESSED_DIR), "run_dir": str(run_dir)}
                 )
@@ -270,7 +270,7 @@ def build_jobs(profile: str, run_dir: Path, custom_time: float | None = None) ->
         for row in tight_rows:
             inst = row["name"]
             jobs.append(
-                {"instance": inst, "solver": "csp_mrv_degree", "seed": 0, "time_limit": t, "data_dir": str(TIGHT_DIR), "run_dir": str(run_dir), "stop_first": True}
+                {"instance": inst, "solver": "csp_period_mrv", "seed": 0, "time_limit": t, "data_dir": str(TIGHT_DIR), "run_dir": str(run_dir), "stop_first": True}
             )
             for seed in (0, 1, 2):
                 jobs.append(
@@ -308,8 +308,8 @@ def main() -> int:
     if not pending:
         return 0
 
-    single_jobs = [j for j in pending if j["solver"] != "cpsat_8w"]
-    multi_jobs = [j for j in pending if j["solver"] == "cpsat_8w"]
+    single_jobs = [j for j in pending if j["solver"] != "cpsat_8t"]
+    multi_jobs = [j for j in pending if j["solver"] == "cpsat_8t"]
 
     t0 = time.perf_counter()
     completed = 0
