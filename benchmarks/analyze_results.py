@@ -40,6 +40,17 @@ SOLVER_LABELS = {
     "milp": "MILP (SCIP)",
 }
 
+SOLVER_COLORS = {
+    "existing_as_is": "#7f7f7f",
+    "csp_mrv_degree": "#bcbd22",
+    "dom_wdeg": "#1f77b4",
+    "tabu": "#ff7f0e",
+    "lns": "#2ca02c",
+    "cpsat_1w": "#9467bd",
+    "cpsat_8w": "#d62728",
+    "milp": "#8c564b",
+}
+
 
 def _df_to_markdown(df: pd.DataFrame) -> str:
     cols = list(df.columns)
@@ -281,14 +292,14 @@ def analyze_run(
         n_sub = len(t2_insts)
         cols = min(3, n_sub)
         rows_cnt = int(np.ceil(n_sub / cols))
-        fig, axes = plt.subplots(rows_cnt, cols, figsize=(5 * cols, 4 * rows_cnt), squeeze=False)
+        fig, axes = plt.subplots(rows_cnt, cols, figsize=(5 * cols, 4.2 * rows_cnt), squeeze=False)
+        legend_handles = {}
         for idx, inst_name in enumerate(t2_insts):
             ax = axes[idx // cols][idx % cols]
             for s in solvers_present:
                 sub = t2_df[(t2_df["instance"] == inst_name) & (t2_df["solver"] == s)]
                 if sub.empty:
                     continue
-                # Take median/first run history
                 hist = None
                 for _, rec in sub.iterrows():
                     if isinstance(rec.get("history"), list) and rec["history"]:
@@ -297,22 +308,37 @@ def analyze_run(
                 if hist:
                     ts = [pt[0] for pt in hist]
                     cs = [pt[1] for pt in hist]
-                    # Extend flat step to 180s if finished
                     if ts[-1] < 180.0 and sub.iloc[0]["status"] != "OPTIMAL":
                         ts.append(min(180.0, float(sub.iloc[0]["wall_seconds"])))
                         cs.append(cs[-1])
-                    ax.step(ts, cs, where="post", label=SOLVER_LABELS.get(s, s))
+                    line, = ax.step(
+                        ts,
+                        cs,
+                        where="post",
+                        color=SOLVER_COLORS.get(s),
+                        linewidth=1.8,
+                        label=SOLVER_LABELS.get(s, s),
+                    )
+                    legend_handles.setdefault(s, line)
             ax.set_title(inst_name)
             ax.set_xlabel("Time (s)")
             ax.set_ylabel("Best UD2 Cost")
-            ax.set_yscale("log")
+            ax.set_yscale("symlog", linthresh=5)
+            ax.set_ylim(bottom=0)
             ax.grid(alpha=0.3)
-            if idx == 0:
-                ax.legend(fontsize=7)
         for k in range(n_sub, rows_cnt * cols):
             axes[k // cols][k % cols].axis("off")
-        fig.suptitle("Tier 2 (180s): Anytime Convergence Trajectories", fontsize=13)
-        fig.tight_layout()
+        if legend_handles:
+            fig.legend(
+                legend_handles.values(),
+                [SOLVER_LABELS.get(s, s) for s in legend_handles],
+                loc="upper center",
+                bbox_to_anchor=(0.5, 0.96),
+                ncol=len(legend_handles),
+                fontsize=8,
+            )
+        fig.suptitle("Tier 2 (180s): Anytime Convergence Trajectories", fontsize=13, y=0.995)
+        fig.tight_layout(rect=[0, 0, 1, 0.93])
         fig.savefig(plots_dir / "03_tier2_convergence.png", dpi=150)
         plt.close(fig)
 
@@ -375,8 +401,11 @@ def analyze_run(
             r = {"instance": inst_name, "ref_best": ref_best_map.get(inst_name, np.nan)}
             for s in solvers_present:
                 sub = t2_df[(t2_df["instance"] == inst_name) & (t2_df["solver"] == s)]
-                costs = sub["valid_cost"].dropna()
-                r[s] = f"{int(costs.min())} (med {costs.median():.1f})" if not costs.empty else "TIMEOUT"
+                if sub.empty:
+                    r[s] = "-"
+                else:
+                    costs = sub["valid_cost"].dropna()
+                    r[s] = f"{int(costs.min())} (med {costs.median():.1f})" if not costs.empty else "TIMEOUT"
             t2_rows.append(r)
         md_lines.append(_df_to_markdown(pd.DataFrame(t2_rows)))
 
