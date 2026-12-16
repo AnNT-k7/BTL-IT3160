@@ -168,7 +168,7 @@ def run_config(mode, base, values):
         limit, optimize = float(value('w_limit')), bool(value('w_optimize'))
         extra = float(value('w_opt_limit')) if optimize else None
         return {'mode': mode, 'weights': weights, 'limit': limit, 'optimize': optimize, 'extra': extra,
-                'costs': None, 'settings': ('enhanced', limit, optimize, extra)}
+                'costs': None, 'settings': ('sa_core', limit, optimize, extra)}
     limit = float(value('w_repair_limit'))
     costs = {key: float(value(f'w_cost_{key}')) for key in COST_KEYS}
     return {'mode': mode, 'weights': weights, 'limit': limit, 'optimize': False, 'extra': None, 'costs': costs,

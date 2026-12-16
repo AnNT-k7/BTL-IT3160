@@ -53,7 +53,7 @@ def run_solve(payload):
     from timetable_ai.core import improve_schedule, solve
     problem = payload['problem']
     started = time.perf_counter()
-    result = solve(problem, 'enhanced', payload['limit'])
+    result = solve(problem, 'sa_core', payload['limit'])
     optimization = None
     if payload['optimize'] and result['assignment']:
         optimization = improve_schedule(problem, result['assignment'], time_limit=payload['extra'])

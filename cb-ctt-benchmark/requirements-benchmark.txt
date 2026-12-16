@@ -1,0 +1,4 @@
+# Additional dependencies for running CB-CTT benchmarks (CP-SAT & MILP HiGHS)
+ortools>=9.11
+scipy>=1.14
+pytest>=8.0
