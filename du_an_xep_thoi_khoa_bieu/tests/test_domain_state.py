@@ -24,7 +24,7 @@ class PureStateTests(unittest.TestCase):
     def test_run_config_uses_the_single_default_table(self):
         defaults = settings_defaults(self.base)
         fresh = run_config(FRESH, self.base, {})
-        self.assertEqual(fresh['settings'], ('enhanced', defaults['w_limit'], True, defaults['w_opt_limit']))
+        self.assertEqual(fresh['settings'], ('sa_core', defaults['w_limit'], True, defaults['w_opt_limit']))
         self.assertEqual(fresh['weights'], {k: defaults[f'w_weight_{k}'] for k in fresh['weights']})
         repair = run_config(REPAIR, self.base, {'w_cost_day': 9.0})
         self.assertEqual(repair['costs'], {'day': 9.0, 'period': 2.0, 'room': 1.0})

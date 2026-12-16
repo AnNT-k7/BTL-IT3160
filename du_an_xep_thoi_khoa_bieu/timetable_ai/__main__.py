@@ -21,7 +21,7 @@ def main():
             p.add_argument('--output', required=True, help='CSV lịch sau sửa')
             p.add_argument('--changes', help='CSV bảng thay đổi')
         elif command == 'solve':
-            p.add_argument('--solver', choices=('baseline', 'enhanced'), default='enhanced')
+            p.add_argument('--solver', choices=('baseline', 'enhanced', 'sa_core'), default='sa_core')
             p.add_argument('--output', help='Đường dẫn CSV kết quả')
         else:
             p.add_argument('--output', help='Đường dẫn CSV số liệu')
@@ -49,7 +49,7 @@ def main():
                                             for key, attr in (('day', 'day'), ('period', 'period'), ('room', 'room_id'))})
                             writer.writerow(row)
             return {'FEASIBLE': 0, 'UNSAT': 3, 'TIMEOUT': 4}[result['status']]
-        solvers = (args.solver,) if args.command == 'solve' else ('baseline', 'enhanced')
+        solvers = (args.solver,) if args.command == 'solve' else ('baseline', 'enhanced', 'sa_core')
         rows = []
         exit_status = 0
         for solver in solvers:

@@ -308,11 +308,14 @@ def score(problem: Problem, assignment: dict[str, Slot]) -> dict[str, float]:
 def solve(problem: Problem, solver: str = 'enhanced', time_limit: float | None = None,
           *, use_mrv: bool | None = None, use_degree: bool | None = None,
           use_forward_checking: bool | None = None) -> dict:
-    if solver not in ('baseline', 'enhanced'):
-        raise ValueError('solver phải là baseline hoặc enhanced')
-    use_mrv = solver == 'enhanced' if use_mrv is None else use_mrv
-    use_degree = solver == 'enhanced' if use_degree is None else use_degree
-    use_forward_checking = solver == 'enhanced' if use_forward_checking is None else use_forward_checking
+    if solver not in ('baseline', 'enhanced', 'sa_core'):
+        raise ValueError('solver phải là baseline, enhanced hoặc sa_core')
+    if solver == 'sa_core' and use_mrv is None and use_degree is None and use_forward_checking is None:
+        from .sa_core import solve_dom_wdeg_lcv
+        return solve_dom_wdeg_lcv(problem, time_limit)
+    use_mrv = solver != 'baseline' if use_mrv is None else use_mrv
+    use_degree = solver != 'baseline' if use_degree is None else use_degree
+    use_forward_checking = solver != 'baseline' if use_forward_checking is None else use_forward_checking
     limit = problem.time_limit_seconds if time_limit is None else time_limit
     if not math.isfinite(limit) or limit < 0:
         raise ValueError('time_limit phải hữu hạn và không âm')
@@ -442,12 +445,22 @@ def import_csv(text: str, name: str = 'schedule.csv') -> dict[str, Slot]:
 
 
 def improve_schedule(problem: Problem, assignment: dict[str, Slot],
-                     time_limit: float = 2.0, max_passes: int = 10) -> dict:
-    """Deterministic first-improvement local search over single-session moves."""
+                     time_limit: float = 2.0, max_passes: int = 10,
+                     *, method: str = 'simulated_annealing', seed: int = 42) -> dict:
+    """Optimize a feasible schedule using Biased Simulated Annealing (LectureKick) by default.
+
+    Pass ``method='hill_climbing'`` to invoke the legacy deterministic first-improvement
+    single-move and pairwise-swap hill climbing search.
+    """
     if not math.isfinite(time_limit) or time_limit < 0 or max_passes < 0:
         raise ValueError('Giới hạn tối ưu không hợp lệ')
+    if method not in ('simulated_annealing', 'hill_climbing'):
+        raise ValueError('method phải là simulated_annealing hoặc hill_climbing')
     if validate_schedule(problem, assignment):
         raise ValueError('Chỉ tối ưu lịch hợp lệ')
+    if method == 'simulated_annealing':
+        from .sa_core import simulated_annealing_improve
+        return simulated_annealing_improve(problem, assignment, time_limit=time_limit, seed=seed)
     current = dict(assignment)
     before = score(problem, current)
     best = before['total']
