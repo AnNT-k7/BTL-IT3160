@@ -1,0 +1,14 @@
+{
+  "notes": "Verified reference .sol scores evaluated with Udine validator.exe (UD2) and cb_ctt.evaluator.evaluate_ud2(). Only verified optimal values (toy=0, comp01=5, comp11=0) are marked is_proven_optimal=true; comp02-comp07 are Docheinstein/itc2007-cct feasible reference solutions used for Gate 1 oracle cross-checks.",
+  "instances": {
+    "toy": {"ref_sol_cost": 0, "is_proven_optimal": true, "source": "Docheinstein/itc2007-cct"},
+    "comp01": {"ref_sol_cost": 5, "is_proven_optimal": true, "source": "Docheinstein/itc2007-cct"},
+    "comp02": {"ref_sol_cost": 36, "is_proven_optimal": false, "source": "Docheinstein/itc2007-cct"},
+    "comp03": {"ref_sol_cost": 66, "is_proven_optimal": false, "source": "Docheinstein/itc2007-cct"},
+    "comp04": {"ref_sol_cost": 37, "is_proven_optimal": false, "source": "Docheinstein/itc2007-cct"},
+    "comp05": {"ref_sol_cost": 305, "is_proven_optimal": false, "source": "Docheinstein/itc2007-cct"},
+    "comp06": {"ref_sol_cost": 40, "is_proven_optimal": false, "source": "Docheinstein/itc2007-cct"},
+    "comp07": {"ref_sol_cost": 14, "is_proven_optimal": false, "source": "Docheinstein/itc2007-cct"},
+    "comp11": {"ref_sol_cost": 0, "is_proven_optimal": true, "source": "ITC-2007 known trivial optimal"}
+  }
+}

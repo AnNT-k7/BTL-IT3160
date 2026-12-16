@@ -1,6 +1,13 @@
 __pycache__/
 *.py[cod]
 .venv/
+.pytest_cache/
 schedule.csv
 *.log
 .DS_Store
+cpp/bin/
+results/
+data/cb_ctt/raw/
+data/cb_ctt/processed/
+data/cb_ctt/bks/
+data/cb_ctt/validator/

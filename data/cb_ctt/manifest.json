@@ -1,0 +1,306 @@
+{
+  "repo_instances": [
+    "instances/DDS/DDS1.ectt",
+    "instances/DDS/DDS2.ectt",
+    "instances/DDS/DDS3.ectt",
+    "instances/DDS/DDS4.ectt",
+    "instances/DDS/DDS5.ectt",
+    "instances/DDS/DDS6.ectt",
+    "instances/DDS/DDS7.ectt",
+    "instances/EasyAcademy/EA01.ectt",
+    "instances/EasyAcademy/EA02.ectt",
+    "instances/EasyAcademy/EA03.ectt",
+    "instances/EasyAcademy/EA04.ectt",
+    "instances/EasyAcademy/EA05.ectt",
+    "instances/EasyAcademy/EA06.ectt",
+    "instances/EasyAcademy/EA07.ectt",
+    "instances/EasyAcademy/EA08.ectt",
+    "instances/EasyAcademy/EA09.ectt",
+    "instances/EasyAcademy/EA10.ectt",
+    "instances/EasyAcademy/EA11.ectt",
+    "instances/EasyAcademy/EA12.ectt",
+    "instances/EasyAcademy/EA13.ectt",
+    "instances/EasyAcademy/EA14.ectt",
+    "instances/EasyAcademy/EA15.ectt",
+    "instances/EasyAcademy/EA16.ectt",
+    "instances/EasyAcademy/EA17.ectt",
+    "instances/EasyAcademy/EA18.ectt",
+    "instances/EasyAcademy/EA19.ectt",
+    "instances/EasyAcademy/EA20.ectt",
+    "instances/EasyAcademy/EA21.ectt",
+    "instances/EasyAcademy/EA22.ectt",
+    "instances/EasyAcademy/EA23.ectt",
+    "instances/Erlangen/erlangen2011_2.ectt",
+    "instances/Erlangen/erlangen2012_1.ectt",
+    "instances/Erlangen/erlangen2012_2.ectt",
+    "instances/Erlangen/erlangen2013_1.ectt",
+    "instances/Erlangen/erlangen2013_2.ectt",
+    "instances/Erlangen/erlangen2014_1.ectt",
+    "instances/Prishtina/UP-FCEA-DA-AS2017.ectt",
+    "instances/Prishtina/UP-FCEA-DA-SS2018.ectt",
+    "instances/Prishtina/UP-FCEA-DCE-AS2017.ectt",
+    "instances/Prishtina/UP-FCEA-DCE-SS2018.ectt",
+    "instances/Prishtina/UP-FECE-AS2018.ectt",
+    "instances/Prishtina/UP-FECE-SS2018.ectt",
+    "instances/Prishtina/UP-FME-AS2017.ectt",
+    "instances/Prishtina/UP-FME-SS2018.ectt",
+    "instances/Udine/Udine1.ectt",
+    "instances/Udine/Udine2.ectt",
+    "instances/Udine/Udine3.ectt",
+    "instances/Udine/Udine4.ectt",
+    "instances/Udine/Udine5.ectt",
+    "instances/Udine/Udine6.ectt",
+    "instances/Udine/Udine7.ectt",
+    "instances/Udine/Udine8.ectt",
+    "instances/Udine/Udine9.ectt",
+    "instances/comp/comp01.ectt",
+    "instances/comp/comp02.ectt",
+    "instances/comp/comp03.ectt",
+    "instances/comp/comp04.ectt",
+    "instances/comp/comp05.ectt",
+    "instances/comp/comp06.ectt",
+    "instances/comp/comp07.ectt",
+    "instances/comp/comp08.ectt",
+    "instances/comp/comp09.ectt",
+    "instances/comp/comp10.ectt",
+    "instances/comp/comp12.ectt",
+    "instances/comp/comp13.ectt",
+    "instances/comp/comp14.ectt",
+    "instances/comp/comp16.ectt",
+    "instances/comp/comp17.ectt",
+    "instances/comp/comp18.ectt",
+    "instances/comp/comp19.ectt",
+    "instances/comp/comp20.ectt",
+    "instances/comp/comp21.ectt",
+    "instances/test/test1.ectt",
+    "instances/test/test2.ectt",
+    "instances/test/test3.ectt",
+    "instances/test/test4.ectt"
+  ],
+  "raw_files": [
+    {
+      "name": "comp01.ectt",
+      "repo_path": "instances/comp/comp01.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp01.ectt",
+      "sha256": "fb5101c01bf3d2b0de3ac634cab9c087bd23f43f39f0c543aea94840ba144868",
+      "bytes": 2033
+    },
+    {
+      "name": "comp02.ectt",
+      "repo_path": "instances/comp/comp02.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp02.ectt",
+      "sha256": "cf717eeb4d9b1954684f6710a8c1d32ba75f0f1e9ee161e779222464ee359607",
+      "bytes": 11467
+    },
+    {
+      "name": "comp03.ectt",
+      "repo_path": "instances/comp/comp03.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp03.ectt",
+      "sha256": "77fe1ab4795865ef392a9898f1c265fd9885ad4370072f789b4050182f2df9ce",
+      "bytes": 12123
+    },
+    {
+      "name": "comp04.ectt",
+      "repo_path": "instances/comp/comp04.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp04.ectt",
+      "sha256": "50352e543a840b2a13016f3c7bd94744edc9f54e1ed524ee3a96fc48abb29e12",
+      "bytes": 9570
+    },
+    {
+      "name": "comp05.ectt",
+      "repo_path": "instances/comp/comp05.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp05.ectt",
+      "sha256": "85de4e8e3e52c210e1163f7d66c8fdc22dc6106120c2835e1f3b218f0262b0eb",
+      "bytes": 19667
+    },
+    {
+      "name": "comp06.ectt",
+      "repo_path": "instances/comp/comp06.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp06.ectt",
+      "sha256": "24c27d620c3c2516cf1bdcda6811bd88822ba110b23fb120f59761b5a6e74ce8",
+      "bytes": 14026
+    },
+    {
+      "name": "comp07.ectt",
+      "repo_path": "instances/comp/comp07.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp07.ectt",
+      "sha256": "5d18ef1fede21c259c811d621e972b53ca00aa069b0428b7334dc92b7e8f8894",
+      "bytes": 15850
+    },
+    {
+      "name": "comp08.ectt",
+      "repo_path": "instances/comp/comp08.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp08.ectt",
+      "sha256": "d98cb634831b0e6ea5e1f3ad1c3c23376822002d60dfbefff4c8d63b1456372f",
+      "bytes": 10895
+    },
+    {
+      "name": "comp09.ectt",
+      "repo_path": "instances/comp/comp09.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp09.ectt",
+      "sha256": "d8c82ae2b2fb88b9832f070ede9c69c07ddeaec93e861a1cc50e1c20cf32ff00",
+      "bytes": 9963
+    },
+    {
+      "name": "comp10.ectt",
+      "repo_path": "instances/comp/comp10.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp10.ectt",
+      "sha256": "214f05651960c72925a9aa706faa40aadaeba6fc6f5cfeca6779d258deec0041",
+      "bytes": 15035
+    },
+    {
+      "name": "comp12.ectt",
+      "repo_path": "instances/comp/comp12.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp12.ectt",
+      "sha256": "57d0344ac116ab256701496045e696954c1cf161f020e02035369b8959b9c67a",
+      "bytes": 31486
+    },
+    {
+      "name": "comp13.ectt",
+      "repo_path": "instances/comp/comp13.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp13.ectt",
+      "sha256": "02d4db89f312690707dc6b76ed867f321a84990d9b344349a641e199f2d8088a",
+      "bytes": 10016
+    },
+    {
+      "name": "comp14.ectt",
+      "repo_path": "instances/comp/comp14.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp14.ectt",
+      "sha256": "473e7e8a55e99fa32814b73d9f59037230653815931dd5db4bc0baaac6291598",
+      "bytes": 10301
+    },
+    {
+      "name": "comp16.ectt",
+      "repo_path": "instances/comp/comp16.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp16.ectt",
+      "sha256": "b7226be0fd86a7a1801b8bd4a5f3c05e07e16a3a00740b31a3590ea9739c41ad",
+      "bytes": 12191
+    },
+    {
+      "name": "comp17.ectt",
+      "repo_path": "instances/comp/comp17.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp17.ectt",
+      "sha256": "233ec542114116723e8fefc96ad0ed82562472303e16055cf0263ce1603a7074",
+      "bytes": 11770
+    },
+    {
+      "name": "comp18.ectt",
+      "repo_path": "instances/comp/comp18.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp18.ectt",
+      "sha256": "388ab04a20cced6ccaf6ef4cd1ed29c2149e5d3247da15d213af346b60b6755f",
+      "bytes": 18419
+    },
+    {
+      "name": "comp19.ectt",
+      "repo_path": "instances/comp/comp19.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp19.ectt",
+      "sha256": "298497da23ae206dfe5ad6ba9590c89683caedcba8893676339cb0f1b0b0c1cf",
+      "bytes": 9637
+    },
+    {
+      "name": "comp20.ectt",
+      "repo_path": "instances/comp/comp20.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp20.ectt",
+      "sha256": "3b84c801ddfe5d608649a061c2c8e2f81f5f9a58bd7db6bb87ec3f2292abd5be",
+      "bytes": 14754
+    },
+    {
+      "name": "comp21.ectt",
+      "repo_path": "instances/comp/comp21.ectt",
+      "url": "https://raw.githubusercontent.com/iolab-uniud/cb-ctt/main/instances/comp/comp21.ectt",
+      "sha256": "c20e56f4c9bff7c735f31ffb23dc516851594e7a99365d0628d330cbaaf28e8b",
+      "bytes": 10883
+    },
+    {
+      "name": "comp11.ectt",
+      "repo_path": "banbara/teaspoon/bench/ITC-2007_ectt/comp11.ectt",
+      "url": "https://raw.githubusercontent.com/banbara/teaspoon/main/bench/ITC-2007_ectt/comp11.ectt",
+      "sha256": "b356ab38b43c6003cd1eb1fa3a26ce5ab50a7e518b7d0f60c0ab92ea98a4639a",
+      "bytes": 2465
+    },
+    {
+      "name": "comp15.ectt",
+      "repo_path": "banbara/teaspoon/bench/ITC-2007_ectt/comp15.ectt",
+      "url": "https://raw.githubusercontent.com/banbara/teaspoon/main/bench/ITC-2007_ectt/comp15.ectt",
+      "sha256": "74b6b4fdb86ef69f6536c8a681f2c0cfa5612d5c4d2ecb745365669abdea3573",
+      "bytes": 11301
+    },
+    {
+      "name": "toy.ectt",
+      "repo_path": "banbara/teaspoon/bench/Test_ectt/toy.ectt",
+      "url": "https://raw.githubusercontent.com/banbara/teaspoon/main/bench/Test_ectt/toy.ectt",
+      "sha256": "19a57770e677f25bf2b263de7a14cc9f183c81b202409ae0b8734ef1a48460fe",
+      "bytes": 525
+    }
+  ],
+  "bks_files": [
+    {
+      "name": "comp01.sol",
+      "source": "Docheinstein/itc2007-cct/results/races/comp01.ctt.sol",
+      "url": "https://raw.githubusercontent.com/Docheinstein/itc2007-cct/HEAD/results/races/comp01.ctt.sol",
+      "sha256": "8260bf276fccd864df04e1282a469d8c5d7decc4aecc98ecdd20a9f2b4f9a9dd"
+    },
+    {
+      "name": "comp02.sol",
+      "source": "Docheinstein/itc2007-cct/results/races/comp02.ctt.sol",
+      "url": "https://raw.githubusercontent.com/Docheinstein/itc2007-cct/HEAD/results/races/comp02.ctt.sol",
+      "sha256": "c97ebd0550ed0f90fbc34c9f38607b4d95847f217611694eead44980158f5d4f"
+    },
+    {
+      "name": "comp03.sol",
+      "source": "Docheinstein/itc2007-cct/results/races/comp03.ctt.sol",
+      "url": "https://raw.githubusercontent.com/Docheinstein/itc2007-cct/HEAD/results/races/comp03.ctt.sol",
+      "sha256": "194300f1dd89ce3fdd2cbbcf9ef14eb4a1c30bbbdd5c4523731bc842f60ee409"
+    },
+    {
+      "name": "comp04.sol",
+      "source": "Docheinstein/itc2007-cct/results/races/comp04.ctt.sol",
+      "url": "https://raw.githubusercontent.com/Docheinstein/itc2007-cct/HEAD/results/races/comp04.ctt.sol",
+      "sha256": "ad4efd646f58a3638ed96bc6bf24031accc6c8729746c7bfdfbf17bbb66a5e67"
+    },
+    {
+      "name": "comp05.sol",
+      "source": "Docheinstein/itc2007-cct/results/races/comp05.ctt.sol",
+      "url": "https://raw.githubusercontent.com/Docheinstein/itc2007-cct/HEAD/results/races/comp05.ctt.sol",
+      "sha256": "e6bb9d600350266b46934d3a9312ac47e661cb937a807cd76cf73b67a3bf4ff1"
+    },
+    {
+      "name": "comp06.sol",
+      "source": "Docheinstein/itc2007-cct/results/races/comp06.ctt.sol",
+      "url": "https://raw.githubusercontent.com/Docheinstein/itc2007-cct/HEAD/results/races/comp06.ctt.sol",
+      "sha256": "0d3c474bab7e29c7cf610e294173136c89498f71a3a452d87d2537a4467745a0"
+    },
+    {
+      "name": "comp07.sol",
+      "source": "Docheinstein/itc2007-cct/results/races/comp07.ctt.sol",
+      "url": "https://raw.githubusercontent.com/Docheinstein/itc2007-cct/HEAD/results/races/comp07.ctt.sol",
+      "sha256": "7abd216afd6563af35b712954bbea60da50eb421092e1fe9343a067da3555155"
+    },
+    {
+      "name": "comp01.sol",
+      "source": "Docheinstein/itc2007-cct/tests/solutions/comp01.ctt.sol",
+      "url": "https://raw.githubusercontent.com/Docheinstein/itc2007-cct/HEAD/tests/solutions/comp01.ctt.sol",
+      "sha256": "bc8361b18e19a9688ce2c5348c9b77198af24de5a07dc9e0887774fc07db4e38"
+    },
+    {
+      "name": "toy.sol",
+      "source": "Docheinstein/itc2007-cct/tests/solutions/toy.ctt.sol",
+      "url": "https://raw.githubusercontent.com/Docheinstein/itc2007-cct/HEAD/tests/solutions/toy.ctt.sol",
+      "sha256": "20412580e0cc44ee32f7a79f9220bb974dbbbc1d248059d1fc9a9f764862c5fd"
+    }
+  ],
+  "validator_files": [
+    {
+      "name": "validator.cc",
+      "url": "https://raw.githubusercontent.com/banbara/teaspoon/master/bin/validator.cc",
+      "sha256": "6dd906a4f2f1d1e6e8d4e74b76676daa46d8f05c001ff02f54fd570331dc5452"
+    }
+  ],
+  "bks_reference": {},
+  "cb_ctt_root": [
+    "LICENSE.txt",
+    "README.md",
+    "instances",
+    "src"
+  ]
+}
