@@ -1,0 +1,180 @@
+session_id,course_id,course_name,class_code,class_type,teacher_id,group_id,size,duration,room_type,weeks
+176606-B1,JP1120,Tiếng Nhật 2,176606,BT,GV-0015,**(Blend)-Việt Nhật K71 -1-K71C,28,2,,27-41
+176606-B2,JP1120,Tiếng Nhật 2,176606,BT,GV-0015,**(Blend)-Việt Nhật K71 -1-K71C,28,2,,27-41
+176606-B3,JP1120,Tiếng Nhật 2,176606,BT,GV-0015,**(Blend)-Việt Nhật K71 -1-K71C,28,2,,27-41
+176607-B1,JP1120,Tiếng Nhật 2,176607,BT,GV-0016,**(Blend)-Việt Nhật K71 -2-K71C,28,2,,27-41
+176607-B2,JP1120,Tiếng Nhật 2,176607,BT,GV-0016,**(Blend)-Việt Nhật K71 -2-K71C,28,2,,27-41
+176607-B3,JP1120,Tiếng Nhật 2,176607,BT,GV-0016,**(Blend)-Việt Nhật K71 -2-K71C,28,2,,27-41
+176608-B1,JP1120,Tiếng Nhật 2,176608,BT,GV-0017,**(Blend)-Việt Nhật K71 -3-K71C,28,2,,27-41
+176608-B2,JP1120,Tiếng Nhật 2,176608,BT,GV-0017,**(Blend)-Việt Nhật K71 -3-K71C,28,2,,27-41
+176608-B3,JP1120,Tiếng Nhật 2,176608,BT,GV-0017,**(Blend)-Việt Nhật K71 -3-K71C,28,2,,27-41
+176609-B1,JP1120,Tiếng Nhật 2,176609,BT,GV-0015,**(Blend)-Việt Nhật K71 -4-K71C,28,2,,27-41
+176609-B2,JP1120,Tiếng Nhật 2,176609,BT,GV-0015,**(Blend)-Việt Nhật K71 -4-K71C,28,2,,27-41
+176609-B3,JP1120,Tiếng Nhật 2,176609,BT,GV-0015,**(Blend)-Việt Nhật K71 -4-K71C,28,2,,27-41
+176610-B1,JP1120,Tiếng Nhật 2,176610,BT,GV-0016,**(Blend)-Việt Nhật K71 -5-K71C,28,2,,27-41
+176610-B2,JP1120,Tiếng Nhật 2,176610,BT,GV-0016,**(Blend)-Việt Nhật K71 -5-K71C,28,2,,27-41
+176610-B3,JP1120,Tiếng Nhật 2,176610,BT,GV-0016,**(Blend)-Việt Nhật K71 -5-K71C,28,2,,27-41
+176611-B1,JP1120,Tiếng Nhật 2,176611,BT,GV-0017,**(Blend)-Việt Nhật K71 -6-K71C,28,2,,27-41
+176611-B2,JP1120,Tiếng Nhật 2,176611,BT,GV-0017,**(Blend)-Việt Nhật K71 -6-K71C,28,2,,27-41
+176611-B3,JP1120,Tiếng Nhật 2,176611,BT,GV-0017,**(Blend)-Việt Nhật K71 -6-K71C,28,2,,27-41
+176634-B1a,IT3020,Toán rời rạc,176634,LT+BT,GV-0010,**Việt Nhật K71+Việt Pháp K71 -1-K71C,125,2,,27-41
+176634-B1b,IT3020,Toán rời rạc,176634,LT+BT,GV-0010,**Việt Nhật K71+Việt Pháp K71 -1-K71C,125,2,,27-41
+176635-B1a,IT3020,Toán rời rạc,176635,LT+BT,GV-0010,**Việt Nhật K71+Việt Pháp K71 -2-K71C,125,2,,27-41
+176635-B1b,IT3020,Toán rời rạc,176635,LT+BT,GV-0010,**Việt Nhật K71+Việt Pháp K71 -2-K71C,125,2,,27-41
+176636-B1,IT3210,C Programming Language,176636,LT+BT,GV-0012,**Việt Nhật K71+Việt Pháp K71 -1-K71C,115,2,,27-41
+176637-B1,IT3210,C Programming Language,176637,LT+BT,GV-0012,**Việt Nhật K71+Việt Pháp K71 -2-K71C,115,2,,27-41
+176638-B1a,IT3220,C Programming (Introduction),176638,BT,GV-0008,**Việt Nhật K71 -1-K71S,37,2,,27-41
+176638-B1b,IT3220,C Programming (Introduction),176638,BT,GV-0008,**Việt Nhật K71 -1-K71S,37,2,,27-41
+176639-B1a,IT3220,C Programming (Introduction),176639,BT,GV-0009,**Việt Nhật K71 -2-K71S,37,2,,27-41
+176639-B1b,IT3220,C Programming (Introduction),176639,BT,GV-0009,**Việt Nhật K71 -2-K71S,37,2,,27-41
+176640-B1a,IT3220,C Programming (Introduction),176640,BT,GV-0012,**Việt Nhật K71 -3-K71S,37,2,,27-41
+176640-B1b,IT3220,C Programming (Introduction),176640,BT,GV-0012,**Việt Nhật K71 -3-K71S,37,2,,27-41
+176641-B1a,IT3220,C Programming (Introduction),176641,BT,GV-0012,**Việt Nhật K71 -4-K71S,37,2,,27-41
+176641-B1b,IT3220,C Programming (Introduction),176641,BT,GV-0012,**Việt Nhật K71 -4-K71S,37,2,,27-41
+176642-B1a,IT3220,C Programming (Introduction),176642,BT,GV-0011,**Việt Nhật K71 -5-K71S,37,2,,27-41
+176642-B1b,IT3220,C Programming (Introduction),176642,BT,GV-0011,**Việt Nhật K71 -5-K71S,37,2,,27-41
+176643-B1a,IT3220,C Programming (Introduction),176643,BT,GV-0013,**Việt Nhật K71 -6-K71S,37,2,,27-41
+176643-B1b,IT3220,C Programming (Introduction),176643,BT,GV-0013,**Việt Nhật K71 -6-K71S,37,2,,27-41
+176644-B1a,IT3220,C Programming (Introduction),176644,BT,GV-0013,**Việt Pháp K71-K71S,39,2,,27-41
+176644-B1b,IT3220,C Programming (Introduction),176644,BT,GV-0013,**Việt Pháp K71-K71S,39,2,,27-41
+176657-B1a,IT3420E,Electronics for Information Technology,176657,LT+BT,GV-0014,**ICT K71-1-K71C,100,2,,27-41
+176657-B1b,IT3420E,Electronics for Information Technology,176657,LT+BT,GV-0014,**ICT K71-1-K71C,100,1,,27-41
+176658-B1a,IT3420E,Electronics for Information Technology,176658,LT+BT,GV-0014,**ICT K71-2-K71C,100,2,,27-41
+176658-B1b,IT3420E,Electronics for Information Technology,176658,LT+BT,GV-0014,**ICT K71-2-K71C,100,1,,27-41
+176659-B1a,IT2140E,Electronics for Information Technology lab,176659,BT,GV-0007,**ICT K71 -1-K71S,33,2,,27-41
+176659-B1b,IT2140E,Electronics for Information Technology lab,176659,BT,GV-0007,**ICT K71 -1-K71S,33,2,,27-41
+176660-B1a,IT2140E,Electronics for Information Technology lab,176660,BT,GV-0007,**ICT K71 -2-K71S,33,2,,27-41
+176660-B1b,IT2140E,Electronics for Information Technology lab,176660,BT,GV-0007,**ICT K71 -2-K71S,33,2,,27-41
+176661-B1a,IT2140E,Electronics for Information Technology lab,176661,BT,GV-0007,**ICT K71 -3-K71S,33,2,,27-41
+176661-B1b,IT2140E,Electronics for Information Technology lab,176661,BT,GV-0007,**ICT K71 -3-K71S,33,2,,27-41
+176662-B1a,IT2140E,Electronics for Information Technology lab,176662,BT,GV-0007,**ICT K71 -4-K71S,33,2,,27-41
+176662-B1b,IT2140E,Electronics for Information Technology lab,176662,BT,GV-0007,**ICT K71 -4-K71S,33,2,,27-41
+176663-B1a,IT2140E,Electronics for Information Technology lab,176663,BT,GV-0007,**ICT K71 -5-K71S,30,2,,27-41
+176663-B1b,IT2140E,Electronics for Information Technology lab,176663,BT,GV-0007,**ICT K71 -5-K71S,30,2,,27-41
+176664-B1a,IT3020E,Discrete Math,176664,LT+BT,GV-0011,**ICT K71-1-K71C,90,2,,27-41
+176664-B1b,IT3020E,Discrete Math,176664,LT+BT,GV-0011,**ICT K71-1-K71C,90,2,,27-41
+176665-B1a,IT3020E,Discrete Math,176665,LT+BT,GV-0011,**ICT K71-2-K71C,90,2,,27-41
+176665-B1b,IT3020E,Discrete Math,176665,LT+BT,GV-0011,**ICT K71-2-K71C,90,2,,27-41
+176666-B1a,IT3312E,Data Structures & Algorithms,176666,LT+BT,GV-0013,**ICT K71-1-K71C,90,2,,27-41
+176666-B1b,IT3312E,Data Structures & Algorithms,176666,LT+BT,GV-0013,**ICT K71-1-K71C,90,1,,27-41
+176667-B1a,IT3312E,Data Structures & Algorithms,176667,LT+BT,GV-0013,**ICT K71-2-K71C,90,2,,27-41
+176667-B1b,IT3312E,Data Structures & Algorithms,176667,LT+BT,GV-0013,**ICT K71-2-K71C,90,1,,27-41
+176707-B1a,IT1110Q,Tin học đại cương,176707,LT+BT,GV-0003,SIE ME-GU-K71S,50,2,lab,"22,25-38"
+176707-B1b,IT1110Q,Tin học đại cương,176707,LT+BT,GV-0003,SIE ME-GU-K71S,50,2,lab,"22,25-38"
+176709-B1a,IT1110Q,Tin học đại cương,176709,LT+BT,GV-0004,"SIE ET-LUH, ME-LUH, ME-NUT-K71S",240,2,lab,"22,25-38"
+176709-B1b,IT1110Q,Tin học đại cương,176709,LT+BT,GV-0004,"SIE ET-LUH, ME-LUH, ME-NUT-K71S",240,2,lab,"22,25-38"
+176750-B1a,IT1110,Tin học đại cương,176750,LT+BT,GV-0002,"Tài năng Cơ điện tử, Cơ khí-K71S",100,2,lab,"22,25-32,36-41"
+176750-B1b,IT1110,Tin học đại cương,176750,LT+BT,GV-0002,"Tài năng Cơ điện tử, Cơ khí-K71S",100,2,lab,"22,25-32,36-41"
+176751-B1a,IT3020,Toán rời rạc,176751,LT+BT,GV-0010,Tài năng KHMT-K71S,33,2,,"22,25-32,36-41"
+176751-B1b,IT3020,Toán rời rạc,176751,LT+BT,GV-0010,Tài năng KHMT-K71S,33,2,,"22,25-32,36-41"
+176752-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,176752,LT+BT,GV-0006,Tài năng KHMT-K71S,33,2,,"22,25-32,36-41"
+176752-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,176752,LT+BT,GV-0006,Tài năng KHMT-K71S,33,1,,"22,25-32,36-41"
+176753-B1a,IT3030,Kiến trúc máy tính,176753,LT+BT,GV-0011,Tài năng KHMT-K71S,33,2,,"22,25-32,36-41"
+176753-B1b,IT3030,Kiến trúc máy tính,176753,LT+BT,GV-0011,Tài năng KHMT-K71S,33,2,,"22,25-32,36-41"
+176754-B1a,IT3750,Phương pháp nghiên cứu khoa học,176754,LT+BT,GV-0014,Tài năng KHMT-K71S,33,2,,"22,25-32,36-41"
+176754-B1b,IT3750,Phương pháp nghiên cứu khoa học,176754,LT+BT,GV-0014,Tài năng KHMT-K71S,33,1,,"22,25-32,36-41"
+176765-B1a,IT1140,Tin học đại cương,176765,LT+BT,GV-0006,Tài năng KTHH-K71S,30,2,lab,"22,25-32,36-41"
+176765-B1b,IT1140,Tin học đại cương,176765,LT+BT,GV-0006,Tài năng KTHH-K71S,30,2,lab,"22,25-32,36-41"
+176770-B1a,IT1016,Tin học đại cương,176770,LT+BT,GV-0001,Tài năng Logistic (Tiếng Việt)-K71S,30,2,lab,"22,25-32,36-41"
+176770-B1b,IT1016,Tin học đại cương,176770,LT+BT,GV-0001,Tài năng Logistic (Tiếng Việt)-K71S,30,1,lab,"22,25-32,36-41"
+176782-B1a,IT1014,Tin học đại cương,176782,LT+BT,GV-0001,PFIEV - TV-K71C,100,2,lab,25-41
+176782-B1b,IT1014,Tin học đại cương,176782,LT+BT,GV-0001,PFIEV - TV-K71C,100,1,lab,25-41
+176788-B1a,IT1110,Tin học đại cương,176788,LT+BT,GV-0003,CTTT HT nhúng-K71S,90,2,lab,"22,25-26,30-41"
+176788-B1b,IT1110,Tin học đại cương,176788,LT+BT,GV-0003,CTTT HT nhúng-K71S,90,2,lab,"22,25-26,30-41"
+176818-B1a,IT3020E,Discrete Math,176818,LT+BT,GV-0011,"CTTT - Data Science 01,02-K71S",90,2,,"22,25-38"
+176818-B1b,IT3020E,Discrete Math,176818,LT+BT,GV-0011,"CTTT - Data Science 01,02-K71S",90,2,,"22,25-38"
+176819-B1a,IT3312E,Data Structures & Algorithms,176819,LT+BT,GV-0013,"CTTT - Data Science 01,02-K71S",100,2,,"22,25-38"
+176819-B1b,IT3312E,Data Structures & Algorithms,176819,LT+BT,GV-0013,"CTTT - Data Science 01,02-K71S",100,1,,"22,25-38"
+176821-B1a,IT3052E,Tối ưu hóa,176821,LT+BT,GV-0012,"CTTT - Data Science 01,02-K71S",100,2,,"22,25-38"
+176821-B1b,IT3052E,Tối ưu hóa,176821,LT+BT,GV-0012,"CTTT - Data Science 01,02-K71S",100,2,,"22,25-38"
+176822-B1a,IT3020E,Discrete Math,176822,LT+BT,GV-0011,"CTTT - Data Science 03, An toàn KG-K71S",100,2,,"22,25-38"
+176822-B1b,IT3020E,Discrete Math,176822,LT+BT,GV-0011,"CTTT - Data Science 03, An toàn KG-K71S",100,2,,"22,25-38"
+176823-B1a,IT3312E,Data Structures & Algorithms,176823,LT+BT,GV-0013,"CTTT - Data Science 03, An toàn KG-K71S",100,2,,"22,25-38"
+176823-B1b,IT3312E,Data Structures & Algorithms,176823,LT+BT,GV-0013,"CTTT - Data Science 03, An toàn KG-K71S",100,1,,"22,25-38"
+176825-B1a,IT3052E,Tối ưu hóa,176825,LT+BT,GV-0012,"CTTT - Data Science 03, An toàn KG-K71S",90,2,,"22,25-38"
+176825-B1b,IT3052E,Tối ưu hóa,176825,LT+BT,GV-0012,"CTTT - Data Science 03, An toàn KG-K71S",90,2,,"22,25-38"
+176827-B1a,IT1016,Tin học đại cương,176827,LT+BT,GV-0002,"CTTT - KH tính toán, Hóa học mỹ phẩm, Kế toán-K71S",150,2,lab,"22,25-38"
+176827-B1b,IT1016,Tin học đại cương,176827,LT+BT,GV-0002,"CTTT - KH tính toán, Hóa học mỹ phẩm, Kế toán-K71S",150,1,lab,"22,25-38"
+176840-B1a,IT1016,Tin học đại cương,176840,LT+BT,GV-0002,"CTTT - Cơ điện tử 01,02,03-K71S",160,2,lab,25-41
+176840-B1b,IT1016,Tin học đại cương,176840,LT+BT,GV-0002,"CTTT - Cơ điện tử 01,02,03-K71S",160,1,lab,25-41
+176841-B1a,IT1016,Tin học đại cương,176841,LT+BT,GV-0001,"CTTT - Cơ điện tử 04, Vật liệu-K71S",160,2,lab,25-41
+176841-B1b,IT1016,Tin học đại cương,176841,LT+BT,GV-0001,"CTTT - Cơ điện tử 04, Vật liệu-K71S",160,1,lab,25-41
+176878-B1a,IT1016,Tin học đại cương,176878,LT+BT,GV-0002,CTTT - ĐK&TĐH-K71C,160,2,lab,25-41
+176878-B1b,IT1016,Tin học đại cương,176878,LT+BT,GV-0002,CTTT - ĐK&TĐH-K71C,160,1,lab,25-41
+176879-B1a,IT1016,Tin học đại cương,176879,LT+BT,GV-0001,"CTTT - ĐTVT, NL tái tạo-K71C",160,2,lab,25-41
+176879-B1b,IT1016,Tin học đại cương,176879,LT+BT,GV-0001,"CTTT - ĐTVT, NL tái tạo-K71C",160,1,lab,25-41
+176911-B1a,IT1016,Tin học đại cương,176911,LT+BT,GV-0002,"CTTT -  Ôtô, Sinh học-K71C",160,2,lab,25-41
+176911-B1b,IT1016,Tin học đại cương,176911,LT+BT,GV-0002,"CTTT -  Ôtô, Sinh học-K71C",160,1,lab,25-41
+176912-B1a,IT1016,Tin học đại cương,176912,LT+BT,GV-0002,"CTTT - Thực phẩm, Hóa dược-K71C",160,2,lab,25-41
+176912-B1b,IT1016,Tin học đại cương,176912,LT+BT,GV-0002,"CTTT - Thực phẩm, Hóa dược-K71C",160,1,lab,25-41
+176970-B1a,IT1016,Tin học đại cương,176970,LT+BT,GV-0001,CTTT -  Phân tích kinh doanh-K71S,150,2,lab,25-41
+176970-B1b,IT1016,Tin học đại cương,176970,LT+BT,GV-0001,CTTT -  Phân tích kinh doanh-K71S,150,1,lab,25-41
+176971-B1a,IT1016,Tin học đại cương,176971,LT+BT,GV-0001,CTTT -  Logistics-K71S,150,2,lab,25-41
+176971-B1b,IT1016,Tin học đại cương,176971,LT+BT,GV-0001,CTTT -  Logistics-K71S,150,1,lab,25-41
+177071-B1a,IT1110,Tin học đại cương,177071,LT+BT,GV-0003,Vật lý-K71C,240,2,lab,27-41
+177071-B1b,IT1110,Tin học đại cương,177071,LT+BT,GV-0003,Vật lý-K71C,240,2,lab,27-41
+177107-B1a,IT1110,Tin học đại cương,177107,LT+BT,GV-0004,Toán tin-K71C,190,2,lab,27-41
+177107-B1b,IT1110,Tin học đại cương,177107,LT+BT,GV-0004,Toán tin-K71C,190,2,lab,27-41
+177128-B1a,IT1110,Tin học đại cương,177128,LT+BT,GV-0004,"ĐK&TĐH 07,08,09,10,11,12-K71C",280,2,lab,25-41
+177128-B1b,IT1110,Tin học đại cương,177128,LT+BT,GV-0004,"ĐK&TĐH 07,08,09,10,11,12-K71C",280,2,lab,25-41
+177161-B1a,IT1110,Tin học đại cương,177161,LT+BT,GV-0003,"ĐK&TĐH 01,02,03,04,05,06-K71C",280,2,lab,25-41
+177161-B1b,IT1110,Tin học đại cương,177161,LT+BT,GV-0003,"ĐK&TĐH 01,02,03,04,05,06-K71C",280,2,lab,25-41
+177273-B1a,IT1110,Tin học đại cương,177273,LT+BT,GV-0004,"Cơ khí 01,02,03,04,05,06-K71S",280,2,lab,"22,25-29,33-41"
+177273-B1b,IT1110,Tin học đại cương,177273,LT+BT,GV-0004,"Cơ khí 01,02,03,04,05,06-K71S",280,2,lab,"22,25-29,33-41"
+177274-B1,IT1110,Tin học đại cương,177274,LT+BT,GV-0003,"Cơ khí 07,08,09,10,11,12-K71S",250,2,lab,"22,25-29,33-41"
+177274-B2,IT1110,Tin học đại cương,177274,LT+BT,GV-0003,"Cơ khí 07,08,09,10,11,12-K71S",250,2,lab,"22,25-29,33-41"
+177316-B1,IT1110,Tin học đại cương,177316,LT+BT,GV-0005,"KT điện 01,02,03 - Y khoa-K71C",200,2,lab,"22,25-32,36-41"
+177316-B2,IT1110,Tin học đại cương,177316,LT+BT,GV-0005,"KT điện 01,02,03 - Y khoa-K71C",200,2,lab,"22,25-32,36-41"
+177332-B1,IT1110,Tin học đại cương,177332,LT+BT,GV-0005,"KT điện 04,05,06 - Hạt nhân-K71C",200,2,lab,"22,25-32,36-41"
+177332-B2,IT1110,Tin học đại cương,177332,LT+BT,GV-0005,"KT điện 04,05,06 - Hạt nhân-K71C",200,2,lab,"22,25-32,36-41"
+177352-B1a,IT1110,Tin học đại cương,177352,LT+BT,GV-0005,HTTT quản lý - Y sinh-K71C,200,2,lab,"22,25-38"
+177352-B1b,IT1110,Tin học đại cương,177352,LT+BT,GV-0005,HTTT quản lý - Y sinh-K71C,200,2,lab,"22,25-38"
+177404-B1,IT1130,Tin học đại cương,177404,LT+BT,GV-0005,QL năng lượng 02 - Tài chính ngân hàng-K71S,180,2,lab,"22,26,28,30,32,34,39,41"
+177405-B1,IT1130,Tin học đại cương,177405,LT+BT,GV-0006,QL năng lượng 01 - QL công nghiệp-K71S,180,2,lab,"22,26,28,30,32,34,39,41"
+177406-B1,IT1130,Tin học đại cương,177406,LT+BT,GV-0006,Quản trị kinh doanh-K71S,180,2,lab,"22,26,28,30,32,34,39,41"
+177436-B1a,IT1110,Tin học đại cương,177436,LT+BT,GV-0004,Công nghệ GD - Quản lý GD - Tâm lý học-K71C,240,2,lab,"22,25-35,39-41"
+177436-B1b,IT1110,Tin học đại cương,177436,LT+BT,GV-0004,Công nghệ GD - Quản lý GD - Tâm lý học-K71C,240,2,lab,"22,25-35,39-41"
+177590-B1,IT1110,Tin học đại cương,177590,LT+BT,GV-0005,Cơ điện tử-K71S,260,2,lab,25-41
+177590-B2,IT1110,Tin học đại cương,177590,LT+BT,GV-0005,Cơ điện tử-K71S,260,2,lab,25-41
+177661-B1,IT1110,Tin học đại cương,177661,LT+BT,GV-0004,Vi điện tử-K71C,200,2,lab,25-41
+177661-B2,IT1110,Tin học đại cương,177661,LT+BT,GV-0004,Vi điện tử-K71C,200,2,lab,25-41
+177677-B1a,IT3020,Toán rời rạc,177677,LT+BT,GV-0010,"KH máy tính 01,02,03-K71C",140,2,,25-41
+177677-B1b,IT3020,Toán rời rạc,177677,LT+BT,GV-0010,"KH máy tính 01,02,03-K71C",140,2,,25-41
+177678-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,177678,LT,GV-0006,"(Hybrid)-KH máy tính 01,02,03,04-K71C",240,2,,"25,27,29,30,32,33,35,36,38,39,40,41"
+177678-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,177678,LT,GV-0006,"(Hybrid)-KH máy tính 01,02,03,04-K71C",240,1,,"25,27,29,30,32,33,35,36,38,39,40,41"
+177679-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,177679,BT,GV-0006,"KH máy tính 01,02,03,04 (nhóm 1/3)-K71C",80,2,,"26,28,31,34,37"
+177679-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,177679,BT,GV-0006,"KH máy tính 01,02,03,04 (nhóm 1/3)-K71C",80,1,,"26,28,31,34,37"
+177680-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,177680,BT,GV-0007,"KH máy tính 01,02,03,04 (nhóm 2/3)-K71C",80,2,,"26,28,31,34,37"
+177680-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,177680,BT,GV-0007,"KH máy tính 01,02,03,04 (nhóm 2/3)-K71C",80,1,,"26,28,31,34,37"
+177681-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,177681,BT,GV-0008,"KH máy tính 01,02,03,04 (nhóm 3/3)-K71C",80,2,,"26,28,31,34,37"
+177681-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,177681,BT,GV-0008,"KH máy tính 01,02,03,04 (nhóm 3/3)-K71C",80,1,,"26,28,31,34,37"
+177693-B1a,IT3020,Toán rời rạc,177693,LT+BT,GV-0009,"KH máy tính 05,06,07-K71C",140,2,,25-41
+177693-B1b,IT3020,Toán rời rạc,177693,LT+BT,GV-0009,"KH máy tính 05,06,07-K71C",140,2,,25-41
+177694-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,177694,LT,GV-0008,"(Hybrid)-KH máy tính 05,06,07 - KT máy tính 05-K71C",240,2,,"25,27,29,30,32,33,35,36,38,39,40,41"
+177694-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,177694,LT,GV-0008,"(Hybrid)-KH máy tính 05,06,07 - KT máy tính 05-K71C",240,1,,"25,27,29,30,32,33,35,36,38,39,40,41"
+177695-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,177695,BT,GV-0008,"KH máy tính 05,06,07 - KT máy tính 05 (nhóm 1/3)-K71C",80,2,,"26,28,31,34,37"
+177695-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,177695,BT,GV-0008,"KH máy tính 05,06,07 - KT máy tính 05 (nhóm 1/3)-K71C",80,1,,"26,28,31,34,37"
+177696-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,177696,BT,GV-0009,"KH máy tính 05,06,07 - KT máy tính 05 (nhóm 2/3)-K71C",80,2,,"26,28,31,34,37"
+177696-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,177696,BT,GV-0009,"KH máy tính 05,06,07 - KT máy tính 05 (nhóm 2/3)-K71C",80,1,,"26,28,31,34,37"
+177697-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,177697,BT,GV-0010,"KH máy tính 05,06,07 - KT máy tính 05 (nhóm 3/3)-K71C",80,2,,"26,28,31,34,37"
+177697-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,177697,BT,GV-0010,"KH máy tính 05,06,07 - KT máy tính 05 (nhóm 3/3)-K71C",80,1,,"26,28,31,34,37"
+177698-B1a,IT3020,Toán rời rạc,177698,LT+BT,GV-0009,"KH máy tính 04-KT máy tính 04,05-K71C",140,2,,25-41
+177698-B1b,IT3020,Toán rời rạc,177698,LT+BT,GV-0009,"KH máy tính 04-KT máy tính 04,05-K71C",140,2,,25-41
+177708-B1a,IT3020,Toán rời rạc,177708,LT+BT,GV-0008,"KT máy tính 01,02,03-K71C",140,2,,25-41
+177708-B1b,IT3020,Toán rời rạc,177708,LT+BT,GV-0008,"KT máy tính 01,02,03-K71C",140,2,,25-41
+177709-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,177709,LT,GV-0009,"(Hybrid)-KT máy tính 01,02,03,04-K71S",240,2,,"25,27,29,30,32,33,35,36,38,39,40,41"
+177709-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,177709,LT,GV-0009,"(Hybrid)-KT máy tính 01,02,03,04-K71S",240,1,,"25,27,29,30,32,33,35,36,38,39,40,41"
+177710-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,177710,BT,GV-0010,"KT máy tính 01,02,03,04 (nhóm 1/3)-K71S",80,2,,"26,28,31,34,37"
+177710-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,177710,BT,GV-0010,"KT máy tính 01,02,03,04 (nhóm 1/3)-K71S",80,1,,"26,28,31,34,37"
+177711-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,177711,BT,GV-0009,"KT máy tính 01,02,03,04 (nhóm 2/3)-K71S",80,2,,"26,28,31,34,37"
+177711-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,177711,BT,GV-0009,"KT máy tính 01,02,03,04 (nhóm 2/3)-K71S",80,1,,"26,28,31,34,37"
+177712-B1a,IT3011,Cấu trúc dữ liệu và thuật toán,177712,BT,GV-0008,"KT máy tính 01,02,03,04 (nhóm 3/3)-K71S",80,2,,"26,28,31,34,37"
+177712-B1b,IT3011,Cấu trúc dữ liệu và thuật toán,177712,BT,GV-0008,"KT máy tính 01,02,03,04 (nhóm 3/3)-K71S",80,1,,"26,28,31,34,37"
+177713-B1a,IT3421,Điện tử cho CNTT,177713,LT+BT,GV-0014,KT máy tính (nhóm 1/2)-K71C,120,2,lab,25-41
+177713-B1b,IT3421,Điện tử cho CNTT,177713,LT+BT,GV-0014,KT máy tính (nhóm 1/2)-K71C,120,1,lab,25-41
+177714-B1a,IT3421,Điện tử cho CNTT,177714,LT+BT,GV-0014,KT máy tính (nhóm 2/2)-K71C,120,2,lab,25-41
+177714-B1b,IT3421,Điện tử cho CNTT,177714,LT+BT,GV-0014,KT máy tính (nhóm 2/2)-K71C,120,1,lab,25-41
+177726-B1a,IT1110,Tin học đại cương,177726,LT+BT,GV-0003,"ĐTVT 05,06,07,08,09,10-K71S",250,2,lab,25-41
+177726-B1b,IT1110,Tin học đại cương,177726,LT+BT,GV-0003,"ĐTVT 05,06,07,08,09,10-K71S",250,2,lab,25-41
+177738-B1a,IT1110,Tin học đại cương,177738,LT+BT,GV-0005,"ĐTVT 01,02,03,04,11,12-K71S",250,2,lab,25-41
+177738-B1b,IT1110,Tin học đại cương,177738,LT+BT,GV-0005,"ĐTVT 01,02,03,04,11,12-K71S",250,2,lab,25-41

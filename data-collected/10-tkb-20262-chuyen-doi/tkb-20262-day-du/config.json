@@ -1,0 +1,22 @@
+{
+  "days": [
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7"
+  ],
+  "periods_per_day": 12,
+  "late_periods": [
+    11,
+    12
+  ],
+  "weights": {
+    "late_periods": 1,
+    "student_gaps": 1,
+    "preference_penalty": 1
+  },
+  "time_limit_seconds": 30,
+  "data_note": "tkb-20262-day-du: chuyển đổi từ TKB dự kiến kỳ 20262 (cập nhật 04/12/2026); giữ mã/tên học phần, mã/loại lớp, nhãn nhóm và phòng gốc; giảng viên GV-xxxx, nhóm con và loại/sức chứa phòng được suy ra."
+}
