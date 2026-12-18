@@ -1,5 +1,5 @@
 """FastAPI application factory: routes, safe errors, request limits, origin checks,
-security headers, the job manager lifecycle, the reaper and dist-only static serving."""
+security headers, the solver job manager lifecycle, the reaper and dist-only static serving."""
 import json
 import logging
 import secrets
@@ -17,11 +17,10 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from .api.routes import router
 from .config import DIST_DIR, Settings, load_settings
 from .errors import ApiError, envelope, log_failure
-from .jobs.manager import TERMINAL, JobManager
-from .services.runs import publish
-from .services.workspace import WorkspaceStore
+from .jobs.manager import JobManager
+from .services.store import Store
 
-VERSION = '2.0.0'
+VERSION = '3.0.0'
 MUTATING = {'POST', 'PUT', 'PATCH', 'DELETE'}
 STATIC_SUFFIXES = {'.js', '.css', '.svg', '.png', '.ico', '.woff2', '.woff', '.html', '.txt'}
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; "
@@ -33,7 +32,7 @@ class Runtime:
         self.settings = settings
         self.version = VERSION
         self.epoch = secrets.token_hex(6)
-        self.store = WorkspaceStore(settings.limits, self.epoch)
+        self.store = Store(settings.limits)
         self.manager = None
         self._stop = threading.Event()
         self._reaper = None
@@ -42,35 +41,23 @@ class Runtime:
         limits = self.settings.limits
         self.manager = JobManager(max_running=self.settings.max_running, max_waiting=limits.max_waiting,
                                   queue_wait_max=limits.queue_wait_max, grace=limits.grace,
-                                  max_payload=limits.max_payload_bytes,
-                                  on_settled=lambda job, data: publish(self.store, job, data))
-        self._reaper = threading.Thread(target=self._reap_loop, name='workspace-reaper', daemon=True)
+                                  max_payload=limits.max_payload_bytes, on_settled=self.store.publish)
+        self._reaper = threading.Thread(target=self._reap_loop, name='store-reaper', daemon=True)
         self._reaper.start()
 
     def stop(self):
         self._stop.set()
         if self.manager is not None:
             self.manager.shutdown()
-        for workspace in self.store.all():
-            self.store.drop(workspace)
 
     def reap_once(self, now=None):
         now = now or time.time()
-        limits = self.settings.limits
-        for workspace in self.store.expired(now):
-            self.store.drop_if_expired(workspace, now)
-        for workspace in self.store.all():
-            with workspace.lock:
-                for job_id, job in list(workspace.jobs.items()):
-                    if job.state in TERMINAL and job.finished and now - job.finished > limits.terminal_ttl:
-                        del workspace.jobs[job_id]  # key tombstone stays: replay answers job_expired
-                        self.manager.forget(job_id)
-                        job.context = {'fingerprint': job.context.get('fingerprint')}  # drop snapshot references
-                # Published results (with their problem snapshot, suggestions and diagnosis)
-                # expire with the same terminal TTL; the view then reports NOT_RUN.
-                for mode, entry in list(workspace.results.items()):
-                    if now - entry.created > limits.terminal_ttl:
-                        del workspace.results[mode]
+        self.store.reap(now)
+        with self.store.lock:
+            alive = set(self.store.jobs)
+        for job_id in list(self.manager.jobs):
+            if job_id not in alive:
+                self.manager.forget(job_id)
 
     def _reap_loop(self):
         while not self._stop.wait(self.settings.limits.reaper_interval):

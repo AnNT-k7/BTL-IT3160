@@ -4,3 +4,9 @@
 *.txt text eol=lf
 *.json text eol=lf
 *.csv text eol=lf
+# Data and experiment outputs keep their exact bytes (checksums in source.json)
+data-collected/** -text
+python-comparison/data/** -text
+python-comparison/results/** -text
+cpp-comparison/data/** -text
+cpp-comparison/results/** -text

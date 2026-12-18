@@ -1,62 +1,72 @@
-"""Upload policy: the eight supported file names, per-file/total limits and batch merge.
+"""Upload policy: which files make a dataset, size limits and format detection.
 
-Only the supported names are accepted; anything else is rejected without echoing
-the submitted name. Moved unchanged from the retired ``timetable_ui.uploads``.
+A dataset is uploaded in one request as either
+- the CSV/JSON files of the project format (``sessions.csv``, ``rooms.csv``,
+  ``availability.csv``, ``config.json`` and optional extras), or
+- one Excel workbook (``.xlsx``) with one sheet per file (see ``domain.xlsx``), or
+- one CB-CTT instance (``.ectt``/``.ctt``).
+Unknown names are rejected without echoing them.
 """
+from .xlsx import WorkbookError, workbook_to_files
+
 DATA_FILES = ('sessions.csv', 'rooms.csv', 'availability.csv', 'config.json',
-              'preferences.csv', 'room_unavailability.csv', 'locked_sessions.csv', 'previous.csv', 'instance.ectt')
+              'preferences.csv', 'room_unavailability.csv', 'locked_sessions.csv')
 REQUIRED_FILES = DATA_FILES[:4]
-MAX_FILES = 8  # Eight CSV/JSON files, or ONE standalone benchmark file.
+MAX_FILES = len(DATA_FILES)
 MAX_FILE_BYTES = 2 * 1024 * 1024
 MAX_TOTAL_BYTES = 8 * 1024 * 1024
 
 
-def merge_batch(cache, batch):
-    """Merge ``[(name, bytes)]`` into ``cache`` ({name: text}) and return (cache, problems).
+def problem(code, message, file=None):
+    out = {'code': code, 'message_vi': message}
+    if file:
+        out['file'] = file
+    return out
 
-    ``problems`` is a list of ``(code, filename_or_None)``; a filename is only ever
-    one of ``DATA_FILES``. Valid files of a batch are accepted even if others fail.
-    """
-    benchmark = [(name, content) for name, content in batch
-                 if name.lower().endswith(('.ectt', '.ctt')) and not any(c in name for c in '/\\:')]
-    if benchmark:
-        if len(batch) != 1:
-            return dict(cache), [('unsupported', None)]
-        batch = [('instance.ectt', benchmark[0][1])]
-        cache = {}
-    elif batch:
-        cache = {k: v for k, v in cache.items() if k != 'instance.ectt'}
-    merged = dict(cache)
-    problems = []
+
+def read_batch(batch):
+    """``[(name, bytes)]`` -> (files {name: text}, problems [issue]). Names never contain paths."""
+    if not batch:
+        return {}, [problem('upload.empty', 'Chưa chọn tệp nào.')]
     if len(batch) > MAX_FILES:
-        return merged, [('too_many', None)]
-    names = [name for name, _ in batch]
-    duplicated = {name for name in names if names.count(name) > 1}
-    if duplicated:
-        problems.append(('duplicate_file', None))
-    for name, content in batch:
-        if name in duplicated:
+        return {}, [problem('upload.too_many', f'Tối đa {MAX_FILES} tệp mỗi lần tải.')]
+    if sum(len(content) for _, content in batch) > MAX_TOTAL_BYTES:
+        return {}, [problem('upload.oversize_total', 'Tổng dung lượng vượt 8 MB.')]
+    names = [name.rsplit('/', 1)[-1].rsplit('\\', 1)[-1] for name, _ in batch]
+    lowered = [n.lower() for n in names]
+    special = [i for i, n in enumerate(lowered) if n.endswith(('.xlsx', '.ectt', '.ctt'))]
+    if special:
+        if len(batch) != 1:
+            return {}, [problem('upload.mixed', 'Tệp Excel hoặc CB-CTT phải được tải riêng, một tệp duy nhất.')]
+        content = batch[0][1]
+        if len(content) > MAX_FILE_BYTES:
+            return {}, [problem('upload.oversize_file', 'Tệp vượt 2 MB.', names[0])]
+        if lowered[0].endswith('.xlsx'):
+            try:
+                return workbook_to_files(content), []
+            except WorkbookError as exc:
+                return {}, [problem('upload.workbook', str(exc), names[0])]
+        try:
+            return {'instance.ectt': content.decode('utf-8-sig')}, []
+        except UnicodeDecodeError:
+            return {}, [problem('upload.encoding', 'Tệp phải mã hóa UTF-8.', names[0])]
+    files, problems = {}, []
+    for name, (_, content) in zip(names, batch):
+        if name not in DATA_FILES:
+            problems.append(problem('upload.unsupported', 'Có tệp không thuộc định dạng dữ liệu '
+                                    '(chấp nhận: ' + ', '.join(DATA_FILES) + ', .xlsx, .ectt).'))
             continue
-        if name not in DATA_FILES:  # also rejects any path or drive separator
-            problems.append(('unsupported', None))
+        if name in files:
+            problems.append(problem('upload.duplicate', 'Một tệp được chọn hai lần.', name))
             continue
         if len(content) > MAX_FILE_BYTES:
-            problems.append(('oversize_file', name))
+            problems.append(problem('upload.oversize_file', 'Tệp vượt 2 MB.', name))
             continue
         try:
-            text = content.decode('utf-8-sig')
+            files[name] = content.decode('utf-8-sig')
         except UnicodeDecodeError:
-            problems.append(('encoding', name))
-            continue
-        candidate = {**merged, name: text}
-        if sum(len(v.encode('utf-8')) for v in candidate.values()) > MAX_TOTAL_BYTES:
-            problems.append(('oversize_total', name))
-            continue
-        merged = candidate
-    # One message per kind is enough for name-less problems.
-    seen, unique = set(), []
-    for problem in problems:
-        if problem not in seen:
-            seen.add(problem)
-            unique.append(problem)
-    return merged, unique
+            problems.append(problem('upload.encoding', 'Tệp phải mã hóa UTF-8.', name))
+    missing = [n for n in REQUIRED_FILES if n not in files]
+    if not problems and missing:
+        problems += [problem('upload.missing', f'Thiếu tệp bắt buộc {n}.', n) for n in missing]
+    return files, problems

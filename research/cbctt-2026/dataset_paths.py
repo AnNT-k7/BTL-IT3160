@@ -6,7 +6,9 @@ from pathlib import Path
 import subprocess
 
 ROOT = Path(__file__).resolve().parent
-DATA_ROOT = ROOT.parents[1] / 'data-collected'
+# Data sits at the repository root, or beside the repository in a workspace checkout.
+DATA_ROOT = next((parent / 'data-collected' for parent in ROOT.parents[1:3] if (parent / 'data-collected').is_dir()),
+                 ROOT.parents[1] / 'data-collected')
 INSTANCES = DATA_ROOT / '08-cbctt-2026' / 'instances'
 RESULTS = DATA_ROOT / '05-results' / 'cbctt-2026'
 

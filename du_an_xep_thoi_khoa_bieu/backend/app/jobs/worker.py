@@ -1,12 +1,11 @@
-"""Child-process entry point for CPU jobs (spawn-safe, importable, no web imports).
+"""Child-process entry point for solver jobs (spawn-safe, importable, no web imports).
 
-The child receives an independent picklable snapshot, runs exactly the engine calls
-the legacy app made, converts the outcome to plain data (no Problem objects, no
-trace, no counters) and sends one pickled message through a one-way Pipe.
-
-A watchdog thread waits on the parent process sentinel and exits the child
-immediately when the parent dies, so an abruptly killed server leaves no orphan
-CPU worker (daemon=True alone does not cover hard termination on Windows).
+The child receives a picklable snapshot (problem, constraints, options), runs the
+encode -> LNS -> decode pipeline (``timetable_ai.pipeline``) and sends one pickled message
+of plain data through a one-way Pipe. Only original text crosses the boundary: schedule
+rows come from ``ScheduleView`` and findings are already rendered with original names. A watchdog
+thread exits the child when the parent dies, so a killed server leaves no orphan worker.
+Cancelling a job terminates this process; the UI thread is never involved.
 """
 import multiprocessing
 import os
@@ -30,86 +29,26 @@ def _watch_parent():
     threading.Thread(target=watch, name='parent-watchdog', daemon=True).start()
 
 
-def slot_tuple(slot):
-    return None if slot is None else (slot.day, slot.period, slot.room_id)
-
-
-def plain_assignment(assignment):
-    if assignment is None:
-        return None
-    return {sid: slot_tuple(slot) for sid, slot in assignment.items()}
-
-
-def plain_changes(changes):
-    if not changes:
-        return None
-    rows = [{'session_id': r['session_id'], 'kind': r['kind'], 'before': slot_tuple(r['before']),
-             'after': slot_tuple(r['after']), 'day': r['day'], 'period': r['period'], 'room': r['room'],
-             'cost': r['cost']} for r in changes['rows']]
-    return {'changed_sessions': changes['changed_sessions'], 'change_cost': changes['change_cost'], 'rows': rows}
-
-
-def run_solve(payload):
-    from timetable_ai.core import improve_schedule, solve
-    problem = payload['problem']
+def run_lns(payload):
+    from timetable_ai.lns import SolveOptions
+    from timetable_ai.pipeline import solve
+    from timetable_ai.presenter import view_dict
     started = time.perf_counter()
-    result = solve(problem, 'enhanced', payload['limit'])
-    optimization = None
-    if payload['optimize'] and result['assignment']:
-        optimization = improve_schedule(problem, result['assignment'], time_limit=payload['extra'])
-        result['assignment'] = optimization['assignment']
-        result['score'] = optimization['after']
-    if problem.formulation == 'ud2' and result['assignment']:
-        from timetable_ai.cbctt import independent_check
-        independent_check(problem, result['assignment'])
-    return {'status': result['status'], 'assignment': plain_assignment(result['assignment']),
-            'score': result.get('score'), 'timed_out': result['status'] == 'TIMEOUT',
-            'optimization': None if optimization is None else {
-                'before': optimization['before'], 'after': optimization['after'], 'moves': optimization['moves']},
+    result = solve(payload['problem'], payload['constraints'], SolveOptions(**payload['options']))
+    schedules = [{'rank': item['rank'], 'cost': item['cost'], 'parts': item['parts'], 'stats': item['stats'],
+                  'sections': item['sections'], 'view': view_dict(item['view']),
+                  'assignment': {sid: (s.day, s.period, s.room_id) for sid, s in item['assignment'].items()}}
+                 for item in result['schedules']]
+    stats = result['stats']
+    return {'status': result['status'], 'schedules': schedules, 'findings': result['findings'],
+            'stats': {key: stats.get(key) for key in ('iterations', 'restarts', 'improvements', 'time_to_first',
+                                                      'runs', 'destroy_weights', 'repair_weights', 'destroy_uses',
+                                                      'repair_uses', 'min_distance', 'pool_offered',
+                                                      'pool_rejected_similar', 'exact', 'trace')},
             'elapsed': time.perf_counter() - started}
 
 
-def run_repair(payload):
-    from timetable_ai.repair import repair_schedule
-    started = time.perf_counter()
-    result = repair_schedule(payload['problem'], payload['previous'], payload['limit'], payload['costs'])
-    return {'status': result['status'], 'assignment': plain_assignment(result['assignment']),
-            'optimal': bool(result['optimal']), 'timed_out': bool(result['timed_out']),
-            'objective': None if result['objective'] is None else list(result['objective']),
-            'changes': plain_changes(result['changes']), 'score': result['score'],
-            'elapsed': time.perf_counter() - started}
-
-
-def run_suggest(payload):
-    from timetable_ai.diagnostics import suggest_adjustments
-    from ..domain.state import describe_adjustment, numeric_proof_applicable
-    problem = payload['problem']
-    context = {'previous': payload['previous'], 'costs': payload['costs']} if payload['previous'] else {}
-    found = suggest_adjustments(problem, payload['allowed'], payload['max_trials'], payload['time_limit'], **context)
-    proposals = []
-    for proposal in found:
-        diff = describe_adjustment(problem, proposal['problem'])
-        impact = None
-        if proposal['status'] == 'FEASIBLE' and proposal.get('changes'):
-            impact = {'changed': proposal['changes']['changed_sessions'], 'cost': proposal['changes']['change_cost'],
-                      'optimal': bool(proposal.get('optimal')) and numeric_proof_applicable(
-                          proposal['problem'], payload['costs'])}
-        proposals.append({'status': proposal['status'], 'verified': bool(proposal['verified']),
-                          'diff': {'unlock': list(diff['unlock']),
-                                   'open_room': [list(k) for k in diff['open_room']],
-                                   'open_availability': [list(k) for k in diff['open_availability']]},
-                          'impact': impact})
-    return {'proposals': proposals}
-
-
-def run_diagnose(payload):
-    from timetable_ai.diagnostics import diagnose
-    from ..domain.presenters import plain_message
-    messages = diagnose(payload['problem'], payload['previous'])
-    return {'messages': [plain_message(m) for m in messages]}
-
-
-RUNNERS = {'solve': run_solve, 'repair': run_repair, 'suggest': run_suggest, 'diagnose': run_diagnose}
+RUNNERS = {'solve': run_lns}
 
 
 def child_main(conn, kind, payload):

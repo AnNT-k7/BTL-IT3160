@@ -7,13 +7,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import json
 import argparse
+import unicodedata
 
 
 def load_instance(path, *, text=None):
     header, sections = {}, {}
     current = None
     for raw in (Path(path).read_text(encoding='utf-8-sig') if text is None else text).splitlines():
-        line = raw.strip()
+        line = unicodedata.normalize('NFC', raw.strip())
         if not line or line.startswith('#') or line == 'END.':
             continue
         if line.endswith(':'):
@@ -46,7 +47,7 @@ def load_instance(path, *, text=None):
 def validate(instance, schedule_path=None, *, text=None):
     rows, claimed_cost = [], None
     for line in (Path(schedule_path).read_text(encoding='utf-8-sig') if text is None else text).splitlines():
-        row = line.split()
+        row = unicodedata.normalize('NFC', line).split()
         if not row:
             continue
         if row[0] == 'Cost:':

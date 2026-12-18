@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parents[2]  # du_an_xep_thoi_khoa_bieu/
-DATA_DIR = (DATA_ROOT / '03-application-data')
+DATA_DIR = DATA_ROOT  # samples: 08-cbctt-2026, 09 tight, 10 K71 (see services/dataset.SAMPLES)
 DIST_DIR = APP_DIR / 'frontend' / 'dist'
 
 
@@ -40,29 +40,23 @@ class Limits:
     max_cell_chars: int = 256
     max_config_bytes: int = 64 * 1024
     max_config_depth: int = 4
-    max_baseline_rows: int = 2_000
-    max_ops_per_request: int = 200
-    max_edit_entries: int = 20_000
-    max_size_value: int = 2 ** 31 - 1
     table_page_max: int = 500
     table_query_max: int = 128
     # Jobs.
-    solve_max: float = 60.0
-    improve_max: float = 10.0
-    suggest_max: float = 30.0
-    trials_max: int = 50
-    diagnose_wall: float = 15.0
+    solve_max: float = 120.0        # longest user-selected run time (seconds)
+    explain_wall: float = 15.0      # extra time allowed to analyse an infeasible run
+    max_schedules: int = 100
+    max_runs: int = 8
     grace: float = 5.0
     queue_wait_max: float = 120.0
     max_waiting: int = 8
     max_payload_bytes: int = 8 * 1024 * 1024
-    # Workspaces.
-    workspace_ttl: float = 2 * 3600.0
-    terminal_ttl: float = 30 * 60.0
+    # Datasets and jobs held in memory.
+    dataset_ttl: float = 2 * 3600.0
+    job_ttl: float = 2 * 3600.0
     reaper_interval: float = 30.0
-    max_workspaces: int = 50
-    max_global_bytes: int = 128 * 1024 * 1024
-    max_keys_per_workspace: int = 512
+    max_datasets: int = 50
+    max_jobs_per_dataset: int = 20
 
 
 @dataclass(frozen=True)

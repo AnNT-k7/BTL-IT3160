@@ -3,63 +3,94 @@ from dataclasses import replace
 import math
 import time
 
-from .core import domain, explain_slot, solve, validate_schedule
-from .repair import repair_schedule
+from .core import domain, option_groups, validate_schedule
+from .refs import plain
 
 
-def diagnose(problem, previous=None):
+def diagnose(problem, label=plain):
     """Necessary-condition checks and concrete per-session evidence.
 
     Every "Bất khả thi" line is a sound proof of infeasibility; the other lines are
-    local evidence (not a minimal unsatisfiable core)."""
+    local evidence (not a minimal unsatisfiable core).
+
+    With alternative classes (``section``) only the sessions that must be scheduled are
+    counted, so every proof stays sound; an option group is infeasible on its own when
+    each of its classes has a session without any valid slot.
+
+    ``label(kind, value)`` formats entity references (see ``refs``); the solver passes
+    ``refs.token`` so the presenter can name entities from the Catalog."""
+    L = label
+    groups = option_groups(problem)
+    if groups:
+        by_id = {s.session_id: s for s in problem.sessions}
+        optional = {sid for sections in groups.values() for ids in sections.values() for sid in ids}
+        messages = []
+        for (course, group), sections in sorted(groups.items()):
+            dead = {sec: [sid for sid in ids if not domain(problem, by_id[sid])] for sec, ids in sections.items()}
+            if all(dead.values()):
+                detail = '; '.join(f'lớp {L("x", sec)}: buổi {", ".join(L("s", i) for i in ids)}'
+                                   for sec, ids in sorted(dead.items()))
+                messages.append(f'Bất khả thi: học phần {L("c", course)} của nhóm {L("g", group)} không có lớp nào '
+                                f'xếp được ({detail} '
+                                f'không còn vị trí hợp lệ)')
+        required = [s for s in problem.sessions if s.session_id not in optional]
+        keep = {s.session_id for s in required}
+        return messages + diagnose(replace(problem, sessions=required, locked_sessions={
+            k: v for k, v in problem.locked_sessions.items() if k in keep}), label)
     messages = []
-    session_ids = {s.session_id for s in problem.sessions}
-    if previous:
-        for sid in sorted(previous.keys() - session_ids):
-            messages.append(f'{sid}: có trong lịch cũ nhưng đã bị xóa khỏi dữ liệu mới')
-        for sid in sorted(session_ids - previous.keys()):
-            messages.append(f'{sid}: buổi mới, chưa có vị trí trong lịch cũ')
     empty_domain = set()
     for session in problem.sessions:
-        if previous and session.session_id in previous:
-            reasons = explain_slot(problem, previous, session.session_id, previous[session.session_id])
-            messages.extend(f'{session.session_id}: {reason}' for reason in reasons)
         if not domain(problem, session):
             empty_domain.add(session.session_id)
             lock = problem.locked_sessions.get(session.session_id)
-            detail = f' (bị khóa tại {lock.day}/tiết {lock.period}/phòng {lock.room_id})' if lock else ''
-            messages.append(f'Bất khả thi: {session.session_id} không còn vị trí hợp lệ theo ràng buộc đơn biến{detail}')
+            detail = (f' (bị khóa tại {L("d", lock.day)}/tiết {lock.period}/phòng {L("r", lock.room_id)})'
+                      if lock else '')
+            messages.append(f'Bất khả thi: buổi {L("s", session.session_id)} không còn vị trí hợp lệ theo ràng buộc '
+                            f'đơn biến{detail}')
+    # Counting proofs assume every session meets every week; sessions with explicit week lists
+    # may legitimately share a weekly slot, so resources involving them are not counted.
+    weekly = {s.session_id for s in problem.sessions if s.weeks}
     for teacher in sorted({s.teacher_id for s in problem.sessions}):
+        if any(s.session_id in weekly for s in problem.sessions if s.teacher_id == teacher):
+            continue
         required = sum(s.duration for s in problem.sessions if s.teacher_id == teacher)
         available = sum(problem.availability.get((teacher, day, period), False)
                         for day in problem.days for period in range(1, problem.periods_per_day + 1))
         if required > available:
-            messages.append(f'Bất khả thi: giảng viên {teacher} cần {required} tiết nhưng chỉ rảnh {available} tiết')
+            messages.append(f'Bất khả thi: giảng viên {L("t", teacher)} cần {required} tiết nhưng chỉ rảnh {available} tiết')
     total_periods = len(problem.days) * problem.periods_per_day
     if problem.formulation == 'ud2':
         # Lectures of one course, or of one curriculum, must all use different periods.
         for course in sorted({s.course_id for s in problem.sessions}):
+            if any(s.session_id in weekly for s in problem.sessions if s.course_id == course):
+                continue
             required = sum(s.duration for s in problem.sessions if s.course_id == course)
             usable = total_periods - sum(key[0] == course for key in problem.course_unavailability)
             if required > usable:
-                messages.append(f'Bất khả thi: môn {course} cần {required} tiết nhưng chỉ được xếp trong {usable} tiết')
+                messages.append(f'Bất khả thi: môn {L("c", course)} cần {required} tiết nhưng chỉ được xếp trong {usable} tiết')
         for curriculum in sorted({c for s in problem.sessions for c in s.curriculum_ids}):
+            if any(s.session_id in weekly for s in problem.sessions if curriculum in s.curriculum_ids):
+                continue
             required = sum(s.duration for s in problem.sessions if curriculum in s.curriculum_ids)
             if required > total_periods:
-                messages.append(f'Bất khả thi: curriculum {curriculum} cần {required} tiết '
+                messages.append(f'Bất khả thi: curriculum {L("q", curriculum)} cần {required} tiết '
                                 f'nhưng tuần chỉ có {total_periods} tiết')
     else:
         for group in sorted({s.group_id for s in problem.sessions}):
+            if any(s.session_id in weekly for s in problem.sessions if s.group_id == group):
+                continue
             required = sum(s.duration for s in problem.sessions if s.group_id == group)
             if required > total_periods:
-                messages.append(f'Bất khả thi: nhóm {group} cần {required} tiết nhưng tuần chỉ có {total_periods} tiết')
+                messages.append(f'Bất khả thi: nhóm {L("g", group)} cần {required} tiết nhưng tuần chỉ có {total_periods} tiết')
     for room_type in sorted({s.room_type for s in problem.sessions if s.room_type}):
+        if any(s.session_id in weekly for s in problem.sessions if s.room_type == room_type):
+            continue
         required = sum(s.duration for s in problem.sessions if s.room_type == room_type)
         usable = sum(1 for r in problem.rooms if r.room_type == room_type
                      for day in problem.days for period in range(1, problem.periods_per_day + 1)
                      if (r.room_id, day, period) not in problem.room_unavailability)
         if required > usable:
-            messages.append(f'Bất khả thi: loại phòng {room_type} cần {required} tiết-phòng nhưng chỉ còn {usable}')
+            messages.append(f'Bất khả thi: loại phòng {L("y", room_type)} cần {required} tiết-phòng nhưng chỉ còn {usable}')
     return messages
 
 
@@ -74,12 +105,11 @@ def _copy(problem, **changes):
     return replace(problem, **fields)
 
 
-def suggest_adjustments(problem, allowed=(), max_trials=10, time_limit=2, *, previous=None, costs=None):
+def suggest_adjustments(problem, allowed=(), max_trials=10, time_limit=2):
     """Only test user-authorized families; never mutate the supplied problem.
 
     Supported families: unlock, open_room, open_availability. Each candidate is
-    applied to a copy and re-solved within an equal share of the remaining budget
-    (re-repaired against ``previous`` when given, so the change cost is shown).
+    applied to a copy and re-solved within an equal share of the remaining budget.
     ``verified`` is True only when a schedule was found and re-validated; a
     timeout is reported as undetermined, never as "no adjustment exists". Results
     are bounded candidate checks, not a minimal unsatisfiable core or an
@@ -131,8 +161,7 @@ def suggest_adjustments(problem, allowed=(), max_trials=10, time_limit=2, *, pre
             if sum(s.duration for s in owned) > free:
                 focus_teachers.add(teacher)
         duration = {s.session_id: s.duration for s in problem.sessions}
-        anchors = dict(previous or {})
-        anchors.update(problem.locked_sessions)
+        anchors = dict(problem.locked_sessions)
         focus_slots = {(slot.room_id, slot.day, p) for sid, slot in anchors.items()
                        for p in range(slot.period, slot.period + duration.get(sid, 1))}
 
@@ -178,10 +207,8 @@ def suggest_adjustments(problem, allowed=(), max_trials=10, time_limit=2, *, pre
             break
         candidate = build()
         share = remaining / (budget - index)
-        if previous is not None:
-            result = repair_schedule(candidate, previous, time_limit=share, costs=costs)
-        else:
-            result = solve(candidate, time_limit=share)
+        from .lns import SolveOptions, solve  # local: lns imports this module
+        result = solve(candidate, options=SolveOptions(time_limit=share, pool_size=1, explain=False))
         if result['assignment'] is not None and validate_schedule(candidate, result['assignment']):
             raise RuntimeError('Đề xuất có lịch không hợp lệ')
         verified = result['status'] == 'FEASIBLE'
@@ -190,7 +217,5 @@ def suggest_adjustments(problem, allowed=(), max_trials=10, time_limit=2, *, pre
                       else 'chưa xác định (hết thời gian)')
         proposals.append({'description': description, 'status': result['status'],
                           'assignment': result['assignment'], 'problem': candidate,
-                          'verified': verified, 'conclusion': conclusion,
-                          'changes': result.get('changes'), 'objective': result.get('objective'),
-                          'optimal': result.get('optimal')})
+                          'verified': verified, 'conclusion': conclusion})
     return proposals

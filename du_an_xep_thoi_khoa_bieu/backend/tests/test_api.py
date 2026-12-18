@@ -1,367 +1,241 @@
-"""API flow, contract and safety tests against the real app and real spawn jobs."""
+"""End-to-end API: dataset admission, optional constraints, solver jobs in child
+processes, paginated schedules, exports, infeasibility reporting and cancellation."""
+import csv
 import io
 import time
 
-from timetable_ai.core import import_csv, load_text, validate_schedule
+from timetable_ai.core import Slot, load_text, validate_schedule
+from timetable_ai.lns import Constraints, violations
 
-from backend.app.services.dataset import read_sample
-
-from .conftest import Session
-
-
-def ready_demo(session, name='demo'):
-    session.mutate('POST', '/api/workspace/data/sample', json={'name': name})
-    assert session.workspace['data']['status'] == 'READY'
-    return session.workspace
+from conftest import TERMINAL, run, sample, upload_csv, wait
+from support import csv_files
 
 
-def solve(session, key='solve-1'):
-    job = session.submit({'kind': 'solve', 'expected_fingerprint': session.workspace['fingerprints']['fresh']}, key)
-    return session.wait(job['id'])
+def schedules(client, job_id, limit=20):
+    page = client.get(f'/api/jobs/{job_id}/schedules', params={'offset': 0, 'limit': limit})
+    assert page.status_code == 200, page.text
+    return page.json()
 
 
-# ------------------------------------------------------------------ S1 vertical slice
-def test_s1_sample_settings_solve_result_csv(session):
-    ready_demo(session)
-    settings = session.workspace['settings']
-    settings['fresh']['limit'] = 20
-    settings['fresh']['optimize'] = False
-    session.mutate('PUT', '/api/workspace/settings', json=settings)
-    assert session.workspace['settings']['fresh']['limit'] == 20
-    job = solve(session)
-    assert job['state'] == 'succeeded' and job['published'] is True and job['solver_status'] == 'FEASIBLE'
-    view = session.client.get('/api/workspace/results/fresh', headers=session.headers).json()
-    assert view['state'] in ('FEASIBLE_LOCAL', 'FEASIBLE_OPTIMAL')
-    assert len(view['schedule']['records']) == 24 and view['proof']['feasibility'] == 'validated'
-    response = session.client.get('/api/workspace/results/fresh/export/schedule.csv', headers=session.headers)
-    assert response.status_code == 200 and response.headers['cache-control'] == 'no-store'
-    problem = load_text(read_sample('demo'))
-    assignment = import_csv(response.text, 'schedule.csv')
-    assert len(assignment) == 24 and validate_schedule(problem, assignment) == []
-    safe = session.client.get('/api/workspace/results/fresh/export/schedule_safe.csv', headers=session.headers)
-    assert safe.status_code == 200 and safe.content.startswith('﻿'.encode())
-    report = session.client.get('/api/workspace/results/fresh/export/report.txt', headers=session.headers)
-    assert report.status_code == 200 and 'Users' not in report.text
+def assignment_of(item):
+    return {r['session_code']: Slot(r['day'], r['start_period'], r['room']) for r in item['records']}
 
 
-def test_settings_change_makes_result_stale_without_new_job(session):
-    ready_demo(session)
-    solve(session)
-    settings = session.workspace['settings']
-    settings['weights']['late_periods'] = settings['weights']['late_periods'] + 1
-    session.mutate('PUT', '/api/workspace/settings', json=settings)
-    view = session.client.get('/api/workspace/results/fresh', headers=session.headers).json()
-    assert view['state'] == 'STALE' and view['schedule'] is None and 'weights' in view['stale_parts']
-    export = session.client.get('/api/workspace/results/fresh/export/schedule.csv', headers=session.headers)
-    assert export.status_code == 409
+def test_health_and_samples(client):
+    assert client.get('/api/health').json()['solver'] == 'lns'
+    names = [s['name'] for s in client.get('/api/samples').json()['samples']]
+    assert 'comp01' in names and 'comp18_tight_r4' in names
 
 
-def test_repair_demo_flow_has_changes(session):
-    ready_demo(session, 'repair_demo')
-    assert session.workspace['mode'] == 'repair' and session.workspace['baseline']['status'] == 'selected'
-    job = session.submit({'kind': 'repair', 'expected_fingerprint': session.workspace['fingerprints']['repair']}, 'r1')
-    job = session.wait(job['id'])
-    assert job['state'] == 'succeeded'
-    view = session.client.get('/api/workspace/results/repair', headers=session.headers).json()
-    assert view['changes'] is not None and view['schedule']['previous_records'] is not None
-    changes = session.client.get('/api/workspace/results/repair/export/changes.csv', headers=session.headers)
-    assert changes.status_code == 200
+CSV_SAMPLES = {'tkb20262_k71'}
 
 
-def test_edit_ops_bump_revision_and_fingerprint(session):
-    ready_demo(session)
-    before = session.workspace['fingerprints']['fresh']
-    teacher = session.workspace['data']['dims']['teacher_ids'][0]
-    day = session.workspace['data']['dims']['days'][0]
-    revision = session.workspace['revision']
-    session.mutate('PATCH', '/api/workspace/edits',
-                   json={'ops': [{'op': 'availability_set', 'teacher_id': teacher, 'day': day, 'period': 1,
-                                  'available': False}]})
-    assert session.workspace['revision'] == revision + 1
-    assert session.workspace['fingerprints']['fresh'] != before
-    bad = session.client.patch('/api/workspace/edits', headers=session.match(),
-                               json={'ops': [{'op': 'size_set', 'session_id': 'NOPE', 'size': 3}]})
-    assert bad.status_code == 422 and session.refresh()['revision'] == revision + 1
+def test_every_sample_is_a_paper_instance_and_loads(client):
+    for item in client.get('/api/samples').json()['samples']:
+        if item['name'] in CSV_SAMPLES:
+            continue
+        data = sample(client, item['name'])
+        assert data['kind'] == 'sample' and data['formulation'] == 'ud2', item
 
 
-# ------------------------------------------------------------------ revisions and idempotency
-def test_if_match_required_and_conflict(session):
-    response = session.client.put('/api/workspace/mode', json={'mode': 'repair'}, headers=session.headers)
-    assert response.status_code == 428
-    response = session.client.put('/api/workspace/mode', json={'mode': 'repair'},
-                                  headers={**session.headers, 'If-Match': '"999"'})
-    assert response.status_code == 409 and response.json()['error']['code'] == 'revision_conflict'
+def test_converted_tkb_sample_loads_with_original_codes_and_names(client):
+    data = sample(client, 'tkb20262_k71')
+    assert data['kind'] == 'sample' and data['formulation'] != 'ud2'
+    assert data['summary']['sessions'] == 179
+    assert data['dims']['periods_per_day'] == 12 and len(data['dims']['days']) == 6
+    names = {c['id']: c.get('course_name') for c in data['dims']['courses']}
+    assert names['JP1120'] == 'Tiếng Nhật 2' and all(names.values())
+    table = client.get(f"/api/datasets/{data['id']}/tables/sessions", params={'q': '176606'}).json()
+    assert table['total'] >= 1 and any('Tiếng Nhật 2' in row for row in table['rows'])
 
 
-def test_idempotent_replay_and_mismatch(session):
-    ready_demo(session)
-    body = {'kind': 'solve', 'expected_fingerprint': session.workspace['fingerprints']['fresh']}
-    first = session.submit(body, 'same-key')
-    session.wait(first['id'])
-    # replay is resolved before revision/fingerprint/capacity checks
-    replay = session.client.post('/api/workspace/jobs', json=body,
-                                 headers={**session.headers, 'If-Match': '"1"', 'Idempotency-Key': 'same-key'})
-    assert replay.status_code == 200 and replay.json()['id'] == first['id']
-    other = dict(body, expected_fingerprint='0' * 64)
-    mismatch = session.client.post('/api/workspace/jobs', json=other,
-                                   headers={**session.match(), 'Idempotency-Key': 'same-key'})
-    assert mismatch.status_code == 409 and mismatch.json()['error']['code'] == 'idempotency_mismatch'
+def test_sample_dataset_view(client):
+    data = upload_csv(client)
+    assert data['summary']['sessions'] == 20
+    assert data['dims']['days'] and data['dims']['periods_per_day'] == 6
+    table = client.get(f"/api/datasets/{data['id']}/tables/sessions", params={'q': 'GV01'}).json()
+    assert table['total'] >= 1 and all('GV01' in ' '.join(map(str, row)) for row in table['rows'])
+    assert client.get(f"/api/datasets/{data['id']}/tables/unknown").status_code == 404
+    assert client.get('/api/datasets/nope').status_code == 404
 
 
-def test_stale_fingerprint_rejected(session):
-    ready_demo(session)
-    response = session.client.post('/api/workspace/jobs', json={'kind': 'solve', 'expected_fingerprint': 'a' * 64},
-                                   headers={**session.match(), 'Idempotency-Key': 'x1'})
-    assert response.status_code == 409 and response.json()['error']['code'] == 'stale_input'
+def test_job_returns_many_valid_schedules_under_user_constraints(client):
+    data = upload_csv(client)
+    cons = {'max_days': 4, 'max_periods_per_day': 6, 'blocked_halves': [[data['dims']['days'][0], 'afternoon']],
+            'w_days': 2, 'w_room_changes': 1}
+    job = run(client, data['id'], cons, pool_size=6, time_limit=4)
+    assert job['state'] == 'succeeded', job
+    assert job['result']['status'] == 'FEASIBLE' and job['result']['count'] >= 2
+    page = schedules(client, job['id'])
+    problem = load_text(csv_files())
+    constraints = Constraints.from_dict(cons, problem)
+    seen = set()
+    for item in page['schedules']:
+        assignment = assignment_of(item)
+        assert validate_schedule(problem, assignment) == []
+        assert violations(problem, constraints, assignment) == []
+        assert item['stats']['school_days_max'] <= 4
+        seen.add(tuple(sorted(assignment.items())))
+    assert len(seen) == len(page['schedules'])
+    costs = [item['cost'] for item in page['schedules']]
+    assert costs == sorted(costs)
 
 
-def test_job_is_workspace_scoped(client):
-    owner, other = Session(client), Session(client)
-    ready_demo(owner)
-    job = solve(owner, 'scoped')
-    assert client.get(f'/api/jobs/{job["id"]}', headers=other.headers).status_code == 404
-    assert client.get('/api/workspace', headers={'X-Workspace-Token': 'x' * 43}).status_code == 404
+def test_pagination(client):
+    data = upload_csv(client)
+    job = run(client, data['id'], {'w_days': 1}, pool_size=5)
+    first = client.get(f"/api/jobs/{job['id']}/schedules", params={'offset': 0, 'limit': 2}).json()
+    second = client.get(f"/api/jobs/{job['id']}/schedules", params={'offset': 2, 'limit': 2}).json()
+    assert first['total'] == job['result']['count']
+    assert [s['rank'] for s in first['schedules']] == [1, 2]
+    assert [s['rank'] for s in second['schedules']] == list(range(3, 3 + len(second['schedules'])))
 
 
-# ------------------------------------------------------------------ input caps
-def _upload(session, files):
-    payload = [('files', (name, io.BytesIO(text.encode('utf-8')), 'text/csv')) for name, text in files.items()]
-    return session.mutate('POST', '/api/workspace/data/files', files=payload)
+def test_exports(client):
+    data = upload_csv(client)
+    job = run(client, data['id'], pool_size=3)
+    every = client.get(f"/api/jobs/{job['id']}/export/all.csv")
+    assert every.status_code == 200 and every.headers['content-type'].startswith('text/csv')
+    rows = list(csv.DictReader(io.StringIO(every.content.decode('utf-8-sig'))))
+    assert {r['Lịch'] for r in rows} == {str(i) for i in range(1, job['result']['count'] + 1)}
+    single = client.get(f"/api/jobs/{job['id']}/export/schedule-1.csv")
+    assert single.status_code == 200 and single.text.startswith('session_id,day,start_period,room_id')
+    assert client.get(f"/api/jobs/{job['id']}/export/sheet-1.csv").status_code == 200
+    assert client.get(f"/api/jobs/{job['id']}/export/schedule-99.csv").status_code == 404
+    assert client.get(f"/api/jobs/{job['id']}/export/../x").status_code == 404
 
 
-def test_upload_ready_and_numeric_cap(session):
-    files = read_sample('demo')
-    _upload(session, files)
-    assert session.workspace['data']['status'] == 'READY'
-    rooms = files['rooms.csv'].splitlines()
-    rooms[1] = ','.join([rooms[1].split(',')[0], str(2 ** 31), rooms[1].split(',')[2]])
-    _upload(session, {'rooms.csv': '\n'.join(rooms) + '\n'})
-    data = session.workspace['data']
-    assert data['status'] == 'INPUT_INVALID' and data['issues'][0]['code'] == 'cap.cell'
-    assert data['issues'][0]['row'] == 2
+def test_unsat_dataset_reports_proof(client):
+    data = upload_csv(client, overload=True)
+    job = run(client, data['id'])
+    assert job['result']['status'] == 'UNSAT' and job['result']['count'] == 0
+    assert any(f['kind'] == 'proof' and 'GV01' in f['message'] for f in job['result']['findings'])
+    assert client.get(f"/api/jobs/{job['id']}/schedules").json()['total'] == 0
 
 
-def test_baseline_upload_long_id_rejected(session):
-    ready_demo(session, 'repair_demo')
-    text = 'session_id,day,start_period,room_id\n' + 'S' * 129 + ',T2,1,P01\n'
-    session.mutate('POST', '/api/workspace/baseline/upload',
-                   files={'file': ('previous.csv', io.BytesIO(text.encode()), 'text/csv')})
-    assert session.workspace['baseline']['status'] == 'rejected'
-    assert session.workspace['fingerprints']['repair'] is None or session.workspace['baseline']['count'] == 0
+def test_conflicting_user_option_is_named(client):
+    data = upload_csv(client)
+    job = run(client, data['id'], {'max_days': 1})
+    assert job['result']['status'] == 'UNSAT'
+    assert any(f.get('option') == 'max_days' or 'max_days' in f.get('options', []) for f in job['result']['findings'])
 
 
-def test_closed_dto_and_strict_types(session):
-    ready_demo(session)
-    settings = session.workspace['settings']
-    settings['extra'] = 1
-    assert session.client.put('/api/workspace/settings', json=settings, headers=session.match()).status_code == 422
-    del settings['extra']
-    settings['fresh']['optimize'] = 1
-    assert session.client.put('/api/workspace/settings', json=settings, headers=session.match()).status_code == 422
-    settings['fresh']['optimize'] = True
-    settings['fresh']['limit'] = 61
-    response = session.client.put('/api/workspace/settings', json=settings, headers=session.match())
-    assert response.status_code == 422 and 'input' not in response.text
+def test_invalid_constraints_and_limits_are_rejected(client):
+    data = upload_csv(client)
+    url = f"/api/datasets/{data['id']}/jobs"
+    for body in ({'constraints': {'max_days': 0}},
+                 {'constraints': {'blocked_halves': [['XX', 'morning']]}},
+                 {'constraints': {'unknown_option': 1}},
+                 {'options': {'time_limit': 10_000}},
+                 {'options': {'pool_size': 1000}},
+                 {'weights': {'late_periods': -1, 'student_gaps': 1, 'preference_penalty': 1}}):
+        response = client.post(url, json=body)
+        assert response.status_code == 422, (body, response.text)
+        assert response.json()['error']['code'] in ('constraints_invalid', 'invalid_request')
 
 
-def test_unsat_diagnose_suggest_apply(session):
-    from backend.app.config import DATA_DIR
-    folder = DATA_DIR / 'unsat'
-    _upload(session, {p.name: p.read_text(encoding='utf-8-sig') for p in folder.iterdir() if p.is_file()})
-    assert session.workspace['data']['status'] == 'READY'
-    job = solve(session, 'unsat-solve')
-    assert job['state'] == 'succeeded' and job['solver_status'] == 'UNSAT'
-    view = session.client.get('/api/workspace/results/fresh', headers=session.headers).json()
-    assert view['state'] == 'UNSAT' and view['schedule'] is None and view['diagnosis']['status'] == 'not_requested'
-    assert session.client.get('/api/workspace/results/fresh/export/schedule.csv',
-                              headers=session.headers).status_code == 409
-    fingerprint = session.workspace['fingerprints']['fresh']
-    diagnose = session.submit({'kind': 'diagnose', 'mode': 'fresh', 'expected_fingerprint': fingerprint,
-                               'target': 'result', 'result_id': view['result_id']}, 'unsat-diagnose')
-    assert session.wait(diagnose['id'])['state'] == 'succeeded'
-    view = session.client.get('/api/workspace/results/fresh', headers=session.headers).json()
-    assert view['diagnosis']['status'] == 'done'
-    assert view['diagnosis']['proofs'] or view['diagnosis']['evidence']
-    suggest = session.submit({'kind': 'suggest', 'mode': 'fresh', 'expected_fingerprint': fingerprint,
-                              'result_id': view['result_id'],
-                              'suggest': {'allowed': ['unlock', 'open_room', 'open_availability'], 'max_trials': 20,
-                                          'time_limit': 10}}, 'unsat-suggest')
-    assert session.wait(suggest['id'])['state'] == 'succeeded'
-    view = session.client.get('/api/workspace/results/fresh', headers=session.headers).json()
-    assert view['suggestions']['status'] == 'done'
-    feasible = [item for item in view['suggestions']['items'] if item['status'] == 'FEASIBLE']
-    if feasible:  # applying a verified proposal is one revisioned input change; the old result goes stale
-        revision = session.workspace['revision']
-        session.mutate('POST', f'/api/workspace/results/fresh/suggestions/{feasible[0]["proposal_id"]}/apply',
-                       json={'confirm': True, 'result_id': view['result_id']})
-        assert session.workspace['revision'] == revision + 1
-        assert session.workspace['results']['fresh']['state'] == 'STALE'
+def test_cancel_stops_the_child(client):
+    data = upload_csv(client, groups=8, per_group=5)
+    response = client.post(f"/api/datasets/{data['id']}/jobs",
+                           json={'constraints': {'w_days': 3, 'w_room_changes': 2}, 'options': {'time_limit': 60}})
+    job_id = response.json()['id']
+    end = time.time() + 30
+    while client.get(f'/api/jobs/{job_id}').json()['state'] != 'running' and time.time() < end:
+        time.sleep(0.1)
+    started = time.time()
+    state = client.post(f'/api/jobs/{job_id}/cancel').json()['state']
+    assert state == 'cancelled' and time.time() - started < 10
+    job = wait(client, job_id)
+    assert job['state'] in TERMINAL and job['result'] is None
+    assert client.get(f'/api/jobs/{job_id}/schedules').status_code == 409
 
 
-# ------------------------------------------------------------------ expiry
-def test_results_expire_with_terminal_ttl(client):
-    session = Session(client)
-    ready_demo(session)
-    solve(session, 'expire')
-    runtime = client.app.state.runtime
-    runtime.reap_once(now=time.time() + runtime.settings.limits.terminal_ttl + 5)
-    view = client.get('/api/workspace/results/fresh', headers=session.headers).json()
-    assert view['state'] == 'NOT_RUN' and view['schedule'] is None
-    workspace = runtime.store.find(session.token)
-    assert not workspace.results and not workspace.jobs
+def test_weights_override(client):
+    data = upload_csv(client)
+    body = {'options': {'time_limit': 2, 'pool_size': 2},
+            'weights': {'late_periods': 0, 'student_gaps': 0, 'preference_penalty': 0}}
+    response = client.post(f"/api/datasets/{data['id']}/jobs", json=body)
+    job = wait(client, response.json()['id'])
+    assert job['result']['schedules'][0]['cost'] == 0
 
 
-# ------------------------------------------------------------------ HTTP safety
-def test_http_safety(client):
-    assert client.get('/api/nope').status_code == 404
-    assert client.get('/api/nope').json()['error']['code'] == 'not_found'
-    assert client.get('/api/docs').status_code == 404
-    assert client.get('/api/health', headers={'Host': 'evil.example'}).status_code == 400
-    blocked = client.post('/api/workspaces', headers={'Origin': 'http://evil.example'})
-    assert blocked.status_code == 403
-    health = client.get('/api/health')
-    assert health.headers['x-content-type-options'] == 'nosniff' and health.headers['cache-control'] == 'no-store'
-    big = client.post('/api/workspaces', content=b'x' * (9 * 1024 * 1024 + 1))
-    assert big.status_code == 413
+def test_course_selection_schedules_only_chosen_courses(client):
+    data = upload_csv(client)
+    courses = [c['id'] for c in data['dims']['courses']]
+    chosen = courses[:2]
+    response = client.post(f"/api/datasets/{data['id']}/jobs",
+                           json={'courses': chosen, 'options': {'time_limit': 2, 'pool_size': 3}})
+    job = wait(client, response.json()['id'])
+    assert job['result']['status'] == 'FEASIBLE' and job['request']['courses'] == sorted(chosen)
+    for item in schedules(client, job['id'])['schedules']:
+        assert {r['course_code'] for r in item['records']} == set(chosen)
+        expected = sum(c['sessions'] for c in data['dims']['courses'] if c['id'] in chosen)
+        assert len(item['records']) == expected
+    url = f"/api/datasets/{data['id']}/jobs"
+    assert client.post(url, json={'courses': ['NOPE']}).status_code == 422
+    assert client.post(url, json={'courses': []}).status_code == 422
 
 
-# ------------------------------------------------------------------ streamed request cap (R09)
-def _small_cap_client():
-    from fastapi.testclient import TestClient
-
-    from backend.app.config import Limits, Settings
-    from backend.app.main import create_app
-    app = create_app(Settings(limits=Limits(max_request_bytes=64), serve_dist=False),
-                     allowed_hosts=('testserver',), dist_dir=None)
-    return TestClient(app)
-
-
-def _chunks(*parts):
-    def gen():
-        yield from parts
-    return gen()
-
-
-def test_streamed_json_over_cap_is_413_without_mutation():
-    with _small_cap_client() as client:
-        session = Session(client)
-        revision = session.workspace['revision']
-        response = client.put('/api/workspace/mode', content=_chunks(b'x' * 40, b'y' * 40),
-                              headers={**session.match(), 'Content-Type': 'application/json'})
-        assert 'content-length' not in {k.lower() for k in response.request.headers}
-        assert response.status_code == 413 and response.json()['error']['code'] == 'too_large'
-        assert session.refresh()['revision'] == revision and session.workspace['mode'] == 'fresh'
+def test_group_and_teacher_scope(client):
+    data = upload_csv(client)
+    group, teacher = data['dims']['groups'][0], data['dims']['teachers'][0]
+    url = f"/api/datasets/{data['id']}/jobs"
+    job = wait(client, client.post(url, json={'groups': [group], 'options': {'time_limit': 2, 'pool_size': 2}}).json()['id'])
+    assert job['result']['status'] == 'FEASIBLE' and job['request']['groups'] == [group]
+    for item in schedules(client, job['id'])['schedules']:
+        assert item['records'] and all(group in r['groups'] for r in item['records'])
+    others = [t for t in data['dims']['teachers'] if t != teacher]       # "loại giảng viên": keep everyone else
+    job = wait(client, client.post(url, json={'teachers': others, 'options': {'time_limit': 2, 'pool_size': 2}}).json()['id'])
+    assert job['result']['status'] == 'FEASIBLE'
+    for item in schedules(client, job['id'])['schedules']:
+        assert item['records'] and all(r['teacher'] != teacher for r in item['records'])
+    assert client.post(url, json={'teachers': ['NOPE']}).status_code == 422
+    assert client.post(url, json={'groups': []}).status_code == 422
 
 
-def test_streamed_multipart_over_cap_is_413():
-    with _small_cap_client() as client:
-        session = Session(client)
-        boundary = 'b0undary'
-        body = (f'--{boundary}\r\nContent-Disposition: form-data; name="files"; filename="rooms.csv"\r\n'
-                f'Content-Type: text/csv\r\n\r\n').encode() + b'r' * 60 + f'\r\n--{boundary}--\r\n'.encode()
-        response = client.post('/api/workspace/data/files', content=_chunks(body[:50], body[50:]),
-                               headers={**session.match(), 'Content-Type': f'multipart/form-data; boundary={boundary}'})
-        assert response.status_code == 413 and response.json()['error']['code'] == 'too_large'
-        assert session.refresh()['data']['status'] != 'READY'
+def test_pdf_export(client):
+    data = upload_csv(client)
+    job = run(client, data['id'], pool_size=2)
+    response = client.get(f"/api/jobs/{job['id']}/export/schedule-1.pdf",
+                          params={'view': 'group', 'key': data['dims']['groups'][0]})
+    assert response.status_code == 200 and response.headers['content-type'] == 'application/pdf'
+    assert response.content.startswith(b'%PDF') and len(response.content) > 2000
+    from pypdf import PdfReader
+    text = PdfReader(io.BytesIO(response.content)).pages[0].extract_text()
+    assert 'Lịch 1' in text and data['dims']['groups'][0] in text
+    assert client.get(f"/api/jobs/{job['id']}/export/schedule-9.pdf").status_code == 404
+    assert client.get(f"/api/jobs/{job['id']}/export/schedule-1.pdf", params={'view': 'evil'}).status_code == 422
 
 
-def test_streamed_json_under_cap_still_parses():
-    with _small_cap_client() as client:
-        session = Session(client)
-        response = client.put('/api/workspace/mode', content=_chunks(b'{"mode":', b'"repair"}'),
-                              headers={**session.match(), 'Content-Type': 'application/json'})
-        assert response.status_code == 200 and response.json()['mode'] == 'repair'
+def test_xlsx_template_endpoint(client):
+    response = client.get('/api/samples/template.xlsx')
+    assert response.status_code == 200 and response.content[:2] == b'PK'
 
 
-def test_data_generation_tracks_committed_dataset(session):
-    files = read_sample('demo')
-    _upload(session, files)
-    first = session.workspace['data']['generation']
-    _upload(session, {'rooms.csv': files['rooms.csv']})  # identical bytes, same source
-    assert session.workspace['data']['generation'] == first
-    rooms = files['rooms.csv'].splitlines()
-    cells = rooms[1].split(',')
-    cells[1] = str(int(cells[1]) + 1)
-    rooms[1] = ','.join(cells)
-    _upload(session, {'rooms.csv': '\n'.join(rooms) + '\n'})  # changed bytes, still source=upload
-    assert session.workspace['source'] == 'upload' and session.workspace['data']['generation'] == first + 1
-
-
-# ------------------------------------------------------------------ global retained bytes (race)
-def _cap_client(cap):
-    from dataclasses import replace
-
-    from fastapi.testclient import TestClient
-
-    from backend.app.config import load_settings
-    from backend.app.main import create_app
-    app = create_app(load_settings(), allowed_hosts=('testserver',), dist_dir=None)
-    client = TestClient(app)
-    client.__enter__()
-    store = app.state.runtime.store
-    store.limits = replace(store.limits, max_global_bytes=cap)
-    return client, store
-
-
-def _raw_upload(client, session, payload):
-    return client.post('/api/workspace/data/files', headers=session.match(),
-                       files=[('files', ('rooms.csv', io.BytesIO(payload), 'text/csv'))])
-
-
-def test_concurrent_uploads_never_exceed_global_cap():
-    import threading
-    from concurrent.futures import ThreadPoolExecutor
-    from unittest.mock import patch
-    client, store = _cap_client(3)
-    try:
-        a, b = Session(client), Session(client)
-        original = store.global_bytes
-        barrier = threading.Barrier(2)
-
-        def widened():  # both requests pass the fast pre-check before either commits
-            value = original()
-            try:
-                barrier.wait(0.5)
-            except threading.BrokenBarrierError:
-                pass
-            return value
-
-        with patch.object(store, 'global_bytes', side_effect=widened):
-            with ThreadPoolExecutor(2) as pool:
-                replies = list(pool.map(lambda s: _raw_upload(client, s, b'xx'), [a, b]))
-        assert sorted(r.status_code for r in replies) == [200, 503]
-        assert store.global_bytes() == 2 <= 3
-        refused = a if replies[0].status_code == 503 else b
-        assert refused.refresh()['data']['files'] == []  # nothing committed for the refused upload
-    finally:
-        client.__exit__(None, None, None)
-
-
-def test_removal_clear_delete_and_expiry_release_bytes():
-    import time as _time
-    client, store = _cap_client(10)
-    try:
-        a = Session(client)
-        assert _raw_upload(client, a, b'aaaaaa').status_code == 200
-        assert store.global_bytes() == 6
-        b = Session(client)
-        assert _raw_upload(client, b, b'bbbbbb').status_code == 503  # 12 > 10
-        a.refresh()
-        a.mutate('DELETE', '/api/workspace/data/files/rooms.csv')
-        assert store.global_bytes() == 0
-        assert _raw_upload(client, b, b'bbbbbb').status_code == 200
-        b.refresh()
-        b.mutate('DELETE', '/api/workspace/data/files')
-        assert store.global_bytes() == 0
-        a.refresh()
-        assert _raw_upload(client, a, b'aaaa').status_code == 200 and store.global_bytes() == 4
-        a.refresh()
-        assert client.delete('/api/workspace', headers=a.match()).status_code == 204
-        assert store.global_bytes() == 0
-        c = Session(client)
-        assert _raw_upload(client, c, b'cccc').status_code == 200 and store.global_bytes() == 4
-        runtime = client.app.state.runtime
-        runtime.reap_once(now=_time.time() + runtime.settings.limits.workspace_ttl + 5)
-        assert store.global_bytes() == 0 and store.held == {}
-    finally:
-        client.__exit__(None, None, None)
+def test_class_choice_upload(client):
+    # two courses of one group, each offered as two alternative classes; C1-L1 has a lab part
+    days = ['T2', 'T3']
+    files = {'config.json': '{"days": ["T2", "T3"], "periods_per_day": 4}',
+             'rooms.csv': 'room_id,capacity,room_type\nP1,40,normal\nP2,40,normal\n',
+             'availability.csv': 'teacher_id,day,period,available\n' + ''.join(
+                 f'{t},{d},{p},true\n' for t in ('GV01', 'GV02') for d in days for p in range(1, 5)),
+             'sessions.csv': 'session_id,course_id,teacher_id,group_id,size,duration,room_type,section\n'
+             'A1,C1,GV01,N1,30,2,normal,L1\nA1-TH,C1,GV01,N1,30,1,normal,L1\nA2,C1,GV02,N1,30,2,normal,L2\n'
+             'B1,C2,GV02,N1,30,1,normal,L1\nB2,C2,GV01,N1,30,1,normal,L2\n'}
+    response = client.post('/api/datasets', files=[('files', (n, t.encode('utf-8'))) for n, t in files.items()])
+    assert response.status_code == 201, response.text
+    data = response.json()
+    assert data['summary']['option_groups'] == 2 and len(data['dims']['option_groups']) == 2
+    job = wait(client, client.post(f"/api/datasets/{data['id']}/jobs",
+                                   json={'options': {'time_limit': 3, 'pool_size': 5}}).json()['id'])
+    assert job['result']['status'] == 'FEASIBLE'
+    page = schedules(client, job['id'])
+    for item in page['schedules']:
+        assert set(item['sections']) == {f"{g['course_id']}/{g['group']}" for g in data['dims']['option_groups']}
+        sessions = {r['session_code'] for r in item['records']}
+        for key, section in item['sections'].items():
+            course = key.split('/')[0]
+            assert {r['class_code'] for r in item['records'] if r['course_code'] == course} == {section}
+        assert len(sessions) == len(item['records'])
+    text = client.get(f"/api/jobs/{job['id']}/export/schedule-1.csv").text
+    assert text.count('\n') == len(page['schedules'][0]['records']) + 1

@@ -7,32 +7,20 @@ with the exception type only.
 import logging
 import secrets
 
-from .domain.copytext import t
 
 log = logging.getLogger('timetable_api')
 
-MESSAGE_KEYS = {
-    'workspace_expired': 'api.error.workspace_expired',
-    'revision_conflict': 'api.error.revision_conflict',
-    'revision_required': 'api.error.revision_required',
-    'invalid_request': 'api.error.invalid_request',
-    'not_found': 'api.error.not_found',
-    'too_large': 'api.error.too_large',
-    'busy': 'api.error.busy',
-    'capacity': 'api.error.capacity',
-    'job_active': 'api.error.job_active',
-    'stale_input': 'api.error.stale_input',
-    'idempotency_mismatch': 'api.error.idempotency_mismatch',
-    'key_capacity': 'api.error.key_capacity',
-    'job_expired': 'api.error.job_expired',
-    'not_ready': 'api.error.not_ready',
-    'no_baseline': 'api.error.no_baseline',
-    'result_not_current': 'api.error.result_not_current',
-    'formula_confirm': 'api.error.formula_confirm',
-    'forbidden_origin': 'api.error.forbidden_origin',
-    'edit_reference': 'api.error.edit_reference',
-    'edit_limit': 'api.error.edit_limit',
-    'lock_unavailable': 'api.error.lock_unavailable',
+MESSAGES = {
+    'invalid_request': 'Yêu cầu không hợp lệ.',
+    'not_found': 'Không tìm thấy (dữ liệu hoặc lượt chạy có thể đã hết hạn sau 2 giờ không dùng).',
+    'too_large': 'Tệp hoặc yêu cầu quá lớn.',
+    'busy': 'Máy chủ đang bận chạy lượt khác, hãy thử lại sau ít giây.',
+    'capacity': 'Máy chủ đã đầy bộ nhớ dữ liệu tạm, hãy thử lại sau.',
+    'input_invalid': 'Dữ liệu chưa hợp lệ, xem danh sách lỗi.',
+    'constraints_invalid': 'Ràng buộc tùy chọn không hợp lệ.',
+    'job_not_done': 'Lượt chạy chưa có kết quả.',
+    'forbidden_origin': 'Nguồn yêu cầu không được phép.',
+    'formula_confirm': 'Lịch có ô bắt đầu bằng ký tự công thức; hãy dùng bản CSV an toàn cho bảng tính.',
 }
 
 
@@ -53,9 +41,9 @@ class ApiError(Exception):
 
 def envelope(code, *, fields=None, reference=None, extra=None):
     if code == 'system_error':
-        message = t('api.error.system', reference=reference or '—')
+        message = f'Lỗi hệ thống, mã tham chiếu {reference or "—"}.'
     else:
-        message = t(MESSAGE_KEYS.get(code, 'api.error.invalid_request'))
+        message = MESSAGES.get(code, MESSAGES['invalid_request'])
     body = {'code': code, 'message_vi': message}
     if reference:
         body['reference'] = reference

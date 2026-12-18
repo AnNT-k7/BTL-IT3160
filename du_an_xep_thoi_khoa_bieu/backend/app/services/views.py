@@ -1,108 +1,219 @@
-"""WorkspaceView and bounded data-table pages (no file bytes, no full tables per response)."""
-from datetime import datetime, timezone
+"""JSON projections of datasets, jobs and schedules, and the CSV exports."""
+import csv
+import io
+import math
 
-from timetable_ai.core import import_csv
+from timetable_ai.core import export_csv, option_groups
+from timetable_ai.presenter import COLUMNS, weeks_text
+from timetable_ai.lns.constraints import student_groups
 
-from ..domain.state import FRESH, REPAIR, RUN_MAX, WEIGHT_MAX, build_problem, stale_parts
-from ..domain.uploads import DATA_FILES, REQUIRED_FILES
 from ..errors import ApiError
-from .results import entry_state
-from .workspace import baseline_view, edits_view, effective_settings, workspace_status
+from ..jobs.manager import TERMINAL
 
-TABLE_KINDS = ('sessions', 'rooms', 'availability', 'preferences', 'locks', 'outages', 'previous')
-
-
-def _iso(ts):
-    return datetime.fromtimestamp(ts, timezone.utc).isoformat(timespec='seconds')
+TABLE_KINDS = ('sessions', 'rooms', 'availability', 'preferences', 'outages', 'locks')
+FORMULA_START = ('=', '+', '-', '@', '\t', '\r')
 
 
-def data_view(workspace):
-    files = sorted(workspace.upload_cache) if workspace.source == 'upload' else []
-    view = {'status': workspace.candidate['status'], 'reason': workspace.candidate.get('reason'),
-            'issues': workspace.candidate['issues'], 'files': files, 'required': list(REQUIRED_FILES),
-            'optional': [name for name in DATA_FILES if name not in REQUIRED_FILES], 'summary': None, 'dims': None,
-            'clamped': None, 'generation': workspace.data_generation}
-    view['formulation'] = workspace.base.formulation if workspace.ready else ('ud2' if 'instance.ectt' in files else 'legacy')
-    if view['formulation'] == 'ud2':
-        view['required'], view['optional'] = ['instance.ectt'], []
-    if workspace.ready:
-        base = workspace.base
-        view['summary'] = {'sessions': len(base.sessions), 'rooms': len(base.rooms),
-                           'teachers': len({s.teacher_id for s in base.sessions}),
-                           'groups': len(base.metadata.get('curricula', {})) if base.formulation == 'ud2' else len({s.group_id for s in base.sessions}), 'days': len(base.days),
-                           'periods': base.periods_per_day}
-        view['dims'] = {'days': list(base.days), 'periods_per_day': base.periods_per_day,
-                        'room_ids': [r.room_id for r in base.rooms],
-                        'teacher_ids': sorted({s.teacher_id for s in base.sessions}),
-                        'session_ids': [s.session_id for s in base.sessions]}
-        view['clamped'] = {'weights': any(base.weights[k] > WEIGHT_MAX for k in base.weights),
-                           'time_limit': base.time_limit_seconds > RUN_MAX, 'loaded_limit': base.time_limit_seconds}
-    return view
+def _groups(problem, session):
+    return list(student_groups(problem, session)) or [session.group_id]
 
 
-def workspace_view(workspace):
-    results = {}
-    if workspace.ready:
-        for mode in (FRESH, REPAIR):
-            entry = workspace.results.get(mode)
-            if workspace.run_error.get(mode):
-                results[mode] = {'result_id': None, 'state': 'SYSTEM_ERROR'}
-            elif entry is not None:
-                stale = stale_parts({'fingerprint': entry.parts}, workspace.parts(mode))
-                results[mode] = {'result_id': entry.result_id, 'state': 'STALE' if stale else entry_state(entry)}
-    active = workspace.active_job
+session_groups = _groups
+
+
+def dataset_view(dataset, limits):
+    p = dataset.problem
+    ud2 = p.formulation == 'ud2'
+    groups = sorted({g for s in p.sessions for g in _groups(p, s)})
+    teachers = sorted({s.teacher_id for s in p.sessions})
     return {
-        'id': workspace.id, 'server_epoch': workspace.epoch, 'revision': workspace.revision,
-        'mode': workspace.mode, 'source': workspace.source, 'status': workspace_status(workspace),
-        'data': data_view(workspace),
-        'settings': effective_settings(workspace) if workspace.ready else None,
-        'edits': edits_view(workspace), 'baseline': baseline_view(workspace),
-        'fingerprints': workspace.fingerprints(),
-        'active_job_id': active.id if active is not None and active.state not in ('succeeded', 'failed', 'cancelled')
-        else None,
-        'results': results, 'reset_notice': workspace.reset_notice,
-        'expires_at': _iso(workspace.touched + workspace.limits.workspace_ttl),
+        'id': dataset.id, 'label': dataset.label, 'source': dataset.source, 'kind': dataset.kind,
+        'formulation': p.formulation,
+        'summary': {'sessions': len(p.sessions), 'rooms': len(p.rooms), 'teachers': len(teachers),
+                    'groups': len(groups), 'days': len(p.days), 'periods': p.periods_per_day,
+                    'courses': len({s.course_id for s in p.sessions}),
+                    'weekly_sessions': sum(1 for s in p.sessions if s.weeks),
+                    'option_groups': len(option_groups(p))},
+        'dims': {
+            'days': list(p.days), 'periods_per_day': p.periods_per_day,
+            'morning_periods': math.ceil(p.periods_per_day / 2),
+            'rooms': [{'id': r.room_id, 'capacity': r.capacity, 'type': r.room_type} for r in p.rooms],
+            'teachers': teachers, 'groups': groups,
+            'courses': [{'id': c, 'sessions': n,
+                         'course_name': next((s.course_name for s in p.sessions if s.course_id == c and s.course_name), '')}
+                        for c, n in sorted(
+                {c: sum(1 for s in p.sessions if s.course_id == c) for c in {s.course_id for s in p.sessions}}.items())],
+            'sessions': [{'id': s.session_id, 'course_id': s.course_id, 'teacher_id': s.teacher_id,
+                          'course_name': s.course_name, 'class_code': s.class_code, 'class_type': s.class_type,
+                          'groups': _groups(p, s), 'duration': s.duration, 'size': s.size,
+                          'weeks': list(s.weeks), 'section': s.section} for s in p.sessions],
+            'option_groups': [{'course_id': c, 'group': g, 'sections': sorted(secs)}
+                              for (c, g), secs in sorted(option_groups(p).items())],
+        },
+        'defaults': {
+            'time_limit': min(max(1.0, float(p.time_limit_seconds)), 30.0),
+            'weights': None if ud2 else {k: float(p.weights.get(k, 1.0))
+                                         for k in ('late_periods', 'student_gaps', 'preference_penalty')},
+        },
+        'limits': {'time_limit_max': limits.solve_max, 'pool_size_max': limits.max_schedules,
+                   'runs_max': limits.max_runs},
     }
 
 
-def table(workspace, kind, q, offset, limit, effective):
+def table(dataset, kind, q, offset, limit):
     if kind not in TABLE_KINDS:
         raise ApiError(404, 'not_found')
-    if not workspace.ready:
-        raise ApiError(409, 'not_ready')
-    base = build_problem(workspace.base, workspace.edits) if effective else workspace.base
+    p = dataset.problem
     if kind == 'sessions':
-        columns = ['session_id', 'course_id', 'teacher_id', 'group_id', 'size', 'duration', 'room_type']
-        rows = [[s.session_id, s.course_id, s.teacher_id, s.group_id, s.size, s.duration, s.room_type]
-                for s in base.sessions]
-        if base.formulation == 'ud2':
-            columns += ['curriculum_ids', 'min_working_days']
-            rows = [row + [', '.join(s.curriculum_ids), base.min_working_days[s.course_id]]
-                    for row, s in zip(rows, base.sessions)]
+        columns = ['session_id', 'course_id', 'teacher_id', 'group', 'size', 'duration', 'room_type', 'weeks', 'section',
+                   'course_name', 'class_code', 'class_type']
+        rows = [[s.session_id, s.course_id, s.teacher_id, ', '.join(_groups(p, s)), s.size, s.duration, s.room_type,
+                 weeks_text(s.weeks), s.section, s.course_name, s.class_code, s.class_type] for s in p.sessions]
     elif kind == 'rooms':
         columns = ['room_id', 'capacity', 'room_type']
-        rows = [[r.room_id, r.capacity, r.room_type] for r in base.rooms]
+        rows = [[r.room_id, r.capacity, r.room_type] for r in p.rooms]
     elif kind == 'availability':
-        columns = ['teacher_id', 'day', 'period', 'available']
-        rows = [[k[0], k[1], k[2], v] for k, v in sorted(base.availability.items())]
-        if base.formulation == 'ud2':
+        if p.formulation == 'ud2':
             columns = ['course_id', 'day', 'period', 'available']
-            rows = [[c, d, p, False] for c, d, p in sorted(base.course_unavailability)]
+            rows = [[c, d, x, False] for c, d, x in sorted(p.course_unavailability)]
+        else:
+            columns = ['teacher_id', 'day', 'period', 'available']
+            rows = [[k[0], k[1], k[2], v] for k, v in sorted(p.availability.items())]
     elif kind == 'preferences':
         columns = ['teacher_id', 'day', 'period', 'preference']
-        rows = [[k[0], k[1], k[2], v] for k, v in sorted(base.preferences.items())]
-    elif kind == 'locks':
-        columns = ['session_id', 'day', 'start_period', 'room_id']
-        rows = [[sid, s.day, s.period, s.room_id] for sid, s in sorted(base.locked_sessions.items())]
+        rows = [[k[0], k[1], k[2], v] for k, v in sorted(p.preferences.items())]
     elif kind == 'outages':
         columns = ['room_id', 'day', 'period']
-        rows = [list(k) for k in sorted(base.room_unavailability)]
+        rows = [list(k) for k in sorted(p.room_unavailability)]
     else:
         columns = ['session_id', 'day', 'start_period', 'room_id']
-        previous = import_csv(workspace.dataset_previous) if workspace.dataset_previous else {}
-        rows = [[sid, s.day, s.period, s.room_id] for sid, s in sorted(previous.items())]
+        rows = [[sid, s.day, s.period, s.room_id] for sid, s in sorted(p.locked_sessions.items())]
     if q:
         needle = q.lower()
-        rows = [row for row in rows if any(needle in str(value).lower() for value in row)]
+        rows = [row for row in rows if any(needle in str(v).lower() for v in row)]
     return {'kind': kind, 'columns': columns, 'rows': rows[offset:offset + limit], 'total': len(rows),
             'offset': offset, 'limit': limit}
+
+
+def records(schedule):
+    """Rows of one stored schedule: ``ScheduleView`` sessions (original text only)."""
+    return schedule['view']['sessions']
+
+
+def _summary(s):
+    return {'rank': s['rank'], 'cost': s['cost'], 'parts': s['parts'], 'stats': s['stats'],
+            'sections': s.get('sections', {}), 'chosen_classes': s['view']['chosen_classes']}
+
+
+def job_view(record, manager):
+    job = record.job
+    view = {'id': job.id, 'dataset_id': record.dataset_id, 'state': job.state,
+            'queued_position': manager.queued_position(job) if job.state == 'queued' else None,
+            'elapsed': round((job.finished or __import__('time').time()) - job.started, 1) if job.started else None,
+            'time_limit': record.request['options']['time_limit'], 'request': record.request,
+            'error': None, 'result': None}
+    if job.state == 'failed':
+        view['error'] = {'code': (job.error or {}).get('code', 'crash'), 'reference': (job.error or {}).get('reference')}
+    if record.error:
+        view['error'] = {'code': 'invalid_schedule', 'reference': record.error}
+    if job.state in TERMINAL and record.result is not None:
+        result = record.result
+        view['result'] = {
+            'status': result['status'], 'count': len(result['schedules']), 'findings': result['findings'],
+            'stats': result['stats'], 'elapsed': round(result['elapsed'], 3),
+            'schedules': [_summary(s) for s in result['schedules']],
+        }
+    return view
+
+
+def _result(record):
+    if record.job.state != 'succeeded' or record.result is None:
+        raise ApiError(409, 'job_not_done')
+    return record.result
+
+
+def schedules_page(record, offset, limit):
+    result = _result(record)
+    items = result['schedules'][offset:offset + limit]
+    return {'total': len(result['schedules']), 'offset': offset, 'limit': limit,
+            'schedules': [{**_summary(s), 'records': records(s)} for s in items]}
+
+
+def _safe(value):
+    text = str(value)
+    return "'" + text if text.startswith(FORMULA_START) else text
+
+
+def _sheet(rows):
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator='\n')
+    for row in rows:
+        writer.writerow([_safe(v) for v in row])
+    return '\ufeff' + out.getvalue()  # BOM so Excel opens UTF-8 Vietnamese text correctly
+
+
+HEADER = ['Lịch'] + [h for h, _ in COLUMNS]
+
+
+def _row(rank, r):
+    values = []
+    for _, name in COLUMNS:
+        value = r[name]
+        if name == 'groups':
+            value = ', '.join(value)
+        elif name == 'session_code' and not value:
+            value = r['lecture']
+        values.append(value)
+    return [rank] + values
+
+
+def export(record, name):
+    result = _result(record)
+    by_rank = {s['rank']: s for s in result['schedules']}
+    if name == 'all.csv':
+        rows = [HEADER]
+        for s in result['schedules']:
+            rows += [_row(s['rank'], r) for r in records(s)]
+        return _sheet(rows), 'tat_ca_lich.csv'
+    kind, _, rest = name.partition('-')
+    try:
+        rank = int(rest.removesuffix('.csv'))
+    except ValueError:
+        raise ApiError(404, 'not_found') from None
+    if rank not in by_rank or kind not in ('sheet', 'schedule') or not name.endswith('.csv'):
+        raise ApiError(404, 'not_found')
+    schedule = by_rank[rank]
+    if kind == 'schedule':
+        text = export_csv(record.problem, schedule['assignment'])  # re-validates; importable format
+        if any(cell.startswith(FORMULA_START) for line in text.splitlines() for cell in line.split(',')):
+            raise ApiError(409, 'formula_confirm')
+        return text, f'lich_{rank}.csv'
+    rows = [HEADER] + [_row(rank, r) for r in records(schedule)]
+    return _sheet(rows), f'lich_{rank}_bang_tinh.csv'
+
+
+def export_pdf(record, rank, kind, key):
+    from . import pdf
+    result = _result(record)
+    schedule = next((s for s in result['schedules'] if s['rank'] == rank), None)
+    if schedule is None:
+        raise ApiError(404, 'not_found')
+    problem = record.problem
+    rows = records(schedule)
+    if kind == 'group':
+        rows = [r for r in rows if key in r['groups']]
+        label = f'nhóm {key}'
+    elif kind == 'teacher':
+        rows = [r for r in rows if r['teacher'] == key]
+        label = f'giảng viên {key}'
+    elif kind == 'room':
+        rows = [r for r in rows if r['room'] == key]
+        label = f'phòng {key}'
+    else:
+        label = 'toàn bộ'
+    stats = schedule['stats']
+    subtitle = (f"Chi phí {schedule['cost']:g} · ngày học TB {stats['school_days_avg']} · tiết trống "
+                f"{stats['idle_periods']} · đổi phòng {stats['room_changes']} · {len(rows)} buổi")
+    content = pdf.render(f'Lịch {rank} — {label}', subtitle, rows, list(problem.days), problem.periods_per_day,
+                         math.ceil(problem.periods_per_day / 2), [s.course_id for s in problem.sessions])
+    return content, f'lich_{rank}.pdf'

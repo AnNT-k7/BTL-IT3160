@@ -1,9 +1,14 @@
 
-from data_paths import DATA_ROOT
 import unittest
 from dataclasses import replace
 from pathlib import Path
-from timetable_ai.core import load_directory, solve, validate_schedule, score, explain_slot, Problem, Room, Session, Slot
+from timetable_ai.core import load_directory, validate_schedule, score, explain_slot, Problem, Room, Session, Slot
+from timetable_ai.lns import SolveOptions, solve as lns_solve
+from support import csv_problem
+
+
+def solve(problem):
+    return lns_solve(problem, options=SolveOptions(time_limit=20, max_iterations=150, seed=0, pool_size=1))
 
 
 class ConstraintTests(unittest.TestCase):
@@ -20,7 +25,7 @@ class ConstraintTests(unittest.TestCase):
             self.assertIn('tiết 2', message)
 
     def setUp(self):
-        self.problem = load_directory((DATA_ROOT / '03-application-data/demo'))
+        self.problem = csv_problem()
         self.assignment = solve(self.problem)['assignment']
 
     def test_outage_covers_second_period_and_solver_avoids_it(self):

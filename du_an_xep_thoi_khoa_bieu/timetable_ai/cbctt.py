@@ -1,6 +1,7 @@
 """CB-CTT/UD2 input and objective; legacy CSV remains a separate formulation."""
 from collections import defaultdict
 import hashlib
+import unicodedata
 from pathlib import Path
 
 
@@ -11,8 +12,9 @@ def load_cbctt(path, *, text=None, limits=None):
     section = None
     try:
         raw = path.read_bytes() if text is None else text.encode('utf-8')
-        for original in raw.decode('utf-8-sig').splitlines():
-            line = original.strip()
+        source_lines = {}
+        for line_number, original in enumerate(raw.decode('utf-8-sig').splitlines(), 1):
+            line = unicodedata.normalize('NFC', original.strip())
             if not line or line.startswith('#') or line == 'END.':
                 continue
             if line.endswith(':'):
@@ -26,7 +28,9 @@ def load_cbctt(path, *, text=None, limits=None):
                     raise ValueError(f'duplicate header {key}')
                 header[key] = value.strip()
             else:
-                sections[section].append(line.split())
+                row = line.split()
+                sections[section].append(row)
+                source_lines[(section, row[0])] = line_number
         days, periods = int(header['Days']), int(header['Periods_per_day'])
         if days <= 0 or periods <= 0:
             raise ValueError('days and periods must be positive')
@@ -70,12 +74,15 @@ def load_cbctt(path, *, text=None, limits=None):
                 if c not in courses:
                     raise ValueError(f'unknown course {c}')
                 memberships[c].append(name)
+        # The format numbers days 0..n-1 and has no day names: show them as "Ngày 1".."Ngày n".
+        day_names = [f'Ngày {i + 1}' for i in range(days)]
         forbidden = set()
         for c, day, period in sections['UNAVAILABILITY_CONSTRAINTS']:
             d, p = int(day), int(period)
             if c not in courses or not 0 <= d < days or not 0 <= p < periods:
-                raise ValueError('invalid unavailability')
-            key = c, f'D{d}', p + 1
+                raise ValueError(f'invalid unavailability (course {c}, day {day}, period {period}): '
+                                 'unknown course or out of range')
+            key = c, day_names[d], p + 1
             if key in forbidden:
                 normalization.append(dict(field='unavailability', raw=list(key),
                                           reason='repeated ban has the same Boolean meaning'))
@@ -94,16 +101,21 @@ def load_cbctt(path, *, text=None, limits=None):
                     or periods > limits.max_periods
                     or n * days * periods * len(rooms) > limits.max_domain_product):
                 raise ValueError('CB-CTT exceeds web resource caps; use offline CLI for larger instances')
+        # Lectures have no code of their own: ``course#i`` is generated, so the presenter shows
+        # the course code and the lecture number instead (metadata['generated_session_ids']).
         sessions = [Session(f'{c}#{i+1}', c, teacher, f'course:{c}', students, 1, '',
                             tuple(memberships[c]))
                     for c, (teacher, lectures, students) in courses.items() for i in range(lectures)]
-        day_names = [f'D{i}' for i in range(days)]
         availability = {(t, d, p): True for t in {v[0] for v in courses.values()}
                         for d in day_names for p in range(1, periods + 1)}
         return Problem(sessions, rooms, day_names, periods, availability, {}, {}, 10,
                        late_periods=set(), formulation='ud2', course_unavailability=forbidden,
                        min_working_days=min_days,
-                       metadata=dict(source=str(path.resolve()), sha256=hashlib.sha256(raw).hexdigest(),
+                       metadata=dict(generated_session_ids=True,
+                                     lines={**{('session', s.session_id): source_lines[('COURSES', s.course_id)]
+                                               for s in sessions},
+                                            **{('room', r.room_id): source_lines[('ROOMS', r.room_id)] for r in rooms}},
+                                     source=str(path.resolve()), sha256=hashlib.sha256(raw).hexdigest(),
                                      header=header, curricula=curricula, normalizations=normalization,
                                      source_text=raw.decode('utf-8-sig'),
                                      ignored_ud2_extensions={k: v for k, v in sections.items()
