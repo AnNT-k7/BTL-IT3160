@@ -1,0 +1,22 @@
+{
+  "solver": "csp_mac_lcv",
+  "instance": "comp08",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 324,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.00428639999973,
+  "model_build_seconds": 0.1530413000000408,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 1,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": "Complete feasibility search; first solution only."
+}

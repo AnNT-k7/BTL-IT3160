@@ -1,0 +1,32 @@
+{
+  "solver": "dfs",
+  "instance": "comp18",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 1048,
+  "soft_breakdown": {
+    "room_capacity": 614,
+    "min_working_days": 350,
+    "curriculum_compactness": 70,
+    "room_stability": 14
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 0.7848235999999815,
+  "model_build_seconds": 0.16182109999954264,
+  "first_feasible_seconds": 0.7729477000002589,
+  "nodes_or_iters": 28863,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [
+    [
+      0.7729477000002589,
+      1048
+    ]
+  ],
+  "termination_reason": "goal",
+  "notes": null
+}

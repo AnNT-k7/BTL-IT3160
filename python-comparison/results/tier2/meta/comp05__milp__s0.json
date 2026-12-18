@@ -1,0 +1,23 @@
+{
+  "solver": "milp",
+  "instance": "comp05",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 152,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": 0.0,
+  "mip_gap": null,
+  "elapsed_seconds": 179.39003849999972,
+  "model_build_seconds": 0.35953559999961726,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 1,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "extra": {
+    "milp_backend": "SCIP"
+  }
+}

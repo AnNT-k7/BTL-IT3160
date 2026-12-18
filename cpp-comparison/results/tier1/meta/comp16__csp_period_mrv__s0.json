@@ -1,0 +1,25 @@
+{
+  "solver": "csp_period_mrv",
+  "instance": "comp16",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 943,
+  "soft_breakdown": {
+    "room_capacity": 2,
+    "min_working_days": 630,
+    "curriculum_compactness": 268,
+    "room_stability": 43
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 0.001769,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": 0.001330,
+  "nodes_or_iters": 446,
+  "backtracks": 19,
+  "restarts": 0,
+  "history": [[0.001330, 943]]
+}

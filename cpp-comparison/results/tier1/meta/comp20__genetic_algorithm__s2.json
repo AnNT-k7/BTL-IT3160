@@ -1,0 +1,20 @@
+{
+  "solver": "genetic_algorithm",
+  "instance": "comp20",
+  "seed": 2,
+  "threads": 1,
+  "status": "NO_SOLUTION",
+  "feasible": false,
+  "hard_violations": 390,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 16.737392,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 0,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": []
+}

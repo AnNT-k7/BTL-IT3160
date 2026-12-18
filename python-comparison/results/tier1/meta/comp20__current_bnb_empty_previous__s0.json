@@ -1,0 +1,22 @@
+{
+  "solver": "current_bnb_empty_previous",
+  "instance": "comp20",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 390,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.02336930000001,
+  "model_build_seconds": 0.15960630000063247,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 50,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": "repair_schedule with previous={} : objective reduces to utility"
+}

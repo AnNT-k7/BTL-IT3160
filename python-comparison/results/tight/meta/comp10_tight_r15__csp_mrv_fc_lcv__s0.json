@@ -1,0 +1,22 @@
+{
+  "solver": "csp_mrv_fc_lcv",
+  "instance": "comp10_tight_r15",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 370,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 30.004493100001127,
+  "model_build_seconds": 0.2690366000006179,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 3,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": "Complete feasibility search; first solution only."
+}

@@ -1,0 +1,71 @@
+{
+  "solver": "cpsat_1t",
+  "instance": "comp16",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 5495,
+  "soft_breakdown": {
+    "room_capacity": 4573,
+    "min_working_days": 335,
+    "curriculum_compactness": 468,
+    "room_stability": 119
+  },
+  "best_bound": 4.0,
+  "mip_gap": 0.999272,
+  "elapsed_seconds": 60.03315469999961,
+  "model_build_seconds": 0.785549500000343,
+  "first_feasible_seconds": 18.974444999999832,
+  "nodes_or_iters": 459276,
+  "backtracks": 484,
+  "restarts": 0,
+  "history": [
+    [
+      18.9744,
+      6509
+    ],
+    [
+      33.2359,
+      5662
+    ],
+    [
+      36.4275,
+      5660
+    ],
+    [
+      38.7345,
+      5658
+    ],
+    [
+      40.7551,
+      5656
+    ],
+    [
+      44.0465,
+      5639
+    ],
+    [
+      47.3131,
+      5625
+    ],
+    [
+      50.2556,
+      5624
+    ],
+    [
+      53.0357,
+      5623
+    ],
+    [
+      55.9036,
+      5622
+    ],
+    [
+      58.6971,
+      5621
+    ]
+  ],
+  "extra": {}
+}

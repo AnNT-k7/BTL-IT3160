@@ -1,0 +1,42 @@
+{
+ "job_id": "instances__EasyAcademy__EA14__fresh__ucs__r0",
+ "run_id": "ud2-all-10s-v1",
+ "instance": {
+  "instance_id": "instances__EasyAcademy__EA14",
+  "task_type": "fresh",
+  "input_path": "../../data-collected/08-cbctt-2026/instances/EasyAcademy/EA14.ectt",
+  "input_format": "ectt",
+  "dataset_origin": "author_raw",
+  "tier": "all",
+  "family": "EasyAcademy",
+  "expected": "UNKNOWN",
+  "dataset_hash": "0c63e87da50eaa17d4c199c2928f1ad07e9b2641a307a79d3b3367d4e0848ca7",
+  "dataset_hash_format": "sha256-file",
+  "lectures": 3827,
+  "courses": 545,
+  "normalization_log": []
+ },
+ "base_dir": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\BTL-IT3160\\algorithm-comparison",
+ "configuration": "ucs",
+ "algorithm": "ucs",
+ "heuristic": null,
+ "task_type": "fresh",
+ "repeat": 0,
+ "order_index": 744,
+ "time_limit": 10.0,
+ "memory_limit_mb": 512.0,
+ "change_costs": null,
+ "options": {
+  "max_steps": 10000,
+  "restarts": 10,
+  "beam_width": 10,
+  "population_size": 30,
+  "mutation_rate": 0.1,
+  "seed": 3160
+ },
+ "schedule_path": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\data-collected\\05-results\\cbctt-comparison\\ud2-all-10s-v1\\schedules\\ucs\\instances__EasyAcademy__EA14__fresh__ucs__r0.csv",
+ "schedule_path_rel": "schedules/ucs/instances__EasyAcademy__EA14__fresh__ucs__r0.csv",
+ "first_schedule_path": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\data-collected\\05-results\\cbctt-comparison\\ud2-all-10s-v1\\schedules\\ucs\\instances__EasyAcademy__EA14__fresh__ucs__r0.first.csv",
+ "first_schedule_path_rel": "schedules/ucs/instances__EasyAcademy__EA14__fresh__ucs__r0.first.csv",
+ "result_path": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\data-collected\\05-results\\cbctt-comparison\\ud2-all-10s-v1\\results\\instances__EasyAcademy__EA14__fresh__ucs__r0.json"
+}

@@ -1,0 +1,25 @@
+{
+  "solver": "csp_mac_lcv",
+  "instance": "comp02",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 10244,
+  "soft_breakdown": {
+    "room_capacity": 9463,
+    "min_working_days": 210,
+    "curriculum_compactness": 452,
+    "room_stability": 119
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 1.049651,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": 1.047815,
+  "nodes_or_iters": 283,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [[1.047815, 10244]]
+}

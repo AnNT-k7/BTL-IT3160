@@ -1,0 +1,42 @@
+{
+ "job_id": "instances__test__test1__fresh__greedy_informed__r0",
+ "run_id": "ud2-all-10s-v1",
+ "instance": {
+  "instance_id": "instances__test__test1",
+  "task_type": "fresh",
+  "input_path": "../../data-collected/08-cbctt-2026/instances/test/test1.ectt",
+  "input_format": "ectt",
+  "dataset_origin": "author_raw",
+  "tier": "all",
+  "family": "test",
+  "expected": "UNKNOWN",
+  "dataset_hash": "a309b17490e1a7a88499e28d11c3238d62e621b0d568ca005ec06d54f87b4e12",
+  "dataset_hash_format": "sha256-file",
+  "lectures": 207,
+  "courses": 46,
+  "normalization_log": []
+ },
+ "base_dir": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\BTL-IT3160\\algorithm-comparison",
+ "configuration": "greedy_informed",
+ "algorithm": "greedy",
+ "heuristic": null,
+ "task_type": "fresh",
+ "repeat": 0,
+ "order_index": 1202,
+ "time_limit": 10.0,
+ "memory_limit_mb": 512.0,
+ "change_costs": null,
+ "options": {
+  "max_steps": 10000,
+  "restarts": 10,
+  "beam_width": 10,
+  "population_size": 30,
+  "mutation_rate": 0.1,
+  "seed": 3160
+ },
+ "schedule_path": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\data-collected\\05-results\\cbctt-comparison\\ud2-all-10s-v1\\schedules\\greedy_informed\\instances__test__test1__fresh__greedy_informed__r0.csv",
+ "schedule_path_rel": "schedules/greedy_informed/instances__test__test1__fresh__greedy_informed__r0.csv",
+ "first_schedule_path": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\data-collected\\05-results\\cbctt-comparison\\ud2-all-10s-v1\\schedules\\greedy_informed\\instances__test__test1__fresh__greedy_informed__r0.first.csv",
+ "first_schedule_path_rel": "schedules/greedy_informed/instances__test__test1__fresh__greedy_informed__r0.first.csv",
+ "result_path": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\data-collected\\05-results\\cbctt-comparison\\ud2-all-10s-v1\\results\\instances__test__test1__fresh__greedy_informed__r0.json"
+}

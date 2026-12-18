@@ -1,0 +1,22 @@
+{
+  "solver": "current_with_local_improvement",
+  "instance": "comp10_tight_r15",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 370,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 30.08475510000062,
+  "model_build_seconds": 0.34792580000066664,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 4903,
+  "backtracks": 341,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": null
+}

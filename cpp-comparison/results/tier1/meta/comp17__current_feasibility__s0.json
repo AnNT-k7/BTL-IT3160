@@ -1,0 +1,25 @@
+{
+  "solver": "current_feasibility",
+  "instance": "comp17",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 5982,
+  "soft_breakdown": {
+    "room_capacity": 5023,
+    "min_working_days": 590,
+    "curriculum_compactness": 218,
+    "room_stability": 151
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 0.004849,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": 0.003805,
+  "nodes_or_iters": 339,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [[0.003805, 5982]]
+}

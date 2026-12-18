@@ -1,0 +1,22 @@
+{
+  "solver": "ucs",
+  "instance": "comp05_tight_r5",
+  "seed": 0,
+  "threads": 1,
+  "status": "MEMORY",
+  "feasible": false,
+  "hard_violations": 152,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 22.470223799999076,
+  "model_build_seconds": 0.29492819999904896,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 1597072,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "memory_limit",
+  "notes": null
+}

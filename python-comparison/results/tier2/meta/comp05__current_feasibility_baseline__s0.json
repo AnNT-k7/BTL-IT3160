@@ -1,0 +1,22 @@
+{
+  "solver": "current_feasibility_baseline",
+  "instance": "comp05",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 152,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 180.00559670000075,
+  "model_build_seconds": 0.17827200000101584,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 10408939,
+  "backtracks": 103633,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": null
+}

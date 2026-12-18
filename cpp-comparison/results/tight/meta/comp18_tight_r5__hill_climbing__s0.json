@@ -1,0 +1,25 @@
+{
+  "solver": "hill_climbing",
+  "instance": "comp18_tight_r5",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 451,
+  "soft_breakdown": {
+    "room_capacity": 40,
+    "min_working_days": 95,
+    "curriculum_compactness": 288,
+    "room_stability": 28
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 17.500290,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": 17.499223,
+  "nodes_or_iters": 0,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [[17.499223, 451]]
+}

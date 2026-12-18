@@ -1,0 +1,22 @@
+{
+  "solver": "simulated_annealing",
+  "instance": "comp05_tight_p5",
+  "seed": 2,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 152,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 30.000553699999728,
+  "model_build_seconds": 0.3097447000000102,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 17356,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": "Incomplete local search; no infeasibility or global optimality proof. No solver warm start."
+}

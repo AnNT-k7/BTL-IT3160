@@ -1,0 +1,22 @@
+{
+  "solver": "genetic_algorithm",
+  "instance": "comp21",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 327,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.00104740000006,
+  "model_build_seconds": 0.14755169999989448,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 3793599,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": "Incomplete local search; no infeasibility or global optimality proof. No solver warm start."
+}

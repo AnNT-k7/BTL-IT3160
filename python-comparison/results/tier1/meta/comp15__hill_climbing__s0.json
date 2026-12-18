@@ -1,0 +1,22 @@
+{
+  "solver": "hill_climbing",
+  "instance": "comp15",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 251,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.001095699999496,
+  "model_build_seconds": 0.16292209999937768,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 17456,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": "Incomplete local search; no infeasibility or global optimality proof. No solver warm start."
+}

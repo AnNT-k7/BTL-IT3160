@@ -1,0 +1,20 @@
+{
+  "solver": "dom_wdeg",
+  "instance": "comp05_tight_p5",
+  "seed": 2,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 152,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 30.000775,
+  "model_build_seconds": 0.0,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 80432,
+  "backtracks": 49559,
+  "restarts": 22,
+  "history": []
+}

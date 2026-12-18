@@ -1,0 +1,5212 @@
+{
+  "name": "comp15",
+  "days": 5,
+  "periods_per_day": 5,
+  "total_periods": 25,
+  "courses": [
+    {
+      "idx": 0,
+      "course_id": "ChiGenAn",
+      "teacher_id": "t000",
+      "teacher_idx": 0,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 150,
+      "double_lectures": 0
+    },
+    {
+      "idx": 1,
+      "course_id": "GeoAn",
+      "teacher_id": "t001",
+      "teacher_idx": 1,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 160,
+      "double_lectures": 0
+    },
+    {
+      "idx": 2,
+      "course_id": "CamEleAn",
+      "teacher_id": "t002",
+      "teacher_idx": 2,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 24,
+      "double_lectures": 0
+    },
+    {
+      "idx": 3,
+      "course_id": "FonChiAn",
+      "teacher_id": "t003",
+      "teacher_idx": 3,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 49,
+      "double_lectures": 0
+    },
+    {
+      "idx": 4,
+      "course_id": "IngConAn",
+      "teacher_id": "t004",
+      "teacher_idx": 4,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 100,
+      "double_lectures": 0
+    },
+    {
+      "idx": 5,
+      "course_id": "StrIndAn",
+      "teacher_id": "t005",
+      "teacher_idx": 5,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 24,
+      "double_lectures": 0
+    },
+    {
+      "idx": 6,
+      "course_id": "TecCosAn",
+      "teacher_id": "t006",
+      "teacher_idx": 6,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 20,
+      "double_lectures": 0
+    },
+    {
+      "idx": 7,
+      "course_id": "Mat1Cn",
+      "teacher_id": "t007",
+      "teacher_idx": 7,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 170,
+      "double_lectures": 0
+    },
+    {
+      "idx": 8,
+      "course_id": "MecRazCn",
+      "teacher_id": "t008",
+      "teacher_idx": 8,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 150,
+      "double_lectures": 0
+    },
+    {
+      "idx": 9,
+      "course_id": "DisCn",
+      "teacher_id": "t009",
+      "teacher_idx": 9,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 150,
+      "double_lectures": 0
+    },
+    {
+      "idx": 10,
+      "course_id": "TecMatCn",
+      "teacher_id": "t010",
+      "teacher_idx": 10,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 110,
+      "double_lectures": 0
+    },
+    {
+      "idx": 11,
+      "course_id": "ArcTecCn",
+      "teacher_id": "t011",
+      "teacher_idx": 11,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 80,
+      "double_lectures": 0
+    },
+    {
+      "idx": 12,
+      "course_id": "DisEdiCn",
+      "teacher_id": "t009",
+      "teacher_idx": 9,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 44,
+      "double_lectures": 0
+    },
+    {
+      "idx": 13,
+      "course_id": "Idr2Cn",
+      "teacher_id": "t012",
+      "teacher_idx": 12,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 64,
+      "double_lectures": 0
+    },
+    {
+      "idx": 14,
+      "course_id": "Mat1En",
+      "teacher_id": "t013",
+      "teacher_idx": 13,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 100,
+      "double_lectures": 0
+    },
+    {
+      "idx": 15,
+      "course_id": "ChiStaEn",
+      "teacher_id": "t014",
+      "teacher_idx": 14,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 130,
+      "double_lectures": 0
+    },
+    {
+      "idx": 16,
+      "course_id": "ConAutEn",
+      "teacher_id": "t015",
+      "teacher_idx": 15,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 130,
+      "double_lectures": 0
+    },
+    {
+      "idx": 17,
+      "course_id": "RetLogEn",
+      "teacher_id": "t016",
+      "teacher_idx": 16,
+      "num_lectures": 3,
+      "min_working_days": 2,
+      "num_students": 92,
+      "double_lectures": 0
+    },
+    {
+      "idx": 18,
+      "course_id": "TeoRetEn",
+      "teacher_id": "t017",
+      "teacher_idx": 17,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 130,
+      "double_lectures": 0
+    },
+    {
+      "idx": 19,
+      "course_id": "ComEleEn",
+      "teacher_id": "t018",
+      "teacher_idx": 18,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 130,
+      "double_lectures": 0
+    },
+    {
+      "idx": 20,
+      "course_id": "EleSis1En",
+      "teacher_id": "t019",
+      "teacher_idx": 19,
+      "num_lectures": 3,
+      "min_working_days": 2,
+      "num_students": 105,
+      "double_lectures": 0
+    },
+    {
+      "idx": 21,
+      "course_id": "MetMatEn",
+      "teacher_id": "t008",
+      "teacher_idx": 8,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 32,
+      "double_lectures": 0
+    },
+    {
+      "idx": 22,
+      "course_id": "RetCal1G1n",
+      "teacher_id": "t020",
+      "teacher_idx": 20,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 205,
+      "double_lectures": 0
+    },
+    {
+      "idx": 23,
+      "course_id": "Mat1G2n",
+      "teacher_id": "t021",
+      "teacher_idx": 21,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 170,
+      "double_lectures": 0
+    },
+    {
+      "idx": 24,
+      "course_id": "ChiG2n",
+      "teacher_id": "t000",
+      "teacher_idx": 0,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 210,
+      "double_lectures": 0
+    },
+    {
+      "idx": 25,
+      "course_id": "DisComEsG2n",
+      "teacher_id": "t022",
+      "teacher_idx": 22,
+      "num_lectures": 1,
+      "min_working_days": 1,
+      "num_students": 100,
+      "double_lectures": 0
+    },
+    {
+      "idx": 26,
+      "course_id": "FonMecG2n",
+      "teacher_id": "t023",
+      "teacher_idx": 23,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 210,
+      "double_lectures": 0
+    },
+    {
+      "idx": 27,
+      "course_id": "TerAppG2n",
+      "teacher_id": "t024",
+      "teacher_idx": 24,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 100,
+      "double_lectures": 0
+    },
+    {
+      "idx": 28,
+      "course_id": "CalProG2n",
+      "teacher_id": "t025",
+      "teacher_idx": 25,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 48,
+      "double_lectures": 0
+    },
+    {
+      "idx": 29,
+      "course_id": "Mat1Mn",
+      "teacher_id": "t026",
+      "teacher_idx": 26,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 100,
+      "double_lectures": 0
+    },
+    {
+      "idx": 30,
+      "course_id": "DisIndMn",
+      "teacher_id": "t022",
+      "teacher_idx": 22,
+      "num_lectures": 2,
+      "min_working_days": 2,
+      "num_students": 210,
+      "double_lectures": 0
+    },
+    {
+      "idx": 31,
+      "course_id": "DisIndEsMn",
+      "teacher_id": "t022",
+      "teacher_idx": 22,
+      "num_lectures": 1,
+      "min_working_days": 1,
+      "num_students": 110,
+      "double_lectures": 0
+    },
+    {
+      "idx": 32,
+      "course_id": "FluMn",
+      "teacher_id": "t027",
+      "teacher_idx": 27,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 110,
+      "double_lectures": 0
+    },
+    {
+      "idx": 33,
+      "course_id": "ComMecMn",
+      "teacher_id": "t028",
+      "teacher_idx": 28,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 110,
+      "double_lectures": 0
+    },
+    {
+      "idx": 34,
+      "course_id": "CosMacMn",
+      "teacher_id": "t029",
+      "teacher_idx": 29,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 110,
+      "double_lectures": 0
+    },
+    {
+      "idx": 35,
+      "course_id": "TecMec1Mn",
+      "teacher_id": "t030",
+      "teacher_idx": 30,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 325,
+      "double_lectures": 0
+    },
+    {
+      "idx": 36,
+      "course_id": "Mat1Ar",
+      "teacher_id": "t031",
+      "teacher_idx": 31,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 150,
+      "double_lectures": 0
+    },
+    {
+      "idx": 37,
+      "course_id": "FonInfAr",
+      "teacher_id": "t032",
+      "teacher_idx": 32,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 150,
+      "double_lectures": 0
+    },
+    {
+      "idx": 38,
+      "course_id": "LabEle1Ar",
+      "teacher_id": "t033",
+      "teacher_idx": 33,
+      "num_lectures": 7,
+      "min_working_days": 1,
+      "num_students": 50,
+      "double_lectures": 0
+    },
+    {
+      "idx": 39,
+      "course_id": "LabEle2Ar",
+      "teacher_id": "t034",
+      "teacher_idx": 34,
+      "num_lectures": 7,
+      "min_working_days": 1,
+      "num_students": 50,
+      "double_lectures": 0
+    },
+    {
+      "idx": 40,
+      "course_id": "LabEle3Ar",
+      "teacher_id": "t035",
+      "teacher_idx": 35,
+      "num_lectures": 7,
+      "min_working_days": 1,
+      "num_students": 50,
+      "double_lectures": 0
+    },
+    {
+      "idx": 41,
+      "course_id": "GeoAppAns",
+      "teacher_id": "t036",
+      "teacher_idx": 36,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 12,
+      "double_lectures": 0
+    },
+    {
+      "idx": 42,
+      "course_id": "IdrNumAns",
+      "teacher_id": "t037",
+      "teacher_idx": 37,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 12,
+      "double_lectures": 0
+    },
+    {
+      "idx": 43,
+      "course_id": "MecSuoAns",
+      "teacher_id": "t001",
+      "teacher_idx": 1,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 4,
+      "double_lectures": 0
+    },
+    {
+      "idx": 44,
+      "course_id": "PriIngAns",
+      "teacher_id": "t038",
+      "teacher_idx": 38,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 4,
+      "double_lectures": 0
+    },
+    {
+      "idx": 45,
+      "course_id": "StaPenAns",
+      "teacher_id": "t004",
+      "teacher_idx": 4,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 8,
+      "double_lectures": 0
+    },
+    {
+      "idx": 46,
+      "course_id": "StaAns",
+      "teacher_id": "t025",
+      "teacher_idx": 25,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 12,
+      "double_lectures": 0
+    },
+    {
+      "idx": 47,
+      "course_id": "ArcTecCns",
+      "teacher_id": "t011",
+      "teacher_idx": 11,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 16,
+      "double_lectures": 0
+    },
+    {
+      "idx": 48,
+      "course_id": "EleTel1Ens",
+      "teacher_id": "t039",
+      "teacher_idx": 39,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 73,
+      "double_lectures": 0
+    },
+    {
+      "idx": 49,
+      "course_id": "SisTel1Ens",
+      "teacher_id": "t040",
+      "teacher_idx": 40,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 23,
+      "double_lectures": 0
+    },
+    {
+      "idx": 50,
+      "course_id": "AppIndGns",
+      "teacher_id": "t041",
+      "teacher_idx": 41,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 122,
+      "double_lectures": 0
+    },
+    {
+      "idx": 51,
+      "course_id": "RetCal2Gns",
+      "teacher_id": "t020",
+      "teacher_idx": 20,
+      "num_lectures": 3,
+      "min_working_days": 2,
+      "num_students": 12,
+      "double_lectures": 0
+    },
+    {
+      "idx": 52,
+      "course_id": "TecCos1Cv",
+      "teacher_id": "t042",
+      "teacher_idx": 42,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 180,
+      "double_lectures": 0
+    },
+    {
+      "idx": 53,
+      "course_id": "StoArcCv",
+      "teacher_id": "t043",
+      "teacher_idx": 43,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 48,
+      "double_lectures": 0
+    },
+    {
+      "idx": 54,
+      "course_id": "TeoStr1Cv",
+      "teacher_id": "t044",
+      "teacher_idx": 44,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 28,
+      "double_lectures": 0
+    },
+    {
+      "idx": 55,
+      "course_id": "MecCom1Cv",
+      "teacher_id": "t045",
+      "teacher_idx": 45,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 32,
+      "double_lectures": 0
+    },
+    {
+      "idx": 56,
+      "course_id": "ArcComCv",
+      "teacher_id": "t046",
+      "teacher_idx": 46,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 70,
+      "double_lectures": 0
+    },
+    {
+      "idx": 57,
+      "course_id": "CalAut1Cv",
+      "teacher_id": "t047",
+      "teacher_idx": 47,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 35,
+      "double_lectures": 0
+    },
+    {
+      "idx": 58,
+      "course_id": "CosZonCv",
+      "teacher_id": "t042",
+      "teacher_idx": 42,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 30,
+      "double_lectures": 0
+    },
+    {
+      "idx": 59,
+      "course_id": "ImpTec1Cv",
+      "teacher_id": "t048",
+      "teacher_idx": 48,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 98,
+      "double_lectures": 0
+    },
+    {
+      "idx": 60,
+      "course_id": "IdrAppCv",
+      "teacher_id": "t049",
+      "teacher_idx": 49,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 30,
+      "double_lectures": 0
+    },
+    {
+      "idx": 61,
+      "course_id": "RivSpeCv",
+      "teacher_id": "t050",
+      "teacher_idx": 50,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 30,
+      "double_lectures": 0
+    },
+    {
+      "idx": 62,
+      "course_id": "CalEle1Ev",
+      "teacher_id": "t051",
+      "teacher_idx": 51,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 93,
+      "double_lectures": 0
+    },
+    {
+      "idx": 63,
+      "course_id": "CamEle1Ev",
+      "teacher_id": "t052",
+      "teacher_idx": 52,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 110,
+      "double_lectures": 0
+    },
+    {
+      "idx": 64,
+      "course_id": "EleIndEv",
+      "teacher_id": "t053",
+      "teacher_idx": 53,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 82,
+      "double_lectures": 0
+    },
+    {
+      "idx": 65,
+      "course_id": "GesAziGv",
+      "teacher_id": "t054",
+      "teacher_idx": 54,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 224,
+      "double_lectures": 0
+    },
+    {
+      "idx": 66,
+      "course_id": "ChiInd1Gv",
+      "teacher_id": "t055",
+      "teacher_idx": 55,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 44,
+      "double_lectures": 0
+    },
+    {
+      "idx": 67,
+      "course_id": "OrgPro1Gv",
+      "teacher_id": "t056",
+      "teacher_idx": 56,
+      "num_lectures": 3,
+      "min_working_days": 2,
+      "num_students": 210,
+      "double_lectures": 0
+    },
+    {
+      "idx": 68,
+      "course_id": "Mac1Mv",
+      "teacher_id": "t057",
+      "teacher_idx": 57,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 120,
+      "double_lectures": 0
+    },
+    {
+      "idx": 69,
+      "course_id": "TerAppMv",
+      "teacher_id": "t058",
+      "teacher_idx": 58,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 64,
+      "double_lectures": 0
+    },
+    {
+      "idx": 70,
+      "course_id": "DisAssMv",
+      "teacher_id": "t059",
+      "teacher_idx": 59,
+      "num_lectures": 5,
+      "min_working_days": 4,
+      "num_students": 65,
+      "double_lectures": 0
+    },
+    {
+      "idx": 71,
+      "course_id": "MecVibMn",
+      "teacher_id": "t060",
+      "teacher_idx": 60,
+      "num_lectures": 5,
+      "min_working_days": 5,
+      "num_students": 65,
+      "double_lectures": 0
+    }
+  ],
+  "rooms": [
+    {
+      "idx": 0,
+      "room_id": "r36",
+      "capacity": 42,
+      "building": 0
+    },
+    {
+      "idx": 1,
+      "room_id": "r37",
+      "capacity": 42,
+      "building": 0
+    },
+    {
+      "idx": 2,
+      "room_id": "r38",
+      "capacity": 48,
+      "building": 0
+    },
+    {
+      "idx": 3,
+      "room_id": "r31",
+      "capacity": 50,
+      "building": 0
+    },
+    {
+      "idx": 4,
+      "room_id": "r27",
+      "capacity": 100,
+      "building": 0
+    },
+    {
+      "idx": 5,
+      "room_id": "rB",
+      "capacity": 216,
+      "building": 0
+    },
+    {
+      "idx": 6,
+      "room_id": "rD",
+      "capacity": 216,
+      "building": 0
+    },
+    {
+      "idx": 7,
+      "room_id": "rE",
+      "capacity": 216,
+      "building": 0
+    },
+    {
+      "idx": 8,
+      "room_id": "rF",
+      "capacity": 216,
+      "building": 0
+    },
+    {
+      "idx": 9,
+      "room_id": "rG",
+      "capacity": 216,
+      "building": 0
+    },
+    {
+      "idx": 10,
+      "room_id": "rA",
+      "capacity": 312,
+      "building": 0
+    },
+    {
+      "idx": 11,
+      "room_id": "rL",
+      "capacity": 336,
+      "building": 0
+    },
+    {
+      "idx": 12,
+      "room_id": "r50",
+      "capacity": 80,
+      "building": 0
+    },
+    {
+      "idx": 13,
+      "room_id": "r52",
+      "capacity": 90,
+      "building": 0
+    },
+    {
+      "idx": 14,
+      "room_id": "rDS1",
+      "capacity": 90,
+      "building": 0
+    },
+    {
+      "idx": 15,
+      "room_id": "rDS2",
+      "capacity": 90,
+      "building": 0
+    }
+  ],
+  "curricula": [
+    {
+      "idx": 0,
+      "curriculum_id": "q000",
+      "course_indices": [
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "idx": 1,
+      "curriculum_id": "q001",
+      "course_indices": [
+        36,
+        37,
+        39
+      ]
+    },
+    {
+      "idx": 2,
+      "curriculum_id": "q002",
+      "course_indices": [
+        36,
+        37,
+        40
+      ]
+    },
+    {
+      "idx": 3,
+      "curriculum_id": "q003",
+      "course_indices": [
+        7
+      ]
+    },
+    {
+      "idx": 4,
+      "curriculum_id": "q004",
+      "course_indices": [
+        0,
+        9,
+        1,
+        8
+      ]
+    },
+    {
+      "idx": 5,
+      "curriculum_id": "q005",
+      "course_indices": [
+        6,
+        3,
+        5,
+        66,
+        2
+      ]
+    },
+    {
+      "idx": 6,
+      "curriculum_id": "q006",
+      "course_indices": [
+        52,
+        13,
+        4
+      ]
+    },
+    {
+      "idx": 7,
+      "curriculum_id": "q008",
+      "course_indices": [
+        0,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "idx": 8,
+      "curriculum_id": "q009",
+      "course_indices": [
+        52,
+        11,
+        13,
+        1
+      ]
+    },
+    {
+      "idx": 9,
+      "curriculum_id": "q010",
+      "course_indices": [
+        52,
+        11,
+        12,
+        56
+      ]
+    },
+    {
+      "idx": 10,
+      "curriculum_id": "q011",
+      "course_indices": [
+        14
+      ]
+    },
+    {
+      "idx": 11,
+      "curriculum_id": "q012",
+      "course_indices": [
+        15,
+        17,
+        18,
+        16
+      ]
+    },
+    {
+      "idx": 12,
+      "curriculum_id": "q013",
+      "course_indices": [
+        63,
+        19,
+        20,
+        64
+      ]
+    },
+    {
+      "idx": 13,
+      "curriculum_id": "q014",
+      "course_indices": [
+        63,
+        19,
+        20,
+        22
+      ]
+    },
+    {
+      "idx": 14,
+      "curriculum_id": "q015",
+      "course_indices": [
+        63,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "idx": 15,
+      "curriculum_id": "q016",
+      "course_indices": [
+        23
+      ]
+    },
+    {
+      "idx": 16,
+      "curriculum_id": "q017",
+      "course_indices": [
+        18,
+        15,
+        16
+      ]
+    },
+    {
+      "idx": 17,
+      "curriculum_id": "q018",
+      "course_indices": [
+        65,
+        22,
+        67,
+        62
+      ]
+    },
+    {
+      "idx": 18,
+      "curriculum_id": "q019",
+      "course_indices": [
+        65,
+        22,
+        67,
+        48
+      ]
+    },
+    {
+      "idx": 19,
+      "curriculum_id": "q020",
+      "course_indices": [
+        65,
+        22,
+        67,
+        28
+      ]
+    },
+    {
+      "idx": 20,
+      "curriculum_id": "q022",
+      "course_indices": [
+        24,
+        30,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "idx": 21,
+      "curriculum_id": "q023",
+      "course_indices": [
+        65,
+        35,
+        67,
+        3
+      ]
+    },
+    {
+      "idx": 22,
+      "curriculum_id": "q024",
+      "course_indices": [
+        65,
+        35,
+        67,
+        59
+      ]
+    },
+    {
+      "idx": 23,
+      "curriculum_id": "q025",
+      "course_indices": [
+        65,
+        35,
+        67,
+        28
+      ]
+    },
+    {
+      "idx": 24,
+      "curriculum_id": "q026",
+      "course_indices": [
+        29
+      ]
+    },
+    {
+      "idx": 25,
+      "curriculum_id": "q027",
+      "course_indices": [
+        24,
+        26,
+        32,
+        30,
+        31
+      ]
+    },
+    {
+      "idx": 26,
+      "curriculum_id": "q028",
+      "course_indices": [
+        33,
+        34,
+        35,
+        50
+      ]
+    },
+    {
+      "idx": 27,
+      "curriculum_id": "q029",
+      "course_indices": [
+        41,
+        42,
+        46,
+        45
+      ]
+    },
+    {
+      "idx": 28,
+      "curriculum_id": "q030",
+      "course_indices": [
+        41,
+        43,
+        46,
+        42,
+        45
+      ]
+    },
+    {
+      "idx": 29,
+      "curriculum_id": "q031",
+      "course_indices": [
+        42,
+        44,
+        46,
+        2,
+        5,
+        66,
+        41
+      ]
+    },
+    {
+      "idx": 30,
+      "curriculum_id": "q032",
+      "course_indices": [
+        55,
+        54,
+        12
+      ]
+    },
+    {
+      "idx": 31,
+      "curriculum_id": "q033",
+      "course_indices": [
+        55,
+        54,
+        57
+      ]
+    },
+    {
+      "idx": 32,
+      "curriculum_id": "q034",
+      "course_indices": [
+        47,
+        57,
+        13
+      ]
+    },
+    {
+      "idx": 33,
+      "curriculum_id": "q035",
+      "course_indices": [
+        47,
+        57,
+        55
+      ]
+    },
+    {
+      "idx": 34,
+      "curriculum_id": "q036",
+      "course_indices": [
+        47,
+        57,
+        53
+      ]
+    },
+    {
+      "idx": 35,
+      "curriculum_id": "q038",
+      "course_indices": [
+        48,
+        62,
+        64
+      ]
+    },
+    {
+      "idx": 36,
+      "curriculum_id": "q039",
+      "course_indices": [
+        48,
+        62,
+        21
+      ]
+    },
+    {
+      "idx": 37,
+      "curriculum_id": "q040",
+      "course_indices": [
+        48,
+        62,
+        64,
+        21
+      ]
+    },
+    {
+      "idx": 38,
+      "curriculum_id": "q041",
+      "course_indices": [
+        48,
+        62,
+        64,
+        22
+      ]
+    },
+    {
+      "idx": 39,
+      "curriculum_id": "q042",
+      "course_indices": [
+        48,
+        62,
+        49,
+        22
+      ]
+    },
+    {
+      "idx": 40,
+      "curriculum_id": "q043",
+      "course_indices": [
+        48,
+        62,
+        49,
+        21
+      ]
+    },
+    {
+      "idx": 41,
+      "curriculum_id": "q044",
+      "course_indices": [
+        65,
+        17,
+        51,
+        48
+      ]
+    },
+    {
+      "idx": 42,
+      "curriculum_id": "q045",
+      "course_indices": [
+        65,
+        17,
+        51,
+        62
+      ]
+    },
+    {
+      "idx": 43,
+      "curriculum_id": "q046",
+      "course_indices": [
+        65,
+        17,
+        51,
+        28
+      ]
+    },
+    {
+      "idx": 44,
+      "curriculum_id": "q047",
+      "course_indices": [
+        50,
+        65,
+        22,
+        59
+      ]
+    },
+    {
+      "idx": 45,
+      "curriculum_id": "q048",
+      "course_indices": [
+        50,
+        65,
+        22,
+        3
+      ]
+    },
+    {
+      "idx": 46,
+      "curriculum_id": "q049",
+      "course_indices": [
+        50,
+        65,
+        22,
+        28
+      ]
+    },
+    {
+      "idx": 47,
+      "curriculum_id": "q050",
+      "course_indices": [
+        69,
+        59
+      ]
+    },
+    {
+      "idx": 48,
+      "curriculum_id": "q051",
+      "course_indices": [
+        52,
+        1,
+        4,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "idx": 49,
+      "curriculum_id": "q052",
+      "course_indices": [
+        52,
+        1,
+        4,
+        53
+      ]
+    },
+    {
+      "idx": 50,
+      "curriculum_id": "q053",
+      "course_indices": [
+        52,
+        1,
+        4
+      ]
+    },
+    {
+      "idx": 51,
+      "curriculum_id": "q054",
+      "course_indices": [
+        57,
+        58,
+        56
+      ]
+    },
+    {
+      "idx": 52,
+      "curriculum_id": "q055",
+      "course_indices": [
+        56,
+        59
+      ]
+    },
+    {
+      "idx": 53,
+      "curriculum_id": "q056",
+      "course_indices": [
+        61,
+        60,
+        58
+      ]
+    },
+    {
+      "idx": 54,
+      "curriculum_id": "q057",
+      "course_indices": [
+        60,
+        61,
+        59
+      ]
+    },
+    {
+      "idx": 55,
+      "curriculum_id": "q058",
+      "course_indices": [
+        62,
+        19,
+        63
+      ]
+    },
+    {
+      "idx": 56,
+      "curriculum_id": "q059",
+      "course_indices": [
+        20,
+        64
+      ]
+    },
+    {
+      "idx": 57,
+      "curriculum_id": "q060",
+      "course_indices": [
+        20,
+        64,
+        48,
+        22
+      ]
+    },
+    {
+      "idx": 58,
+      "curriculum_id": "q061",
+      "course_indices": [
+        20,
+        48,
+        49,
+        22
+      ]
+    },
+    {
+      "idx": 59,
+      "curriculum_id": "q062",
+      "course_indices": [
+        65,
+        35,
+        68,
+        66
+      ]
+    },
+    {
+      "idx": 60,
+      "curriculum_id": "q063",
+      "course_indices": [
+        65,
+        35,
+        68
+      ]
+    },
+    {
+      "idx": 61,
+      "curriculum_id": "q064",
+      "course_indices": [
+        65,
+        35,
+        19
+      ]
+    },
+    {
+      "idx": 62,
+      "curriculum_id": "q065",
+      "course_indices": [
+        67,
+        22
+      ]
+    },
+    {
+      "idx": 63,
+      "curriculum_id": "q066",
+      "course_indices": [
+        67,
+        22,
+        59
+      ]
+    },
+    {
+      "idx": 64,
+      "curriculum_id": "q067",
+      "course_indices": [
+        67,
+        22,
+        64
+      ]
+    },
+    {
+      "idx": 65,
+      "curriculum_id": "q068",
+      "course_indices": [
+        68,
+        69,
+        35
+      ]
+    },
+    {
+      "idx": 66,
+      "curriculum_id": "q069",
+      "course_indices": [
+        70,
+        71
+      ]
+    },
+    {
+      "idx": 67,
+      "curriculum_id": "q070",
+      "course_indices": [
+        70,
+        71,
+        59
+      ]
+    }
+  ],
+  "lectures": [
+    {
+      "idx": 0,
+      "course_idx": 0,
+      "order_in_course": 0
+    },
+    {
+      "idx": 1,
+      "course_idx": 0,
+      "order_in_course": 1
+    },
+    {
+      "idx": 2,
+      "course_idx": 0,
+      "order_in_course": 2
+    },
+    {
+      "idx": 3,
+      "course_idx": 1,
+      "order_in_course": 0
+    },
+    {
+      "idx": 4,
+      "course_idx": 1,
+      "order_in_course": 1
+    },
+    {
+      "idx": 5,
+      "course_idx": 1,
+      "order_in_course": 2
+    },
+    {
+      "idx": 6,
+      "course_idx": 2,
+      "order_in_course": 0
+    },
+    {
+      "idx": 7,
+      "course_idx": 2,
+      "order_in_course": 1
+    },
+    {
+      "idx": 8,
+      "course_idx": 2,
+      "order_in_course": 2
+    },
+    {
+      "idx": 9,
+      "course_idx": 3,
+      "order_in_course": 0
+    },
+    {
+      "idx": 10,
+      "course_idx": 3,
+      "order_in_course": 1
+    },
+    {
+      "idx": 11,
+      "course_idx": 3,
+      "order_in_course": 2
+    },
+    {
+      "idx": 12,
+      "course_idx": 4,
+      "order_in_course": 0
+    },
+    {
+      "idx": 13,
+      "course_idx": 4,
+      "order_in_course": 1
+    },
+    {
+      "idx": 14,
+      "course_idx": 4,
+      "order_in_course": 2
+    },
+    {
+      "idx": 15,
+      "course_idx": 5,
+      "order_in_course": 0
+    },
+    {
+      "idx": 16,
+      "course_idx": 5,
+      "order_in_course": 1
+    },
+    {
+      "idx": 17,
+      "course_idx": 5,
+      "order_in_course": 2
+    },
+    {
+      "idx": 18,
+      "course_idx": 6,
+      "order_in_course": 0
+    },
+    {
+      "idx": 19,
+      "course_idx": 6,
+      "order_in_course": 1
+    },
+    {
+      "idx": 20,
+      "course_idx": 6,
+      "order_in_course": 2
+    },
+    {
+      "idx": 21,
+      "course_idx": 7,
+      "order_in_course": 0
+    },
+    {
+      "idx": 22,
+      "course_idx": 7,
+      "order_in_course": 1
+    },
+    {
+      "idx": 23,
+      "course_idx": 7,
+      "order_in_course": 2
+    },
+    {
+      "idx": 24,
+      "course_idx": 7,
+      "order_in_course": 3
+    },
+    {
+      "idx": 25,
+      "course_idx": 7,
+      "order_in_course": 4
+    },
+    {
+      "idx": 26,
+      "course_idx": 8,
+      "order_in_course": 0
+    },
+    {
+      "idx": 27,
+      "course_idx": 8,
+      "order_in_course": 1
+    },
+    {
+      "idx": 28,
+      "course_idx": 8,
+      "order_in_course": 2
+    },
+    {
+      "idx": 29,
+      "course_idx": 9,
+      "order_in_course": 0
+    },
+    {
+      "idx": 30,
+      "course_idx": 9,
+      "order_in_course": 1
+    },
+    {
+      "idx": 31,
+      "course_idx": 9,
+      "order_in_course": 2
+    },
+    {
+      "idx": 32,
+      "course_idx": 10,
+      "order_in_course": 0
+    },
+    {
+      "idx": 33,
+      "course_idx": 10,
+      "order_in_course": 1
+    },
+    {
+      "idx": 34,
+      "course_idx": 10,
+      "order_in_course": 2
+    },
+    {
+      "idx": 35,
+      "course_idx": 11,
+      "order_in_course": 0
+    },
+    {
+      "idx": 36,
+      "course_idx": 11,
+      "order_in_course": 1
+    },
+    {
+      "idx": 37,
+      "course_idx": 11,
+      "order_in_course": 2
+    },
+    {
+      "idx": 38,
+      "course_idx": 12,
+      "order_in_course": 0
+    },
+    {
+      "idx": 39,
+      "course_idx": 12,
+      "order_in_course": 1
+    },
+    {
+      "idx": 40,
+      "course_idx": 12,
+      "order_in_course": 2
+    },
+    {
+      "idx": 41,
+      "course_idx": 13,
+      "order_in_course": 0
+    },
+    {
+      "idx": 42,
+      "course_idx": 13,
+      "order_in_course": 1
+    },
+    {
+      "idx": 43,
+      "course_idx": 13,
+      "order_in_course": 2
+    },
+    {
+      "idx": 44,
+      "course_idx": 14,
+      "order_in_course": 0
+    },
+    {
+      "idx": 45,
+      "course_idx": 14,
+      "order_in_course": 1
+    },
+    {
+      "idx": 46,
+      "course_idx": 14,
+      "order_in_course": 2
+    },
+    {
+      "idx": 47,
+      "course_idx": 14,
+      "order_in_course": 3
+    },
+    {
+      "idx": 48,
+      "course_idx": 14,
+      "order_in_course": 4
+    },
+    {
+      "idx": 49,
+      "course_idx": 15,
+      "order_in_course": 0
+    },
+    {
+      "idx": 50,
+      "course_idx": 15,
+      "order_in_course": 1
+    },
+    {
+      "idx": 51,
+      "course_idx": 15,
+      "order_in_course": 2
+    },
+    {
+      "idx": 52,
+      "course_idx": 16,
+      "order_in_course": 0
+    },
+    {
+      "idx": 53,
+      "course_idx": 16,
+      "order_in_course": 1
+    },
+    {
+      "idx": 54,
+      "course_idx": 16,
+      "order_in_course": 2
+    },
+    {
+      "idx": 55,
+      "course_idx": 17,
+      "order_in_course": 0
+    },
+    {
+      "idx": 56,
+      "course_idx": 17,
+      "order_in_course": 1
+    },
+    {
+      "idx": 57,
+      "course_idx": 17,
+      "order_in_course": 2
+    },
+    {
+      "idx": 58,
+      "course_idx": 18,
+      "order_in_course": 0
+    },
+    {
+      "idx": 59,
+      "course_idx": 18,
+      "order_in_course": 1
+    },
+    {
+      "idx": 60,
+      "course_idx": 18,
+      "order_in_course": 2
+    },
+    {
+      "idx": 61,
+      "course_idx": 19,
+      "order_in_course": 0
+    },
+    {
+      "idx": 62,
+      "course_idx": 19,
+      "order_in_course": 1
+    },
+    {
+      "idx": 63,
+      "course_idx": 19,
+      "order_in_course": 2
+    },
+    {
+      "idx": 64,
+      "course_idx": 20,
+      "order_in_course": 0
+    },
+    {
+      "idx": 65,
+      "course_idx": 20,
+      "order_in_course": 1
+    },
+    {
+      "idx": 66,
+      "course_idx": 20,
+      "order_in_course": 2
+    },
+    {
+      "idx": 67,
+      "course_idx": 21,
+      "order_in_course": 0
+    },
+    {
+      "idx": 68,
+      "course_idx": 21,
+      "order_in_course": 1
+    },
+    {
+      "idx": 69,
+      "course_idx": 21,
+      "order_in_course": 2
+    },
+    {
+      "idx": 70,
+      "course_idx": 22,
+      "order_in_course": 0
+    },
+    {
+      "idx": 71,
+      "course_idx": 22,
+      "order_in_course": 1
+    },
+    {
+      "idx": 72,
+      "course_idx": 22,
+      "order_in_course": 2
+    },
+    {
+      "idx": 73,
+      "course_idx": 23,
+      "order_in_course": 0
+    },
+    {
+      "idx": 74,
+      "course_idx": 23,
+      "order_in_course": 1
+    },
+    {
+      "idx": 75,
+      "course_idx": 23,
+      "order_in_course": 2
+    },
+    {
+      "idx": 76,
+      "course_idx": 23,
+      "order_in_course": 3
+    },
+    {
+      "idx": 77,
+      "course_idx": 23,
+      "order_in_course": 4
+    },
+    {
+      "idx": 78,
+      "course_idx": 24,
+      "order_in_course": 0
+    },
+    {
+      "idx": 79,
+      "course_idx": 24,
+      "order_in_course": 1
+    },
+    {
+      "idx": 80,
+      "course_idx": 24,
+      "order_in_course": 2
+    },
+    {
+      "idx": 81,
+      "course_idx": 25,
+      "order_in_course": 0
+    },
+    {
+      "idx": 82,
+      "course_idx": 26,
+      "order_in_course": 0
+    },
+    {
+      "idx": 83,
+      "course_idx": 26,
+      "order_in_course": 1
+    },
+    {
+      "idx": 84,
+      "course_idx": 26,
+      "order_in_course": 2
+    },
+    {
+      "idx": 85,
+      "course_idx": 27,
+      "order_in_course": 0
+    },
+    {
+      "idx": 86,
+      "course_idx": 27,
+      "order_in_course": 1
+    },
+    {
+      "idx": 87,
+      "course_idx": 27,
+      "order_in_course": 2
+    },
+    {
+      "idx": 88,
+      "course_idx": 28,
+      "order_in_course": 0
+    },
+    {
+      "idx": 89,
+      "course_idx": 28,
+      "order_in_course": 1
+    },
+    {
+      "idx": 90,
+      "course_idx": 28,
+      "order_in_course": 2
+    },
+    {
+      "idx": 91,
+      "course_idx": 29,
+      "order_in_course": 0
+    },
+    {
+      "idx": 92,
+      "course_idx": 29,
+      "order_in_course": 1
+    },
+    {
+      "idx": 93,
+      "course_idx": 29,
+      "order_in_course": 2
+    },
+    {
+      "idx": 94,
+      "course_idx": 29,
+      "order_in_course": 3
+    },
+    {
+      "idx": 95,
+      "course_idx": 29,
+      "order_in_course": 4
+    },
+    {
+      "idx": 96,
+      "course_idx": 30,
+      "order_in_course": 0
+    },
+    {
+      "idx": 97,
+      "course_idx": 30,
+      "order_in_course": 1
+    },
+    {
+      "idx": 98,
+      "course_idx": 31,
+      "order_in_course": 0
+    },
+    {
+      "idx": 99,
+      "course_idx": 32,
+      "order_in_course": 0
+    },
+    {
+      "idx": 100,
+      "course_idx": 32,
+      "order_in_course": 1
+    },
+    {
+      "idx": 101,
+      "course_idx": 32,
+      "order_in_course": 2
+    },
+    {
+      "idx": 102,
+      "course_idx": 33,
+      "order_in_course": 0
+    },
+    {
+      "idx": 103,
+      "course_idx": 33,
+      "order_in_course": 1
+    },
+    {
+      "idx": 104,
+      "course_idx": 33,
+      "order_in_course": 2
+    },
+    {
+      "idx": 105,
+      "course_idx": 34,
+      "order_in_course": 0
+    },
+    {
+      "idx": 106,
+      "course_idx": 34,
+      "order_in_course": 1
+    },
+    {
+      "idx": 107,
+      "course_idx": 34,
+      "order_in_course": 2
+    },
+    {
+      "idx": 108,
+      "course_idx": 35,
+      "order_in_course": 0
+    },
+    {
+      "idx": 109,
+      "course_idx": 35,
+      "order_in_course": 1
+    },
+    {
+      "idx": 110,
+      "course_idx": 35,
+      "order_in_course": 2
+    },
+    {
+      "idx": 111,
+      "course_idx": 36,
+      "order_in_course": 0
+    },
+    {
+      "idx": 112,
+      "course_idx": 36,
+      "order_in_course": 1
+    },
+    {
+      "idx": 113,
+      "course_idx": 36,
+      "order_in_course": 2
+    },
+    {
+      "idx": 114,
+      "course_idx": 37,
+      "order_in_course": 0
+    },
+    {
+      "idx": 115,
+      "course_idx": 37,
+      "order_in_course": 1
+    },
+    {
+      "idx": 116,
+      "course_idx": 37,
+      "order_in_course": 2
+    },
+    {
+      "idx": 117,
+      "course_idx": 38,
+      "order_in_course": 0
+    },
+    {
+      "idx": 118,
+      "course_idx": 38,
+      "order_in_course": 1
+    },
+    {
+      "idx": 119,
+      "course_idx": 38,
+      "order_in_course": 2
+    },
+    {
+      "idx": 120,
+      "course_idx": 38,
+      "order_in_course": 3
+    },
+    {
+      "idx": 121,
+      "course_idx": 38,
+      "order_in_course": 4
+    },
+    {
+      "idx": 122,
+      "course_idx": 38,
+      "order_in_course": 5
+    },
+    {
+      "idx": 123,
+      "course_idx": 38,
+      "order_in_course": 6
+    },
+    {
+      "idx": 124,
+      "course_idx": 39,
+      "order_in_course": 0
+    },
+    {
+      "idx": 125,
+      "course_idx": 39,
+      "order_in_course": 1
+    },
+    {
+      "idx": 126,
+      "course_idx": 39,
+      "order_in_course": 2
+    },
+    {
+      "idx": 127,
+      "course_idx": 39,
+      "order_in_course": 3
+    },
+    {
+      "idx": 128,
+      "course_idx": 39,
+      "order_in_course": 4
+    },
+    {
+      "idx": 129,
+      "course_idx": 39,
+      "order_in_course": 5
+    },
+    {
+      "idx": 130,
+      "course_idx": 39,
+      "order_in_course": 6
+    },
+    {
+      "idx": 131,
+      "course_idx": 40,
+      "order_in_course": 0
+    },
+    {
+      "idx": 132,
+      "course_idx": 40,
+      "order_in_course": 1
+    },
+    {
+      "idx": 133,
+      "course_idx": 40,
+      "order_in_course": 2
+    },
+    {
+      "idx": 134,
+      "course_idx": 40,
+      "order_in_course": 3
+    },
+    {
+      "idx": 135,
+      "course_idx": 40,
+      "order_in_course": 4
+    },
+    {
+      "idx": 136,
+      "course_idx": 40,
+      "order_in_course": 5
+    },
+    {
+      "idx": 137,
+      "course_idx": 40,
+      "order_in_course": 6
+    },
+    {
+      "idx": 138,
+      "course_idx": 41,
+      "order_in_course": 0
+    },
+    {
+      "idx": 139,
+      "course_idx": 41,
+      "order_in_course": 1
+    },
+    {
+      "idx": 140,
+      "course_idx": 41,
+      "order_in_course": 2
+    },
+    {
+      "idx": 141,
+      "course_idx": 42,
+      "order_in_course": 0
+    },
+    {
+      "idx": 142,
+      "course_idx": 42,
+      "order_in_course": 1
+    },
+    {
+      "idx": 143,
+      "course_idx": 42,
+      "order_in_course": 2
+    },
+    {
+      "idx": 144,
+      "course_idx": 43,
+      "order_in_course": 0
+    },
+    {
+      "idx": 145,
+      "course_idx": 43,
+      "order_in_course": 1
+    },
+    {
+      "idx": 146,
+      "course_idx": 43,
+      "order_in_course": 2
+    },
+    {
+      "idx": 147,
+      "course_idx": 44,
+      "order_in_course": 0
+    },
+    {
+      "idx": 148,
+      "course_idx": 44,
+      "order_in_course": 1
+    },
+    {
+      "idx": 149,
+      "course_idx": 44,
+      "order_in_course": 2
+    },
+    {
+      "idx": 150,
+      "course_idx": 45,
+      "order_in_course": 0
+    },
+    {
+      "idx": 151,
+      "course_idx": 45,
+      "order_in_course": 1
+    },
+    {
+      "idx": 152,
+      "course_idx": 45,
+      "order_in_course": 2
+    },
+    {
+      "idx": 153,
+      "course_idx": 46,
+      "order_in_course": 0
+    },
+    {
+      "idx": 154,
+      "course_idx": 46,
+      "order_in_course": 1
+    },
+    {
+      "idx": 155,
+      "course_idx": 46,
+      "order_in_course": 2
+    },
+    {
+      "idx": 156,
+      "course_idx": 47,
+      "order_in_course": 0
+    },
+    {
+      "idx": 157,
+      "course_idx": 47,
+      "order_in_course": 1
+    },
+    {
+      "idx": 158,
+      "course_idx": 47,
+      "order_in_course": 2
+    },
+    {
+      "idx": 159,
+      "course_idx": 48,
+      "order_in_course": 0
+    },
+    {
+      "idx": 160,
+      "course_idx": 48,
+      "order_in_course": 1
+    },
+    {
+      "idx": 161,
+      "course_idx": 48,
+      "order_in_course": 2
+    },
+    {
+      "idx": 162,
+      "course_idx": 49,
+      "order_in_course": 0
+    },
+    {
+      "idx": 163,
+      "course_idx": 49,
+      "order_in_course": 1
+    },
+    {
+      "idx": 164,
+      "course_idx": 49,
+      "order_in_course": 2
+    },
+    {
+      "idx": 165,
+      "course_idx": 50,
+      "order_in_course": 0
+    },
+    {
+      "idx": 166,
+      "course_idx": 50,
+      "order_in_course": 1
+    },
+    {
+      "idx": 167,
+      "course_idx": 50,
+      "order_in_course": 2
+    },
+    {
+      "idx": 168,
+      "course_idx": 51,
+      "order_in_course": 0
+    },
+    {
+      "idx": 169,
+      "course_idx": 51,
+      "order_in_course": 1
+    },
+    {
+      "idx": 170,
+      "course_idx": 51,
+      "order_in_course": 2
+    },
+    {
+      "idx": 171,
+      "course_idx": 52,
+      "order_in_course": 0
+    },
+    {
+      "idx": 172,
+      "course_idx": 52,
+      "order_in_course": 1
+    },
+    {
+      "idx": 173,
+      "course_idx": 52,
+      "order_in_course": 2
+    },
+    {
+      "idx": 174,
+      "course_idx": 53,
+      "order_in_course": 0
+    },
+    {
+      "idx": 175,
+      "course_idx": 53,
+      "order_in_course": 1
+    },
+    {
+      "idx": 176,
+      "course_idx": 53,
+      "order_in_course": 2
+    },
+    {
+      "idx": 177,
+      "course_idx": 53,
+      "order_in_course": 3
+    },
+    {
+      "idx": 178,
+      "course_idx": 53,
+      "order_in_course": 4
+    },
+    {
+      "idx": 179,
+      "course_idx": 54,
+      "order_in_course": 0
+    },
+    {
+      "idx": 180,
+      "course_idx": 54,
+      "order_in_course": 1
+    },
+    {
+      "idx": 181,
+      "course_idx": 54,
+      "order_in_course": 2
+    },
+    {
+      "idx": 182,
+      "course_idx": 55,
+      "order_in_course": 0
+    },
+    {
+      "idx": 183,
+      "course_idx": 55,
+      "order_in_course": 1
+    },
+    {
+      "idx": 184,
+      "course_idx": 55,
+      "order_in_course": 2
+    },
+    {
+      "idx": 185,
+      "course_idx": 56,
+      "order_in_course": 0
+    },
+    {
+      "idx": 186,
+      "course_idx": 56,
+      "order_in_course": 1
+    },
+    {
+      "idx": 187,
+      "course_idx": 56,
+      "order_in_course": 2
+    },
+    {
+      "idx": 188,
+      "course_idx": 57,
+      "order_in_course": 0
+    },
+    {
+      "idx": 189,
+      "course_idx": 57,
+      "order_in_course": 1
+    },
+    {
+      "idx": 190,
+      "course_idx": 57,
+      "order_in_course": 2
+    },
+    {
+      "idx": 191,
+      "course_idx": 58,
+      "order_in_course": 0
+    },
+    {
+      "idx": 192,
+      "course_idx": 58,
+      "order_in_course": 1
+    },
+    {
+      "idx": 193,
+      "course_idx": 58,
+      "order_in_course": 2
+    },
+    {
+      "idx": 194,
+      "course_idx": 59,
+      "order_in_course": 0
+    },
+    {
+      "idx": 195,
+      "course_idx": 59,
+      "order_in_course": 1
+    },
+    {
+      "idx": 196,
+      "course_idx": 59,
+      "order_in_course": 2
+    },
+    {
+      "idx": 197,
+      "course_idx": 60,
+      "order_in_course": 0
+    },
+    {
+      "idx": 198,
+      "course_idx": 60,
+      "order_in_course": 1
+    },
+    {
+      "idx": 199,
+      "course_idx": 60,
+      "order_in_course": 2
+    },
+    {
+      "idx": 200,
+      "course_idx": 60,
+      "order_in_course": 3
+    },
+    {
+      "idx": 201,
+      "course_idx": 60,
+      "order_in_course": 4
+    },
+    {
+      "idx": 202,
+      "course_idx": 61,
+      "order_in_course": 0
+    },
+    {
+      "idx": 203,
+      "course_idx": 61,
+      "order_in_course": 1
+    },
+    {
+      "idx": 204,
+      "course_idx": 61,
+      "order_in_course": 2
+    },
+    {
+      "idx": 205,
+      "course_idx": 61,
+      "order_in_course": 3
+    },
+    {
+      "idx": 206,
+      "course_idx": 61,
+      "order_in_course": 4
+    },
+    {
+      "idx": 207,
+      "course_idx": 62,
+      "order_in_course": 0
+    },
+    {
+      "idx": 208,
+      "course_idx": 62,
+      "order_in_course": 1
+    },
+    {
+      "idx": 209,
+      "course_idx": 62,
+      "order_in_course": 2
+    },
+    {
+      "idx": 210,
+      "course_idx": 63,
+      "order_in_course": 0
+    },
+    {
+      "idx": 211,
+      "course_idx": 63,
+      "order_in_course": 1
+    },
+    {
+      "idx": 212,
+      "course_idx": 63,
+      "order_in_course": 2
+    },
+    {
+      "idx": 213,
+      "course_idx": 64,
+      "order_in_course": 0
+    },
+    {
+      "idx": 214,
+      "course_idx": 64,
+      "order_in_course": 1
+    },
+    {
+      "idx": 215,
+      "course_idx": 64,
+      "order_in_course": 2
+    },
+    {
+      "idx": 216,
+      "course_idx": 64,
+      "order_in_course": 3
+    },
+    {
+      "idx": 217,
+      "course_idx": 64,
+      "order_in_course": 4
+    },
+    {
+      "idx": 218,
+      "course_idx": 65,
+      "order_in_course": 0
+    },
+    {
+      "idx": 219,
+      "course_idx": 65,
+      "order_in_course": 1
+    },
+    {
+      "idx": 220,
+      "course_idx": 65,
+      "order_in_course": 2
+    },
+    {
+      "idx": 221,
+      "course_idx": 65,
+      "order_in_course": 3
+    },
+    {
+      "idx": 222,
+      "course_idx": 65,
+      "order_in_course": 4
+    },
+    {
+      "idx": 223,
+      "course_idx": 66,
+      "order_in_course": 0
+    },
+    {
+      "idx": 224,
+      "course_idx": 66,
+      "order_in_course": 1
+    },
+    {
+      "idx": 225,
+      "course_idx": 66,
+      "order_in_course": 2
+    },
+    {
+      "idx": 226,
+      "course_idx": 66,
+      "order_in_course": 3
+    },
+    {
+      "idx": 227,
+      "course_idx": 66,
+      "order_in_course": 4
+    },
+    {
+      "idx": 228,
+      "course_idx": 67,
+      "order_in_course": 0
+    },
+    {
+      "idx": 229,
+      "course_idx": 67,
+      "order_in_course": 1
+    },
+    {
+      "idx": 230,
+      "course_idx": 67,
+      "order_in_course": 2
+    },
+    {
+      "idx": 231,
+      "course_idx": 68,
+      "order_in_course": 0
+    },
+    {
+      "idx": 232,
+      "course_idx": 68,
+      "order_in_course": 1
+    },
+    {
+      "idx": 233,
+      "course_idx": 68,
+      "order_in_course": 2
+    },
+    {
+      "idx": 234,
+      "course_idx": 68,
+      "order_in_course": 3
+    },
+    {
+      "idx": 235,
+      "course_idx": 68,
+      "order_in_course": 4
+    },
+    {
+      "idx": 236,
+      "course_idx": 69,
+      "order_in_course": 0
+    },
+    {
+      "idx": 237,
+      "course_idx": 69,
+      "order_in_course": 1
+    },
+    {
+      "idx": 238,
+      "course_idx": 69,
+      "order_in_course": 2
+    },
+    {
+      "idx": 239,
+      "course_idx": 69,
+      "order_in_course": 3
+    },
+    {
+      "idx": 240,
+      "course_idx": 69,
+      "order_in_course": 4
+    },
+    {
+      "idx": 241,
+      "course_idx": 70,
+      "order_in_course": 0
+    },
+    {
+      "idx": 242,
+      "course_idx": 70,
+      "order_in_course": 1
+    },
+    {
+      "idx": 243,
+      "course_idx": 70,
+      "order_in_course": 2
+    },
+    {
+      "idx": 244,
+      "course_idx": 70,
+      "order_in_course": 3
+    },
+    {
+      "idx": 245,
+      "course_idx": 70,
+      "order_in_course": 4
+    },
+    {
+      "idx": 246,
+      "course_idx": 71,
+      "order_in_course": 0
+    },
+    {
+      "idx": 247,
+      "course_idx": 71,
+      "order_in_course": 1
+    },
+    {
+      "idx": 248,
+      "course_idx": 71,
+      "order_in_course": 2
+    },
+    {
+      "idx": 249,
+      "course_idx": 71,
+      "order_in_course": 3
+    },
+    {
+      "idx": 250,
+      "course_idx": 71,
+      "order_in_course": 4
+    }
+  ],
+  "unavailable_pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      24
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      21
+    ],
+    [
+      2,
+      22
+    ],
+    [
+      2,
+      23
+    ],
+    [
+      2,
+      24
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      23
+    ],
+    [
+      3,
+      24
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      5,
+      17
+    ],
+    [
+      5,
+      22
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      6,
+      22
+    ],
+    [
+      6,
+      23
+    ],
+    [
+      6,
+      24
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      7,
+      17
+    ],
+    [
+      7,
+      18
+    ],
+    [
+      7,
+      19
+    ],
+    [
+      7,
+      22
+    ],
+    [
+      7,
+      23
+    ],
+    [
+      7,
+      24
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      8,
+      19
+    ],
+    [
+      8,
+      24
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      10,
+      19
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      11,
+      2
+    ],
+    [
+      11,
+      20
+    ],
+    [
+      11,
+      21
+    ],
+    [
+      11,
+      22
+    ],
+    [
+      11,
+      23
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      13,
+      2
+    ],
+    [
+      13,
+      7
+    ],
+    [
+      13,
+      12
+    ],
+    [
+      13,
+      17
+    ],
+    [
+      13,
+      22
+    ],
+    [
+      14,
+      2
+    ],
+    [
+      14,
+      3
+    ],
+    [
+      14,
+      4
+    ],
+    [
+      14,
+      7
+    ],
+    [
+      14,
+      8
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      14,
+      13
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      14,
+      17
+    ],
+    [
+      14,
+      18
+    ],
+    [
+      14,
+      19
+    ],
+    [
+      14,
+      22
+    ],
+    [
+      14,
+      23
+    ],
+    [
+      14,
+      24
+    ],
+    [
+      17,
+      7
+    ],
+    [
+      17,
+      8
+    ],
+    [
+      17,
+      9
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      17,
+      16
+    ],
+    [
+      17,
+      17
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      17,
+      19
+    ],
+    [
+      17,
+      20
+    ],
+    [
+      17,
+      21
+    ],
+    [
+      17,
+      22
+    ],
+    [
+      17,
+      23
+    ],
+    [
+      17,
+      24
+    ],
+    [
+      19,
+      0
+    ],
+    [
+      19,
+      1
+    ],
+    [
+      19,
+      2
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      19,
+      17
+    ],
+    [
+      19,
+      22
+    ],
+    [
+      19,
+      23
+    ],
+    [
+      19,
+      24
+    ],
+    [
+      20,
+      5
+    ],
+    [
+      20,
+      6
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      20,
+      8
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      20,
+      15
+    ],
+    [
+      20,
+      16
+    ],
+    [
+      20,
+      17
+    ],
+    [
+      21,
+      4
+    ],
+    [
+      21,
+      9
+    ],
+    [
+      21,
+      14
+    ],
+    [
+      21,
+      19
+    ],
+    [
+      21,
+      24
+    ],
+    [
+      22,
+      15
+    ],
+    [
+      22,
+      16
+    ],
+    [
+      22,
+      17
+    ],
+    [
+      22,
+      18
+    ],
+    [
+      22,
+      19
+    ],
+    [
+      22,
+      22
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      22,
+      24
+    ],
+    [
+      23,
+      2
+    ],
+    [
+      23,
+      3
+    ],
+    [
+      23,
+      4
+    ],
+    [
+      23,
+      7
+    ],
+    [
+      23,
+      8
+    ],
+    [
+      23,
+      9
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      23,
+      13
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      23,
+      17
+    ],
+    [
+      23,
+      18
+    ],
+    [
+      23,
+      19
+    ],
+    [
+      23,
+      22
+    ],
+    [
+      23,
+      23
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      24,
+      0
+    ],
+    [
+      24,
+      4
+    ],
+    [
+      24,
+      24
+    ],
+    [
+      27,
+      2
+    ],
+    [
+      27,
+      7
+    ],
+    [
+      27,
+      12
+    ],
+    [
+      27,
+      20
+    ],
+    [
+      27,
+      21
+    ],
+    [
+      27,
+      22
+    ],
+    [
+      27,
+      23
+    ],
+    [
+      27,
+      24
+    ],
+    [
+      28,
+      2
+    ],
+    [
+      28,
+      7
+    ],
+    [
+      28,
+      12
+    ],
+    [
+      28,
+      17
+    ],
+    [
+      28,
+      20
+    ],
+    [
+      28,
+      21
+    ],
+    [
+      28,
+      22
+    ],
+    [
+      28,
+      23
+    ],
+    [
+      28,
+      24
+    ],
+    [
+      29,
+      2
+    ],
+    [
+      29,
+      3
+    ],
+    [
+      29,
+      4
+    ],
+    [
+      29,
+      7
+    ],
+    [
+      29,
+      8
+    ],
+    [
+      29,
+      9
+    ],
+    [
+      29,
+      12
+    ],
+    [
+      29,
+      13
+    ],
+    [
+      29,
+      14
+    ],
+    [
+      29,
+      17
+    ],
+    [
+      29,
+      18
+    ],
+    [
+      29,
+      19
+    ],
+    [
+      29,
+      22
+    ],
+    [
+      29,
+      23
+    ],
+    [
+      29,
+      24
+    ],
+    [
+      30,
+      0
+    ],
+    [
+      30,
+      1
+    ],
+    [
+      30,
+      2
+    ],
+    [
+      30,
+      3
+    ],
+    [
+      30,
+      4
+    ],
+    [
+      30,
+      5
+    ],
+    [
+      30,
+      6
+    ],
+    [
+      30,
+      23
+    ],
+    [
+      30,
+      24
+    ],
+    [
+      33,
+      2
+    ],
+    [
+      33,
+      3
+    ],
+    [
+      33,
+      7
+    ],
+    [
+      33,
+      12
+    ],
+    [
+      33,
+      17
+    ],
+    [
+      33,
+      22
+    ],
+    [
+      33,
+      23
+    ],
+    [
+      33,
+      24
+    ],
+    [
+      34,
+      0
+    ],
+    [
+      34,
+      1
+    ],
+    [
+      34,
+      2
+    ],
+    [
+      34,
+      3
+    ],
+    [
+      34,
+      4
+    ],
+    [
+      34,
+      22
+    ],
+    [
+      34,
+      23
+    ],
+    [
+      34,
+      24
+    ],
+    [
+      35,
+      0
+    ],
+    [
+      35,
+      1
+    ],
+    [
+      35,
+      2
+    ],
+    [
+      35,
+      20
+    ],
+    [
+      35,
+      21
+    ],
+    [
+      35,
+      22
+    ],
+    [
+      35,
+      23
+    ],
+    [
+      35,
+      24
+    ],
+    [
+      42,
+      0
+    ],
+    [
+      42,
+      1
+    ],
+    [
+      42,
+      2
+    ],
+    [
+      42,
+      16
+    ],
+    [
+      42,
+      17
+    ],
+    [
+      42,
+      20
+    ],
+    [
+      42,
+      21
+    ],
+    [
+      42,
+      22
+    ],
+    [
+      44,
+      0
+    ],
+    [
+      44,
+      2
+    ],
+    [
+      44,
+      5
+    ],
+    [
+      44,
+      7
+    ],
+    [
+      44,
+      10
+    ],
+    [
+      44,
+      15
+    ],
+    [
+      44,
+      20
+    ],
+    [
+      46,
+      2
+    ],
+    [
+      46,
+      7
+    ],
+    [
+      46,
+      12
+    ],
+    [
+      46,
+      17
+    ],
+    [
+      46,
+      20
+    ],
+    [
+      46,
+      21
+    ],
+    [
+      46,
+      22
+    ],
+    [
+      46,
+      23
+    ],
+    [
+      46,
+      24
+    ],
+    [
+      47,
+      0
+    ],
+    [
+      47,
+      1
+    ],
+    [
+      47,
+      2
+    ],
+    [
+      47,
+      20
+    ],
+    [
+      47,
+      21
+    ],
+    [
+      47,
+      22
+    ],
+    [
+      47,
+      23
+    ],
+    [
+      47,
+      24
+    ],
+    [
+      48,
+      0
+    ],
+    [
+      48,
+      1
+    ],
+    [
+      48,
+      2
+    ],
+    [
+      48,
+      3
+    ],
+    [
+      48,
+      4
+    ],
+    [
+      48,
+      22
+    ],
+    [
+      48,
+      23
+    ],
+    [
+      48,
+      24
+    ],
+    [
+      50,
+      0
+    ],
+    [
+      50,
+      1
+    ],
+    [
+      50,
+      2
+    ],
+    [
+      50,
+      3
+    ],
+    [
+      50,
+      4
+    ],
+    [
+      50,
+      5
+    ],
+    [
+      50,
+      7
+    ],
+    [
+      50,
+      12
+    ],
+    [
+      50,
+      13
+    ],
+    [
+      50,
+      14
+    ],
+    [
+      50,
+      17
+    ],
+    [
+      50,
+      19
+    ],
+    [
+      50,
+      20
+    ],
+    [
+      50,
+      21
+    ],
+    [
+      50,
+      22
+    ],
+    [
+      50,
+      23
+    ],
+    [
+      50,
+      24
+    ],
+    [
+      51,
+      15
+    ],
+    [
+      51,
+      16
+    ],
+    [
+      51,
+      17
+    ],
+    [
+      51,
+      18
+    ],
+    [
+      51,
+      19
+    ],
+    [
+      51,
+      22
+    ],
+    [
+      51,
+      23
+    ],
+    [
+      51,
+      24
+    ],
+    [
+      52,
+      2
+    ],
+    [
+      52,
+      7
+    ],
+    [
+      52,
+      12
+    ],
+    [
+      52,
+      17
+    ],
+    [
+      52,
+      22
+    ],
+    [
+      53,
+      0
+    ],
+    [
+      53,
+      1
+    ],
+    [
+      53,
+      2
+    ],
+    [
+      53,
+      3
+    ],
+    [
+      53,
+      4
+    ],
+    [
+      54,
+      0
+    ],
+    [
+      54,
+      1
+    ],
+    [
+      54,
+      2
+    ],
+    [
+      54,
+      5
+    ],
+    [
+      54,
+      6
+    ],
+    [
+      54,
+      7
+    ],
+    [
+      54,
+      13
+    ],
+    [
+      54,
+      14
+    ],
+    [
+      56,
+      2
+    ],
+    [
+      56,
+      7
+    ],
+    [
+      56,
+      11
+    ],
+    [
+      56,
+      12
+    ],
+    [
+      56,
+      13
+    ],
+    [
+      56,
+      17
+    ],
+    [
+      57,
+      0
+    ],
+    [
+      57,
+      1
+    ],
+    [
+      57,
+      2
+    ],
+    [
+      57,
+      3
+    ],
+    [
+      57,
+      4
+    ],
+    [
+      57,
+      5
+    ],
+    [
+      57,
+      6
+    ],
+    [
+      57,
+      7
+    ],
+    [
+      58,
+      2
+    ],
+    [
+      58,
+      7
+    ],
+    [
+      58,
+      12
+    ],
+    [
+      58,
+      17
+    ],
+    [
+      58,
+      22
+    ],
+    [
+      58,
+      24
+    ],
+    [
+      59,
+      24
+    ],
+    [
+      60,
+      2
+    ],
+    [
+      60,
+      4
+    ],
+    [
+      60,
+      12
+    ],
+    [
+      60,
+      14
+    ],
+    [
+      60,
+      24
+    ],
+    [
+      62,
+      4
+    ],
+    [
+      62,
+      9
+    ],
+    [
+      62,
+      14
+    ],
+    [
+      62,
+      19
+    ],
+    [
+      62,
+      24
+    ],
+    [
+      63,
+      0
+    ],
+    [
+      63,
+      1
+    ],
+    [
+      63,
+      2
+    ],
+    [
+      63,
+      3
+    ],
+    [
+      63,
+      21
+    ],
+    [
+      63,
+      22
+    ],
+    [
+      63,
+      23
+    ],
+    [
+      63,
+      24
+    ],
+    [
+      64,
+      18
+    ],
+    [
+      64,
+      19
+    ],
+    [
+      64,
+      20
+    ],
+    [
+      64,
+      21
+    ],
+    [
+      64,
+      22
+    ],
+    [
+      64,
+      23
+    ],
+    [
+      64,
+      24
+    ],
+    [
+      65,
+      20
+    ],
+    [
+      65,
+      21
+    ],
+    [
+      65,
+      22
+    ],
+    [
+      65,
+      23
+    ],
+    [
+      65,
+      24
+    ],
+    [
+      66,
+      0
+    ],
+    [
+      66,
+      1
+    ],
+    [
+      66,
+      20
+    ],
+    [
+      66,
+      21
+    ],
+    [
+      66,
+      22
+    ],
+    [
+      66,
+      23
+    ],
+    [
+      66,
+      24
+    ],
+    [
+      67,
+      0
+    ],
+    [
+      67,
+      1
+    ],
+    [
+      67,
+      2
+    ],
+    [
+      67,
+      3
+    ],
+    [
+      67,
+      4
+    ],
+    [
+      67,
+      22
+    ],
+    [
+      67,
+      23
+    ],
+    [
+      67,
+      24
+    ],
+    [
+      68,
+      2
+    ],
+    [
+      68,
+      7
+    ],
+    [
+      68,
+      12
+    ],
+    [
+      68,
+      17
+    ],
+    [
+      68,
+      22
+    ],
+    [
+      69,
+      0
+    ],
+    [
+      69,
+      1
+    ],
+    [
+      69,
+      2
+    ],
+    [
+      69,
+      24
+    ],
+    [
+      70,
+      0
+    ],
+    [
+      70,
+      1
+    ],
+    [
+      70,
+      2
+    ],
+    [
+      70,
+      23
+    ],
+    [
+      70,
+      24
+    ],
+    [
+      71,
+      2
+    ],
+    [
+      71,
+      7
+    ],
+    [
+      71,
+      12
+    ],
+    [
+      71,
+      17
+    ],
+    [
+      71,
+      22
+    ]
+  ],
+  "course_conflicts": [
+    [
+      1,
+      8,
+      9,
+      10,
+      24
+    ],
+    [
+      0,
+      4,
+      8,
+      9,
+      11,
+      13,
+      43,
+      52,
+      53,
+      54,
+      55
+    ],
+    [
+      3,
+      5,
+      6,
+      41,
+      42,
+      44,
+      46,
+      66
+    ],
+    [
+      2,
+      5,
+      6,
+      22,
+      35,
+      50,
+      65,
+      66,
+      67
+    ],
+    [
+      1,
+      13,
+      45,
+      52,
+      53,
+      54,
+      55
+    ],
+    [
+      2,
+      3,
+      6,
+      41,
+      42,
+      44,
+      46,
+      66
+    ],
+    [
+      2,
+      3,
+      5,
+      66
+    ],
+    [],
+    [
+      0,
+      1,
+      9,
+      10,
+      21
+    ],
+    [
+      0,
+      1,
+      8,
+      10,
+      12
+    ],
+    [
+      0,
+      8,
+      9
+    ],
+    [
+      1,
+      12,
+      13,
+      47,
+      52,
+      56
+    ],
+    [
+      9,
+      11,
+      52,
+      54,
+      55,
+      56
+    ],
+    [
+      1,
+      4,
+      11,
+      47,
+      52,
+      57
+    ],
+    [],
+    [
+      16,
+      17,
+      18
+    ],
+    [
+      15,
+      17,
+      18
+    ],
+    [
+      15,
+      16,
+      18,
+      28,
+      48,
+      51,
+      62,
+      65
+    ],
+    [
+      15,
+      16,
+      17
+    ],
+    [
+      20,
+      21,
+      22,
+      35,
+      62,
+      63,
+      64,
+      65
+    ],
+    [
+      19,
+      21,
+      22,
+      48,
+      49,
+      63,
+      64
+    ],
+    [
+      8,
+      19,
+      20,
+      48,
+      49,
+      62,
+      63,
+      64
+    ],
+    [
+      3,
+      19,
+      20,
+      28,
+      48,
+      49,
+      50,
+      51,
+      59,
+      62,
+      63,
+      64,
+      65,
+      67
+    ],
+    [],
+    [
+      0,
+      25,
+      26,
+      27,
+      30,
+      31,
+      32
+    ],
+    [
+      24,
+      26,
+      27,
+      30,
+      31
+    ],
+    [
+      24,
+      25,
+      27,
+      30,
+      31,
+      32
+    ],
+    [
+      24,
+      25,
+      26,
+      30
+    ],
+    [
+      17,
+      22,
+      35,
+      46,
+      50,
+      51,
+      65,
+      67
+    ],
+    [],
+    [
+      24,
+      25,
+      26,
+      27,
+      31,
+      32
+    ],
+    [
+      24,
+      25,
+      26,
+      30,
+      32
+    ],
+    [
+      24,
+      26,
+      30,
+      31
+    ],
+    [
+      34,
+      35,
+      50
+    ],
+    [
+      33,
+      35,
+      50
+    ],
+    [
+      3,
+      19,
+      28,
+      33,
+      34,
+      50,
+      59,
+      65,
+      66,
+      67,
+      68,
+      69
+    ],
+    [
+      37,
+      38,
+      39,
+      40
+    ],
+    [
+      36,
+      38,
+      39,
+      40
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      2,
+      5,
+      42,
+      43,
+      44,
+      45,
+      46,
+      66
+    ],
+    [
+      2,
+      5,
+      41,
+      43,
+      44,
+      45,
+      46,
+      66
+    ],
+    [
+      1,
+      41,
+      42,
+      45,
+      46
+    ],
+    [
+      2,
+      5,
+      41,
+      42,
+      46,
+      66
+    ],
+    [
+      4,
+      41,
+      42,
+      43,
+      46
+    ],
+    [
+      2,
+      5,
+      28,
+      41,
+      42,
+      43,
+      44,
+      45,
+      66
+    ],
+    [
+      11,
+      13,
+      53,
+      55,
+      57
+    ],
+    [
+      17,
+      20,
+      21,
+      22,
+      49,
+      51,
+      62,
+      64,
+      65,
+      67
+    ],
+    [
+      20,
+      21,
+      22,
+      48,
+      62
+    ],
+    [
+      3,
+      22,
+      28,
+      33,
+      34,
+      35,
+      59,
+      65
+    ],
+    [
+      17,
+      22,
+      28,
+      48,
+      62,
+      65
+    ],
+    [
+      1,
+      4,
+      11,
+      12,
+      13,
+      53,
+      54,
+      55,
+      56,
+      58
+    ],
+    [
+      1,
+      4,
+      47,
+      52,
+      54,
+      55,
+      57
+    ],
+    [
+      1,
+      4,
+      12,
+      52,
+      53,
+      55,
+      57
+    ],
+    [
+      1,
+      4,
+      12,
+      47,
+      52,
+      53,
+      54,
+      57
+    ],
+    [
+      11,
+      12,
+      52,
+      57,
+      58,
+      59
+    ],
+    [
+      13,
+      47,
+      53,
+      54,
+      55,
+      56,
+      58
+    ],
+    [
+      52,
+      56,
+      57,
+      60,
+      61
+    ],
+    [
+      22,
+      35,
+      50,
+      56,
+      60,
+      61,
+      65,
+      67,
+      69,
+      70,
+      71
+    ],
+    [
+      58,
+      59,
+      61
+    ],
+    [
+      58,
+      59,
+      60
+    ],
+    [
+      17,
+      19,
+      21,
+      22,
+      48,
+      49,
+      51,
+      63,
+      64,
+      65,
+      67
+    ],
+    [
+      19,
+      20,
+      21,
+      22,
+      62,
+      64
+    ],
+    [
+      19,
+      20,
+      21,
+      22,
+      48,
+      62,
+      63,
+      67
+    ],
+    [
+      3,
+      17,
+      19,
+      22,
+      28,
+      35,
+      48,
+      50,
+      51,
+      59,
+      62,
+      66,
+      67,
+      68
+    ],
+    [
+      2,
+      3,
+      5,
+      6,
+      35,
+      41,
+      42,
+      44,
+      46,
+      65,
+      68
+    ],
+    [
+      3,
+      22,
+      28,
+      35,
+      48,
+      59,
+      62,
+      64,
+      65
+    ],
+    [
+      35,
+      65,
+      66,
+      69
+    ],
+    [
+      35,
+      59,
+      68
+    ],
+    [
+      59,
+      71
+    ],
+    [
+      59,
+      70
+    ]
+  ],
+  "course_curricula": [
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      8,
+      48,
+      49,
+      50
+    ],
+    [
+      5,
+      29
+    ],
+    [
+      5,
+      21,
+      45
+    ],
+    [
+      6,
+      48,
+      49,
+      50
+    ],
+    [
+      5,
+      29
+    ],
+    [
+      5
+    ],
+    [
+      3
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      7
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      30
+    ],
+    [
+      6,
+      8,
+      32
+    ],
+    [
+      10
+    ],
+    [
+      11,
+      16
+    ],
+    [
+      11,
+      16
+    ],
+    [
+      11,
+      41,
+      42,
+      43
+    ],
+    [
+      11,
+      16
+    ],
+    [
+      12,
+      13,
+      14,
+      55,
+      61
+    ],
+    [
+      12,
+      13,
+      14,
+      56,
+      57,
+      58
+    ],
+    [
+      14,
+      36,
+      37,
+      40
+    ],
+    [
+      13,
+      17,
+      18,
+      19,
+      38,
+      39,
+      44,
+      45,
+      46,
+      57,
+      58,
+      62,
+      63,
+      64
+    ],
+    [
+      15
+    ],
+    [
+      20,
+      25
+    ],
+    [
+      20
+    ],
+    [
+      20,
+      25
+    ],
+    [
+      20
+    ],
+    [
+      19,
+      23,
+      43,
+      46
+    ],
+    [
+      24
+    ],
+    [
+      20,
+      25
+    ],
+    [
+      25
+    ],
+    [
+      25
+    ],
+    [
+      26
+    ],
+    [
+      26
+    ],
+    [
+      21,
+      22,
+      23,
+      26,
+      59,
+      60,
+      61,
+      65
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      27,
+      28,
+      29
+    ],
+    [
+      27,
+      28,
+      29
+    ],
+    [
+      28
+    ],
+    [
+      29
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      27,
+      28,
+      29
+    ],
+    [
+      32,
+      33,
+      34
+    ],
+    [
+      18,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      57,
+      58
+    ],
+    [
+      39,
+      40,
+      58
+    ],
+    [
+      26,
+      44,
+      45,
+      46
+    ],
+    [
+      41,
+      42,
+      43
+    ],
+    [
+      6,
+      8,
+      9,
+      48,
+      49,
+      50
+    ],
+    [
+      34,
+      48,
+      49
+    ],
+    [
+      30,
+      31,
+      48
+    ],
+    [
+      30,
+      31,
+      33,
+      48
+    ],
+    [
+      9,
+      51,
+      52
+    ],
+    [
+      31,
+      32,
+      33,
+      34,
+      51
+    ],
+    [
+      51,
+      53
+    ],
+    [
+      22,
+      44,
+      47,
+      52,
+      54,
+      63,
+      67
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      17,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      42,
+      55
+    ],
+    [
+      12,
+      13,
+      14,
+      55
+    ],
+    [
+      12,
+      35,
+      37,
+      38,
+      56,
+      57,
+      64
+    ],
+    [
+      17,
+      18,
+      19,
+      21,
+      22,
+      23,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      59,
+      60,
+      61
+    ],
+    [
+      5,
+      29,
+      59
+    ],
+    [
+      17,
+      18,
+      19,
+      21,
+      22,
+      23,
+      62,
+      63,
+      64
+    ],
+    [
+      59,
+      60,
+      65
+    ],
+    [
+      47,
+      65
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      66,
+      67
+    ]
+  ],
+  "room_constraints_count": 0,
+  "min_daily_lectures": 0,
+  "max_daily_lectures": 5
+}

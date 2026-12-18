@@ -1,0 +1,22 @@
+{
+  "solver": "bfs",
+  "instance": "comp21",
+  "seed": 0,
+  "threads": 1,
+  "status": "MEMORY",
+  "feasible": false,
+  "hard_violations": 327,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 12.378791699999965,
+  "model_build_seconds": 0.1371089000003849,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 3428310,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "memory_limit",
+  "notes": null
+}

@@ -1,0 +1,73 @@
+{
+  "solver": "csp_direct_ls",
+  "instance": "comp03",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 7298,
+  "soft_breakdown": {
+    "room_capacity": 6631,
+    "min_working_days": 460,
+    "curriculum_compactness": 102,
+    "room_stability": 105
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 2.9653642000000673,
+  "model_build_seconds": 0.0,
+  "first_feasible_seconds": 1.6777114999999867,
+  "nodes_or_iters": 261,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [
+    [
+      1.6777,
+      7417
+    ],
+    [
+      1.7591,
+      7416
+    ],
+    [
+      1.8326,
+      7415
+    ],
+    [
+      1.9394,
+      7414
+    ],
+    [
+      2.0284,
+      7413
+    ],
+    [
+      2.1495,
+      7358
+    ],
+    [
+      2.2744,
+      7356
+    ],
+    [
+      2.4616,
+      7355
+    ],
+    [
+      2.6262,
+      7350
+    ],
+    [
+      2.7712,
+      7348
+    ],
+    [
+      2.9644,
+      7298
+    ]
+  ],
+  "extra": {
+    "ls_moves": 10
+  }
+}

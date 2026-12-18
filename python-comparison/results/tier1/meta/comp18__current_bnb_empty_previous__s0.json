@@ -1,0 +1,32 @@
+{
+  "solver": "current_bnb_empty_previous",
+  "instance": "comp18",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 1527,
+  "soft_breakdown": {
+    "room_capacity": 1090,
+    "min_working_days": 355,
+    "curriculum_compactness": 64,
+    "room_stability": 18
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.04409359999954,
+  "model_build_seconds": 0.19480180000027758,
+  "first_feasible_seconds": 28.954174900000908,
+  "nodes_or_iters": 6201,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [
+    [
+      28.954174900000908,
+      1527
+    ]
+  ],
+  "termination_reason": "time_limit",
+  "notes": "repair_schedule with previous={} : objective reduces to utility"
+}

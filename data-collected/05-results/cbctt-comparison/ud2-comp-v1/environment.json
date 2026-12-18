@@ -1,0 +1,32 @@
+{
+ "created_utc": "2026-12-16T17:02:42.759871+00:00",
+ "python_executable": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\BTL-IT3160\\du_an_xep_thoi_khoa_bieu\\.venv\\Scripts\\python.exe",
+ "python_version": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+ "runner_python_version": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "machine": "AMD64",
+ "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+ "cpu_count": 20,
+ "total_ram_bytes": 16873545728,
+ "git_head": "57e399326635b88554f57622531bcca662b409de",
+ "git_dirty": true,
+ "git_status_sha256": "d2570e86ccb480d1e0c9dd317a896b1d3c5031097a173300dc1082bd6507b1a0",
+ "source_snapshot_sha256": "a3f92890a0aef7d50c3ced27267248481b12b067f878c5ddec2baf5757a493ba",
+ "memory_probe_available": true,
+ "memory_probe_kind": "working_set_win32",
+ "sample_interval_s": 0.01,
+ "hard_memory_factor": 1.0,
+ "hard_timeout_grace_s": 2.0,
+ "hard_timeout_grace_fraction": 0.5,
+ "definitions": {
+  "search_wall_time": "legacy: from solve(); UD2: input loading + domains + objective/heuristic precompute + search (budgeted)",
+  "worker_wall_time": "in-process: module imports + load + solve + validate + export",
+  "total_wall_time": "end-to-end runner-measured process spawn->exit incl. interpreter start-up",
+  "sampled_process_rss_bytes": "max of supervisor samples of absolute child working set/RSS; includes interpreter baseline; may miss short peaks",
+  "peak_memory": "OS-tracked process peak working set (see memory_metric); N/A if unavailable",
+  "generated_nodes": "root + conflict-free children stored (baselines); N/A for current methods",
+  "expanded_nodes": "popped non-goal nodes whose successors were generated; N/A for current",
+  "attempted_assignments": "candidate values tried (current: core value_attempts/nodes)",
+  "constraint_checks": "pairwise conflict() calls by successor generation (heuristic checks separate); current: native core counter incl. FC/viability filtering"
+ }
+}

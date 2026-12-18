@@ -1,0 +1,22 @@
+{
+  "solver": "min_conflicts",
+  "instance": "comp12",
+  "seed": 2,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 218,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.00123249999979,
+  "model_build_seconds": 0.2484145999997054,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 11911,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": "Incomplete local search; no infeasibility or global optimality proof. No solver warm start."
+}

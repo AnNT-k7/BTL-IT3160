@@ -1,0 +1,25 @@
+{
+  "solver": "csp_mrv_fc",
+  "instance": "comp10",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 5762,
+  "soft_breakdown": {
+    "room_capacity": 4832,
+    "min_working_days": 560,
+    "curriculum_compactness": 174,
+    "room_stability": 196
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 0.008058,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": 0.006129,
+  "nodes_or_iters": 370,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [[0.006129, 5762]]
+}

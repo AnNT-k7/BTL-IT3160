@@ -1,0 +1,32 @@
+{
+  "solver": "current_with_local_improvement",
+  "instance": "comp06",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 7164,
+  "soft_breakdown": {
+    "room_capacity": 6158,
+    "min_working_days": 575,
+    "curriculum_compactness": 254,
+    "room_stability": 177
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.0817562999996,
+  "model_build_seconds": 0.15313759999980903,
+  "first_feasible_seconds": 10.2315822999999,
+  "nodes_or_iters": 369,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [
+    [
+      10.2315822999999,
+      7164
+    ]
+  ],
+  "termination_reason": "time_limit",
+  "notes": null
+}

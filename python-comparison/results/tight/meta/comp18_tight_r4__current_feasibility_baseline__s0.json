@@ -1,0 +1,22 @@
+{
+  "solver": "current_feasibility_baseline",
+  "instance": "comp18_tight_r4",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 138,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 30.00145100000009,
+  "model_build_seconds": 0.17464459999996507,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 1054621,
+  "backtracks": 25981,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": null
+}

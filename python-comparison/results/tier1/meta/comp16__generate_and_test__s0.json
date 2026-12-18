@@ -1,0 +1,22 @@
+{
+  "solver": "generate_and_test",
+  "instance": "comp16",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 366,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.00286949999918,
+  "model_build_seconds": 0.14100299999972776,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 591090,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": "Complete feasibility search; first solution only."
+}

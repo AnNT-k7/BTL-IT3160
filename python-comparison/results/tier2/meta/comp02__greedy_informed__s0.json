@@ -1,0 +1,22 @@
+{
+  "solver": "greedy_informed",
+  "instance": "comp02",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 283,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 180.04859130000023,
+  "model_build_seconds": 0.3174435999999332,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 227265,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": null
+}

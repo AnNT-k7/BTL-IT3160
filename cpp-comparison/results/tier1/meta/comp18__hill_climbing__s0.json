@@ -1,0 +1,25 @@
+{
+  "solver": "hill_climbing",
+  "instance": "comp18",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 180,
+  "soft_breakdown": {
+    "room_capacity": 0,
+    "min_working_days": 65,
+    "curriculum_compactness": 102,
+    "room_stability": 13
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.003183,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": 55.598149,
+  "nodes_or_iters": 0,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [[55.598149, 208], [55.725685, 207], [55.862286, 206], [56.063650, 205], [56.319778, 202], [56.578179, 201], [56.782440, 200], [57.045676, 199], [57.279729, 198], [57.552896, 194], [57.812736, 192], [58.097957, 191], [58.300719, 190], [58.532100, 189], [58.824872, 188], [59.037489, 187], [59.354110, 186], [59.645556, 185], [59.647539, 184], [59.650128, 183], [59.652887, 182], [59.954945, 180]]
+}

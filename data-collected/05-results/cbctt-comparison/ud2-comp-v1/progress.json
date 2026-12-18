@@ -1,0 +1,17 @@
+{
+ "consumed_wall_seconds": 17394.994340700283,
+ "invocations": [
+  {
+   "started_utc": "2026-12-16T17:02:43.124476+00:00",
+   "jobs_run": 466,
+   "stop_reason": null
+  },
+  {
+   "started_utc": "2026-12-17T02:25:04.012318+00:00",
+   "jobs_run": 1339,
+   "stop_reason": "complete",
+   "remaining_jobs": 0,
+   "finished_utc": "2026-12-17T06:00:43.200770+00:00"
+  }
+ ]
+}

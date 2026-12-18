@@ -1,0 +1,22 @@
+{
+  "solver": "current_with_local_improvement",
+  "instance": "comp05",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 152,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.00271650000013,
+  "model_build_seconds": 0.13905950000025769,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 13874,
+  "backtracks": 1455,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": null
+}

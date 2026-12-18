@@ -1,0 +1,46 @@
+{
+  "solver": "dom_wdeg",
+  "instance": "comp03",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 430,
+  "soft_breakdown": {
+    "room_capacity": 0,
+    "min_working_days": 220,
+    "curriculum_compactness": 186,
+    "room_stability": 24
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.000382,
+  "model_build_seconds": 0.0,
+  "first_feasible_seconds": 0.04433,
+  "nodes_or_iters": 608669,
+  "backtracks": 300281,
+  "restarts": 165,
+  "history": [
+    [
+      0.04433,
+      644
+    ],
+    [
+      0.096872,
+      548
+    ],
+    [
+      0.876876,
+      496
+    ],
+    [
+      0.930711,
+      489
+    ],
+    [
+      4.239287,
+      430
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "solver": "simulated_annealing",
+  "instance": "comp10",
+  "seed": 2,
+  "threads": 1,
+  "status": "NO_SOLUTION",
+  "feasible": false,
+  "hard_violations": 370,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 3.559264,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 0,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": []
+}

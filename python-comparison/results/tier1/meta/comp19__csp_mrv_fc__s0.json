@@ -1,0 +1,32 @@
+{
+  "solver": "csp_mrv_fc",
+  "instance": "comp19",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 6987,
+  "soft_breakdown": {
+    "room_capacity": 6211,
+    "min_working_days": 485,
+    "curriculum_compactness": 152,
+    "room_stability": 139
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 9.597107900000083,
+  "model_build_seconds": 0.12269960000048741,
+  "first_feasible_seconds": 9.53999560000102,
+  "nodes_or_iters": 277,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [
+    [
+      9.53999560000102,
+      6987
+    ]
+  ],
+  "termination_reason": "goal",
+  "notes": "Complete feasibility search; first solution only."
+}

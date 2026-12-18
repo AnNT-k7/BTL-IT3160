@@ -1,0 +1,33 @@
+{
+  "solver": "milp",
+  "instance": "comp08",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 4685,
+  "soft_breakdown": {
+    "room_capacity": 3795,
+    "min_working_days": 550,
+    "curriculum_compactness": 202,
+    "room_stability": 138
+  },
+  "best_bound": 0.0,
+  "mip_gap": 1.0,
+  "elapsed_seconds": 59.53385619999972,
+  "model_build_seconds": 0.41927690000011353,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 1,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [
+    [
+      59.5339,
+      4685
+    ]
+  ],
+  "extra": {
+    "milp_backend": "SCIP"
+  }
+}

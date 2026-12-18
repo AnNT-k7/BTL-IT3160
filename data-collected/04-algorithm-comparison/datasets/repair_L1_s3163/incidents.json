@@ -1,9 +1,0 @@
-[
-  {
-    "session_id": "SYN:S000",
-    "kind": "room_outage_and_teacher_restriction",
-    "old_day": "T2",
-    "old_start": 1,
-    "room": "SYN:R0"
-  }
-]

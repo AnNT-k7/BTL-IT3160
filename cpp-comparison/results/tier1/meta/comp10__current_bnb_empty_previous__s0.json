@@ -1,0 +1,25 @@
+{
+  "solver": "current_bnb_empty_previous",
+  "instance": "comp10",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 6178,
+  "soft_breakdown": {
+    "room_capacity": 5256,
+    "min_working_days": 550,
+    "curriculum_compactness": 180,
+    "room_stability": 192
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.004340,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": 0.060610,
+  "nodes_or_iters": 0,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [[0.060610, 6184], [0.060635, 6183], [0.060658, 6181], [0.060700, 6180], [0.069124, 6179], [27.374201, 6178]]
+}

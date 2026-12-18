@@ -1,0 +1,25 @@
+{
+  "solver": "local_beam",
+  "instance": "comp11",
+  "seed": 2,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 1112,
+  "soft_breakdown": {
+    "room_capacity": 953,
+    "min_working_days": 25,
+    "curriculum_compactness": 74,
+    "room_stability": 60
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 180.001493,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": 179.969532,
+  "nodes_or_iters": 0,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [[179.969532, 1157], [179.969558, 1146], [179.970120, 1117], [179.970280, 1113], [179.987906, 1112]]
+}

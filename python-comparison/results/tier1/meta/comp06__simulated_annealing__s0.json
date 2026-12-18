@@ -1,0 +1,22 @@
+{
+  "solver": "simulated_annealing",
+  "instance": "comp06",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 361,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.001548800000364,
+  "model_build_seconds": 0.14446120000002338,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 23459,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": "Incomplete local search; no infeasibility or global optimality proof. No solver warm start."
+}

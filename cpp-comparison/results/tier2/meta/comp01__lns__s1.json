@@ -1,0 +1,25 @@
+{
+  "solver": "lns",
+  "instance": "comp01",
+  "seed": 1,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 5,
+  "soft_breakdown": {
+    "room_capacity": 4,
+    "min_working_days": 0,
+    "curriculum_compactness": 0,
+    "room_stability": 1
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 180.000701,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": 0.000671,
+  "nodes_or_iters": 733623,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [[0.000671, 384], [0.000928, 355], [0.001370, 231], [0.001632, 198], [0.002748, 51], [0.003842, 37], [0.003959, 35], [0.004821, 27], [0.027715, 26], [0.035787, 19], [0.216275, 18], [0.216498, 17], [1.377223, 16], [4.785692, 13], [15.685719, 12], [39.695028, 10], [93.621933, 8], [106.933368, 7], [128.750493, 6], [144.242590, 5]]
+}

@@ -1,0 +1,20 @@
+{
+  "solver": "astar_informed",
+  "instance": "comp14",
+  "seed": 0,
+  "threads": 1,
+  "status": "MEMORY",
+  "feasible": false,
+  "hard_violations": 275,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 8.155867,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 0,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": []
+}

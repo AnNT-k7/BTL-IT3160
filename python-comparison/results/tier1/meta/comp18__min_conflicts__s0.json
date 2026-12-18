@@ -1,0 +1,32 @@
+{
+  "solver": "min_conflicts",
+  "instance": "comp18",
+  "seed": 0,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 486,
+  "soft_breakdown": {
+    "room_capacity": 224,
+    "min_working_days": 85,
+    "curriculum_compactness": 154,
+    "room_stability": 23
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.008299899999656,
+  "model_build_seconds": 0.13964790000045468,
+  "first_feasible_seconds": 11.871172400000432,
+  "nodes_or_iters": 48219,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [
+    [
+      11.871172400000432,
+      486
+    ]
+  ],
+  "termination_reason": "time_limit",
+  "notes": "Incomplete local search; no infeasibility or global optimality proof. No solver warm start."
+}

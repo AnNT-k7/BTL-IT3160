@@ -1,0 +1,25 @@
+{
+  "solver": "min_conflicts",
+  "instance": "comp07_tight_r18",
+  "seed": 2,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 3736,
+  "soft_breakdown": {
+    "room_capacity": 2860,
+    "min_working_days": 200,
+    "curriculum_compactness": 452,
+    "room_stability": 224
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 3.888278,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": 3.887062,
+  "nodes_or_iters": 0,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [[3.887062, 3736]]
+}

@@ -1,6 +1,0 @@
-{
-  "origin": "GENERATED_LEGACY",
-  "source": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\BTL-IT3160\\du_an_xep_thoi_khoa_bieu\\data\\repair_demo",
-  "rule": "Existing simulated fixture copied unchanged except previous.csv kept outside search input.",
-  "before_rule": "DERIVED synthetic before-state: copy after input and remove room_unavailability cells only. Same sessions, teacher availability, rooms and locks. Unchanged fixture has no incident."
-}

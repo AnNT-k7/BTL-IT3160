@@ -1,0 +1,22 @@
+{
+  "solver": "local_beam",
+  "instance": "comp05_tight_p5",
+  "seed": 2,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 152,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 30.000606300000072,
+  "model_build_seconds": 0.27746969999861903,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 8768,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": "Incomplete local search; no infeasibility or global optimality proof. No solver warm start."
+}

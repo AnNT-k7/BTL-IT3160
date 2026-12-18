@@ -1,0 +1,94 @@
+{
+  "returncode": 0,
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-26.04",
+    "--exec",
+    "timeout",
+    "--kill-after=5s",
+    "60s",
+    "/mnt/e/.IT2-02-k70/20261/Intro-AI/Project-IT3160/BTL-IT3160/research/cbctt-2026/build/bin/ctt",
+    "--main::instance",
+    "/mnt/e/.IT2-02-k70/20261/Intro-AI/Project-IT3160/BTL-IT3160/research/cbctt-2026/vendor/cb-ctt/instances/comp/comp01.ectt",
+    "--main::method",
+    "BHC-KSA",
+    "--main::seed",
+    "1",
+    "--main::output_file",
+    "/mnt/e/.IT2-02-k70/20261/Intro-AI/Project-IT3160/BTL-IT3160/research/cbctt-2026/results/windows-smoke-seed1/schedule.sol",
+    "--KSA::start_temperature",
+    "5.394",
+    "--KSA::min_temperature",
+    "0.069",
+    "--KSA::cooling_rate",
+    "0.988",
+    "--KSA::neighbors_accepted_ratio",
+    "0.133",
+    "--main::mwd_bias",
+    "0.202",
+    "--main::critical_course_bias",
+    "0.122",
+    "--main::critical_course_threshold",
+    "3",
+    "--main::stability_bias",
+    "0.146",
+    "--main::swap_bias",
+    "0.803",
+    "--KSA::max_evaluations",
+    "10000"
+  ],
+  "seed": 1,
+  "wall_seconds": 4.193787400000019,
+  "instance": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\BTL-IT3160\\research\\cbctt-2026\\vendor\\cb-ctt\\instances\\comp\\comp01.ectt",
+  "instance_sha256": "faa68acef81e0c636b3d8c4c7b8b4d3facda1ade9b701869fb8e04e24d0ea866",
+  "binary_sha256": "6bdbbd7463eff740dbd5239e7e33fbbc98a9cc3dc5b44698288064b4d067a0e7",
+  "sources": {
+    "paper": "https://doi.org/10.1016/j.cor.2026.107621",
+    "solver": {
+      "url": "https://github.com/iolab-uniud/cb-ctt.git",
+      "commit": "9cb3eb63040241fd1954ba49abcaba64461702f6",
+      "license": "CC-BY-4.0"
+    },
+    "easylocal": {
+      "url": "https://bitbucket.org/satt/easylocal-3.git",
+      "branch": "no_output",
+      "commit": "cc951564bb53074923fa6620fa9860153de465ff"
+    },
+    "irace": {
+      "version": "4.2.0",
+      "url": "https://cran.r-project.org/src/contrib/Archive/irace/irace_4.2.0.tar.gz",
+      "sha256": "58cfe6487141981a79411557e709061ffafca15a36289a71dd4e50a8afe4a7b1",
+      "role": "Offline parameter tuning; not needed to run the scheduling solver"
+    }
+  },
+  "validation": {
+    "feasible": true,
+    "hard_violations": 0,
+    "hard_components": {
+      "lecture_count": 0,
+      "unavailability": 0,
+      "room_occupancy": 0,
+      "teacher_conflicts": 0,
+      "same_course_overlap": 0,
+      "curriculum_conflicts": 0
+    },
+    "soft_components": {
+      "room_capacity": 4,
+      "room_stability": 2,
+      "min_working_days": 0,
+      "isolated_lectures": 0
+    },
+    "cost": 6,
+    "claimed_cost": 6,
+    "cost_matches": true,
+    "lectures": 160,
+    "formulation": "ITC2007 UD2",
+    "ignored_extensions": [
+      "ROOM_CONSTRAINTS",
+      "daily_bounds",
+      "double_lectures"
+    ]
+  },
+  "status": "FEASIBLE"
+}

@@ -1,0 +1,20 @@
+{
+  "solver": "csp_period_mrv",
+  "instance": "comp05_tight_r5",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 152,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 30.000012,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 41853424,
+  "backtracks": 23069080,
+  "restarts": 1,
+  "history": []
+}

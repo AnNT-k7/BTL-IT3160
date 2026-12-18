@@ -1,0 +1,32 @@
+{
+  "solver": "simulated_annealing",
+  "instance": "comp01",
+  "seed": 2,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 1112,
+  "soft_breakdown": {
+    "room_capacity": 995,
+    "min_working_days": 0,
+    "curriculum_compactness": 58,
+    "room_stability": 59
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 110.99147159999939,
+  "model_build_seconds": 0.1589760999995633,
+  "first_feasible_seconds": 20.123354599999402,
+  "nodes_or_iters": 200000,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [
+    [
+      20.123354599999402,
+      1112
+    ]
+  ],
+  "termination_reason": "local_search_finished",
+  "notes": "Incomplete local search; no infeasibility or global optimality proof. No solver warm start."
+}

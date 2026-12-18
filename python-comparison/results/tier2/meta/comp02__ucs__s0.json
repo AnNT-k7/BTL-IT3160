@@ -1,0 +1,22 @@
+{
+  "solver": "ucs",
+  "instance": "comp02",
+  "seed": 0,
+  "threads": 1,
+  "status": "MEMORY",
+  "feasible": false,
+  "hard_violations": 283,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 11.813243100000363,
+  "model_build_seconds": 0.2620241000004171,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 1620225,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "memory_limit",
+  "notes": null
+}

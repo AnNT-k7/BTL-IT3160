@@ -1,0 +1,27 @@
+solver,label,runs,feasible_pct,optimal_pct,mean_best_cost,mean_median_cost,mean_norm_gap_pct,avg_rank,median_ttff_s,mean_wall_s,avg_room_cap,avg_min_days,avg_curr_comp,avg_room_stab
+csp_direct_ls,CSP Direct + LS,21,81.0,0.0,5772.65,5772.65,16367.34,8.76,4.6801,20.54,5004.1,480.6,161.4,126.6
+csp_period_mrv,CSP Period (MRV+Deg),21,95.2,0.0,787.45,787.45,3336.01,5.74,0.045,3.28,36.5,440.2,280.8,29.9
+dom_wdeg,dom/wdeg,63,100.0,0.0,446.24,460.95,1400.62,4.1,0.1488,60.38,23.3,211.7,193.0,32.2
+tabu,Tabu Search,63,100.0,0.0,131.29,142.33,62.73,2.0,0.0512,60.39,0.5,60.6,75.9,5.4
+alns,ALNS (adaptive LNS),63,100.0,0.0,143.52,155.76,79.89,2.57,0.0589,60.56,0.9,42.1,95.2,18.0
+lns,LNS (plain),63,100.0,0.0,123.76,133.14,52.25,1.43,0.0228,60.19,0.4,49.9,76.4,7.2
+milp,MILP (SCIP),21,38.1,0.0,2131.88,2131.88,4247.4,13.12,,60.85,1632.0,238.8,159.2,101.9
+current_feasibility,Ours: core MRV+degree+FC,21,81.0,0.0,5870.35,5870.35,17524.97,10.83,7.1625,18.32,5088.8,491.5,162.5,127.6
+current_with_local_improvement,Ours: core + local improvement,21,81.0,0.0,5803.76,5803.76,16416.74,9.48,9.0188,57.6,5029.1,487.4,160.7,126.6
+current_feasibility_baseline,Ours: plain backtracking,21,9.5,0.0,1266.5,1266.5,74714.22,17.1,0.7348,54.47,910.5,297.5,44.0,14.5
+current_bnb_empty_previous,Ours: branch and bound,21,4.8,0.0,1527.0,1527.0,1398.04,17.83,28.9542,60.14,1090.0,355.0,64.0,18.0
+csp_mrv_fc,Ours: MRV+FC (comparison module),21,81.0,0.0,5870.35,5870.35,17524.97,10.83,11.9473,20.93,5088.8,491.5,162.5,127.6
+csp_mrv_fc_lcv,Ours: MRV+FC+LCV,21,0.0,0.0,,,,18.12,,60.11,,,,
+csp_mac,Ours: MAC (AC-3),21,0.0,0.0,,,,18.12,,60.11,,,,
+csp_mac_lcv,Ours: MAC+LCV,21,0.0,0.0,,,,18.12,,60.11,,,,
+generate_and_test,Ours: generate and test,21,0.0,0.0,,,,18.12,,60.16,,,,
+bfs,Ours: BFS,21,0.0,0.0,,,,18.12,,14.07,,,,
+dfs,Ours: DFS,21,9.5,0.0,1266.5,1266.5,74714.22,17.1,1.032,54.49,910.5,297.5,44.0,14.5
+ucs,Ours: UCS,21,0.0,0.0,,,,18.12,,10.99,,,,
+astar_informed,Ours: A*,21,0.0,0.0,,,,18.12,,60.14,,,,
+greedy_informed,Ours: Greedy best-first,21,0.0,0.0,,,,18.12,,60.13,,,,
+hill_climbing,Ours: hill climbing,63,0.0,0.0,,,,18.12,,60.1,,,,
+simulated_annealing,Ours: simulated annealing,63,20.6,0.0,1256.67,1334.0,11608.8,14.45,17.3879,60.11,774.1,48.8,184.0,84.7
+local_beam,Ours: local beam,63,0.0,0.0,,,,18.12,,60.1,,,,
+genetic_algorithm,Ours: genetic algorithm,63,0.0,0.0,,,,18.12,,60.1,,,,
+min_conflicts,Ours: min-conflicts,63,14.3,0.0,679.67,734.0,26770.92,16.36,14.9289,60.44,594.1,32.2,92.2,40.4

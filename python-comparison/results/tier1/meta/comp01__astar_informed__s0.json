@@ -1,0 +1,22 @@
+{
+  "solver": "astar_informed",
+  "instance": "comp01",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 160,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.04169409999986,
+  "model_build_seconds": 0.3329459000001407,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 70842,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": null
+}

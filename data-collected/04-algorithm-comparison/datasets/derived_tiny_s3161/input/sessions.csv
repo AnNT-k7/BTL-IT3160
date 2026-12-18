@@ -1,4 +1,0 @@
-session_id,course_id,teacher_id,group_id,size,duration,room_type
-SYN:S000,SYN:C0,SYN:T5,SYN:G5,144,2,normal
-SYN:S001,SYN:C1,SYN:T0,SYN:G0,72,2,normal
-SYN:S002,SYN:C2,SYN:T4,SYN:G2,36,2,normal

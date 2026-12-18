@@ -1,0 +1,22 @@
+{
+  "solver": "generate_and_test",
+  "instance": "comp10_tight_r15",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 370,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 30.003450500000326,
+  "model_build_seconds": 0.27360370000133116,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 279350,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": "Complete feasibility search; first solution only."
+}

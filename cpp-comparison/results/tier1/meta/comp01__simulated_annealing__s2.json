@@ -1,0 +1,25 @@
+{
+  "solver": "simulated_annealing",
+  "instance": "comp01",
+  "seed": 2,
+  "threads": 1,
+  "status": "FEASIBLE",
+  "feasible": true,
+  "hard_violations": 0,
+  "soft_cost": 1145,
+  "soft_breakdown": {
+    "room_capacity": 1015,
+    "min_working_days": 15,
+    "curriculum_compactness": 52,
+    "room_stability": 63
+  },
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 0.878929,
+  "model_build_seconds": 0.000000,
+  "first_feasible_seconds": 0.183946,
+  "nodes_or_iters": 0,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [[0.183946, 1295], [0.185427, 1278], [0.188493, 1276], [0.190163, 1274], [0.190509, 1233], [0.191475, 1231], [0.192169, 1229], [0.194902, 1228], [0.194942, 1153], [0.195025, 1145]]
+}

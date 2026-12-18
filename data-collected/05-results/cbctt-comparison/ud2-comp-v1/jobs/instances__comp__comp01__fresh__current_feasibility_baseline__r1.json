@@ -1,0 +1,42 @@
+{
+ "job_id": "instances__comp__comp01__fresh__current_feasibility_baseline__r1",
+ "run_id": "ud2-comp-v1",
+ "instance": {
+  "instance_id": "instances__comp__comp01",
+  "task_type": "fresh",
+  "input_path": "../../data-collected/08-cbctt-2026/instances/comp/comp01.ectt",
+  "input_format": "ectt",
+  "dataset_origin": "author_raw",
+  "tier": "comp",
+  "family": "comp",
+  "expected": "UNKNOWN",
+  "dataset_hash": "faa68acef81e0c636b3d8c4c7b8b4d3facda1ade9b701869fb8e04e24d0ea866",
+  "dataset_hash_format": "sha256-file",
+  "lectures": 160,
+  "courses": 30,
+  "normalization_log": []
+ },
+ "base_dir": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\BTL-IT3160\\algorithm-comparison",
+ "configuration": "current_feasibility_baseline",
+ "algorithm": "current_feasibility_baseline",
+ "heuristic": null,
+ "task_type": "fresh",
+ "repeat": 1,
+ "order_index": 366,
+ "time_limit": 10.0,
+ "memory_limit_mb": 512.0,
+ "change_costs": null,
+ "options": {
+  "max_steps": 10000,
+  "restarts": 10,
+  "beam_width": 10,
+  "population_size": 30,
+  "mutation_rate": 0.1,
+  "seed": 3161
+ },
+ "schedule_path": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\data-collected\\05-results\\cbctt-comparison\\ud2-comp-v1\\schedules\\current_feasibility_baseline\\instances__comp__comp01__fresh__current_feasibility_baseline__r1.csv",
+ "schedule_path_rel": "schedules/current_feasibility_baseline/instances__comp__comp01__fresh__current_feasibility_baseline__r1.csv",
+ "first_schedule_path": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\data-collected\\05-results\\cbctt-comparison\\ud2-comp-v1\\schedules\\current_feasibility_baseline\\instances__comp__comp01__fresh__current_feasibility_baseline__r1.first.csv",
+ "first_schedule_path_rel": "schedules/current_feasibility_baseline/instances__comp__comp01__fresh__current_feasibility_baseline__r1.first.csv",
+ "result_path": "E:\\.IT2-02-k70\\20261\\Intro-AI\\Project-IT3160\\data-collected\\05-results\\cbctt-comparison\\ud2-comp-v1\\results\\instances__comp__comp01__fresh__current_feasibility_baseline__r1.json"
+}

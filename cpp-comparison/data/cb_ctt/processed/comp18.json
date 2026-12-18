@@ -1,0 +1,4703 @@
+{
+  "name": "comp18",
+  "days": 6,
+  "periods_per_day": 6,
+  "total_periods": 36,
+  "courses": [
+    {
+      "idx": 0,
+      "course_id": "LET-STO-StoMed2",
+      "teacher_id": "t000",
+      "teacher_idx": 0,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 10,
+      "double_lectures": 0
+    },
+    {
+      "idx": 1,
+      "course_id": "LET-STO-StoMed1",
+      "teacher_id": "t001",
+      "teacher_idx": 1,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 140,
+      "double_lectures": 0
+    },
+    {
+      "idx": 2,
+      "course_id": "LET-ITA-LinIta",
+      "teacher_id": "t002",
+      "teacher_idx": 2,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 60,
+      "double_lectures": 0
+    },
+    {
+      "idx": 3,
+      "course_id": "LET-ITA-LetIta2",
+      "teacher_id": "t003",
+      "teacher_idx": 3,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 90,
+      "double_lectures": 0
+    },
+    {
+      "idx": 4,
+      "course_id": "LET-ITA-EleLinGenFil",
+      "teacher_id": "t004",
+      "teacher_idx": 4,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 80,
+      "double_lectures": 0
+    },
+    {
+      "idx": 5,
+      "course_id": "LET-GEO-StoCriCin",
+      "teacher_id": "t005",
+      "teacher_idx": 5,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 10,
+      "double_lectures": 0
+    },
+    {
+      "idx": 6,
+      "course_id": "LET-GEO-Geo2",
+      "teacher_id": "t006",
+      "teacher_idx": 6,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 30,
+      "double_lectures": 0
+    },
+    {
+      "idx": 7,
+      "course_id": "LET-GEO-Geo1",
+      "teacher_id": "t007",
+      "teacher_idx": 7,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 80,
+      "double_lectures": 0
+    },
+    {
+      "idx": 8,
+      "course_id": "LET-FIL-StoSci",
+      "teacher_id": "t008",
+      "teacher_idx": 8,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 40,
+      "double_lectures": 0
+    },
+    {
+      "idx": 9,
+      "course_id": "LET-FIL-Est",
+      "teacher_id": "t009",
+      "teacher_idx": 9,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 50,
+      "double_lectures": 0
+    },
+    {
+      "idx": 10,
+      "course_id": "LET-CST-StoRom",
+      "teacher_id": "t010",
+      "teacher_idx": 10,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 60,
+      "double_lectures": 0
+    },
+    {
+      "idx": 11,
+      "course_id": "LET-CST-StoGre",
+      "teacher_id": "t011",
+      "teacher_idx": 11,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 40,
+      "double_lectures": 0
+    },
+    {
+      "idx": 12,
+      "course_id": "LET-CST-EpiLat",
+      "teacher_id": "t012",
+      "teacher_idx": 12,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 20,
+      "double_lectures": 0
+    },
+    {
+      "idx": 13,
+      "course_id": "LET-CLE-LinLetGre2",
+      "teacher_id": "t013",
+      "teacher_idx": 13,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 10,
+      "double_lectures": 0
+    },
+    {
+      "idx": 14,
+      "course_id": "LET-CLE-LinLat",
+      "teacher_id": "t014",
+      "teacher_idx": 14,
+      "num_lectures": 2,
+      "min_working_days": 2,
+      "num_students": 80,
+      "double_lectures": 0
+    },
+    {
+      "idx": 15,
+      "course_id": "LET-CLE-LinGre",
+      "teacher_id": "t015",
+      "teacher_idx": 15,
+      "num_lectures": 2,
+      "min_working_days": 2,
+      "num_students": 40,
+      "double_lectures": 0
+    },
+    {
+      "idx": 16,
+      "course_id": "LET-CLE-Glo",
+      "teacher_id": "t016",
+      "teacher_idx": 16,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 40,
+      "double_lectures": 0
+    },
+    {
+      "idx": 17,
+      "course_id": "LET-CLE-FilCla",
+      "teacher_id": "t017",
+      "teacher_idx": 17,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 20,
+      "double_lectures": 0
+    },
+    {
+      "idx": 18,
+      "course_id": "CBC-LIB-StoLibSta",
+      "teacher_id": "t018",
+      "teacher_idx": 18,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 40,
+      "double_lectures": 0
+    },
+    {
+      "idx": 19,
+      "course_id": "CBC-LIB-StoBib",
+      "teacher_id": "t019",
+      "teacher_idx": 19,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 40,
+      "double_lectures": 0
+    },
+    {
+      "idx": 20,
+      "course_id": "CBC-LIB-PalLat",
+      "teacher_id": "t020",
+      "teacher_idx": 20,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 60,
+      "double_lectures": 0
+    },
+    {
+      "idx": 21,
+      "course_id": "CBC-LIB-InfDoc",
+      "teacher_id": "t021",
+      "teacher_idx": 21,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 50,
+      "double_lectures": 0
+    },
+    {
+      "idx": 22,
+      "course_id": "CBC-LIB-Cod",
+      "teacher_id": "t022",
+      "teacher_idx": 22,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 50,
+      "double_lectures": 0
+    },
+    {
+      "idx": 23,
+      "course_id": "CBC-LIB-ArcSpe",
+      "teacher_id": "t023",
+      "teacher_idx": 23,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 30,
+      "double_lectures": 0
+    },
+    {
+      "idx": 24,
+      "course_id": "CBC-LIB-Arc",
+      "teacher_id": "t024",
+      "teacher_idx": 24,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 30,
+      "double_lectures": 0
+    },
+    {
+      "idx": 25,
+      "course_id": "CBC-ART-StoTecFot",
+      "teacher_id": "t025",
+      "teacher_idx": 25,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 20,
+      "double_lectures": 0
+    },
+    {
+      "idx": 26,
+      "course_id": "CBC-ART-StoTecArt",
+      "teacher_id": "t026",
+      "teacher_idx": 26,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 10,
+      "double_lectures": 0
+    },
+    {
+      "idx": 27,
+      "course_id": "CBC-ART-StoRes",
+      "teacher_id": "t027",
+      "teacher_idx": 27,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 20,
+      "double_lectures": 0
+    },
+    {
+      "idx": 28,
+      "course_id": "CBC-ART-StoProArtCulMatMed",
+      "teacher_id": "t028",
+      "teacher_idx": 28,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 10,
+      "double_lectures": 0
+    },
+    {
+      "idx": 29,
+      "course_id": "CBC-ART-StoMus",
+      "teacher_id": "t029",
+      "teacher_idx": 29,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 40,
+      "double_lectures": 0
+    },
+    {
+      "idx": 30,
+      "course_id": "CBC-ART-StoDisGra",
+      "teacher_id": "t030",
+      "teacher_idx": 30,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 10,
+      "double_lectures": 0
+    },
+    {
+      "idx": 31,
+      "course_id": "CBC-ART-StoCriCin",
+      "teacher_id": "t031",
+      "teacher_idx": 31,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 20,
+      "double_lectures": 0
+    },
+    {
+      "idx": 32,
+      "course_id": "CBC-ART-StoCriArt",
+      "teacher_id": "t032",
+      "teacher_idx": 32,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 20,
+      "double_lectures": 0
+    },
+    {
+      "idx": 33,
+      "course_id": "CBC-ART-StoArcMed",
+      "teacher_id": "t033",
+      "teacher_idx": 33,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 10,
+      "double_lectures": 0
+    },
+    {
+      "idx": 34,
+      "course_id": "CBC-ART-StoArcCon",
+      "teacher_id": "t034",
+      "teacher_idx": 34,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 60,
+      "double_lectures": 0
+    },
+    {
+      "idx": 35,
+      "course_id": "CBC-ART-SocArt",
+      "teacher_id": "t035",
+      "teacher_idx": 35,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 30,
+      "double_lectures": 0
+    },
+    {
+      "idx": 36,
+      "course_id": "CBC-ART-MatCarCosResEdiSto",
+      "teacher_id": "t036",
+      "teacher_idx": 36,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 60,
+      "double_lectures": 0
+    },
+    {
+      "idx": 37,
+      "course_id": "CBC-ART-EleInfSciCatBenCul",
+      "teacher_id": "t037",
+      "teacher_idx": 37,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 20,
+      "double_lectures": 0
+    },
+    {
+      "idx": 38,
+      "course_id": "CBC-ART-ArcStoArtMusA",
+      "teacher_id": "t038",
+      "teacher_idx": 38,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 20,
+      "double_lectures": 0
+    },
+    {
+      "idx": 39,
+      "course_id": "CBC-ARC-TopRilMonAnt",
+      "teacher_id": "t039",
+      "teacher_idx": 39,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 40,
+      "double_lectures": 0
+    },
+    {
+      "idx": 40,
+      "course_id": "CBC-ARC-Palantro",
+      "teacher_id": "t040",
+      "teacher_idx": 40,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 10,
+      "double_lectures": 0
+    },
+    {
+      "idx": 41,
+      "course_id": "CBC-ARC-MatTecAppArc",
+      "teacher_id": "t041",
+      "teacher_idx": 41,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 40,
+      "double_lectures": 0
+    },
+    {
+      "idx": 42,
+      "course_id": "CBC-ARC-LinLat",
+      "teacher_id": "t042",
+      "teacher_idx": 42,
+      "num_lectures": 2,
+      "min_working_days": 2,
+      "num_students": 50,
+      "double_lectures": 0
+    },
+    {
+      "idx": 43,
+      "course_id": "CBC-ARC-Geo1",
+      "teacher_id": "t043",
+      "teacher_idx": 43,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 50,
+      "double_lectures": 0
+    },
+    {
+      "idx": 44,
+      "course_id": "CBC-ARC-EtrAntIta",
+      "teacher_id": "t044",
+      "teacher_idx": 44,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 20,
+      "double_lectures": 0
+    },
+    {
+      "idx": 45,
+      "course_id": "CBC-ARC-ArcCriMed",
+      "teacher_id": "t045",
+      "teacher_idx": 45,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 20,
+      "double_lectures": 0
+    },
+    {
+      "idx": 46,
+      "course_id": "CBC-ARC-ArcCla2",
+      "teacher_id": "t046",
+      "teacher_idx": 46,
+      "num_lectures": 3,
+      "min_working_days": 3,
+      "num_students": 10,
+      "double_lectures": 0
+    }
+  ],
+  "rooms": [
+    {
+      "idx": 0,
+      "room_id": "r1",
+      "capacity": 150,
+      "building": 0
+    },
+    {
+      "idx": 1,
+      "room_id": "r10",
+      "capacity": 130,
+      "building": 0
+    },
+    {
+      "idx": 2,
+      "room_id": "rC1",
+      "capacity": 28,
+      "building": 0
+    },
+    {
+      "idx": 3,
+      "room_id": "rC2",
+      "capacity": 20,
+      "building": 0
+    },
+    {
+      "idx": 4,
+      "room_id": "rL",
+      "capacity": 65,
+      "building": 1
+    },
+    {
+      "idx": 5,
+      "room_id": "rM",
+      "capacity": 60,
+      "building": 1
+    },
+    {
+      "idx": 6,
+      "room_id": "rN",
+      "capacity": 40,
+      "building": 1
+    },
+    {
+      "idx": 7,
+      "room_id": "rO",
+      "capacity": 30,
+      "building": 1
+    },
+    {
+      "idx": 8,
+      "room_id": "rVL",
+      "capacity": 20,
+      "building": 1
+    }
+  ],
+  "curricula": [
+    {
+      "idx": 0,
+      "curriculum_id": "q000",
+      "course_indices": [
+        4,
+        14,
+        1,
+        7
+      ]
+    },
+    {
+      "idx": 1,
+      "curriculum_id": "q001",
+      "course_indices": [
+        2,
+        3,
+        24
+      ]
+    },
+    {
+      "idx": 2,
+      "curriculum_id": "q002",
+      "course_indices": [
+        2,
+        3,
+        22
+      ]
+    },
+    {
+      "idx": 3,
+      "curriculum_id": "q003",
+      "course_indices": [
+        2,
+        3,
+        20
+      ]
+    },
+    {
+      "idx": 4,
+      "curriculum_id": "q004",
+      "course_indices": [
+        2,
+        3,
+        18
+      ]
+    },
+    {
+      "idx": 5,
+      "curriculum_id": "q005",
+      "course_indices": [
+        29,
+        9
+      ]
+    },
+    {
+      "idx": 6,
+      "curriculum_id": "q006",
+      "course_indices": [
+        4,
+        7,
+        15,
+        14
+      ]
+    },
+    {
+      "idx": 7,
+      "curriculum_id": "q007",
+      "course_indices": [
+        16,
+        3,
+        11
+      ]
+    },
+    {
+      "idx": 8,
+      "curriculum_id": "q008",
+      "course_indices": [
+        17,
+        13,
+        10
+      ]
+    },
+    {
+      "idx": 9,
+      "curriculum_id": "q010",
+      "course_indices": [
+        3,
+        11,
+        10
+      ]
+    },
+    {
+      "idx": 10,
+      "curriculum_id": "q011",
+      "course_indices": [
+        12,
+        17,
+        39
+      ]
+    },
+    {
+      "idx": 11,
+      "curriculum_id": "q012",
+      "course_indices": [
+        12,
+        16,
+        39
+      ]
+    },
+    {
+      "idx": 12,
+      "curriculum_id": "q014",
+      "course_indices": [
+        6,
+        3
+      ]
+    },
+    {
+      "idx": 13,
+      "curriculum_id": "q015",
+      "course_indices": [
+        6,
+        2,
+        8,
+        29
+      ]
+    },
+    {
+      "idx": 14,
+      "curriculum_id": "q016",
+      "course_indices": [
+        6,
+        2,
+        8,
+        5
+      ]
+    },
+    {
+      "idx": 15,
+      "curriculum_id": "q018",
+      "course_indices": [
+        24,
+        3,
+        20
+      ]
+    },
+    {
+      "idx": 16,
+      "curriculum_id": "q019",
+      "course_indices": [
+        8,
+        0,
+        10
+      ]
+    },
+    {
+      "idx": 17,
+      "curriculum_id": "q020",
+      "course_indices": [
+        4,
+        7,
+        14,
+        11
+      ]
+    },
+    {
+      "idx": 18,
+      "curriculum_id": "q022",
+      "course_indices": [
+        4,
+        7,
+        14,
+        10
+      ]
+    },
+    {
+      "idx": 19,
+      "curriculum_id": "q023",
+      "course_indices": [
+        3,
+        8,
+        1
+      ]
+    },
+    {
+      "idx": 20,
+      "curriculum_id": "q024",
+      "course_indices": [
+        45,
+        9
+      ]
+    },
+    {
+      "idx": 21,
+      "curriculum_id": "q025",
+      "course_indices": [
+        43,
+        42,
+        1,
+        38
+      ]
+    },
+    {
+      "idx": 22,
+      "curriculum_id": "q026",
+      "course_indices": [
+        43,
+        42,
+        1,
+        28
+      ]
+    },
+    {
+      "idx": 23,
+      "curriculum_id": "q027",
+      "course_indices": [
+        43,
+        42,
+        1,
+        33
+      ]
+    },
+    {
+      "idx": 24,
+      "curriculum_id": "q028",
+      "course_indices": [
+        37,
+        27,
+        32,
+        38
+      ]
+    },
+    {
+      "idx": 25,
+      "curriculum_id": "q029",
+      "course_indices": [
+        37,
+        27,
+        32,
+        30
+      ]
+    },
+    {
+      "idx": 26,
+      "curriculum_id": "q030",
+      "course_indices": [
+        36,
+        29,
+        9,
+        34
+      ]
+    },
+    {
+      "idx": 27,
+      "curriculum_id": "q031",
+      "course_indices": [
+        36,
+        29,
+        35,
+        34
+      ]
+    },
+    {
+      "idx": 28,
+      "curriculum_id": "q032",
+      "course_indices": [
+        36,
+        31,
+        9,
+        34
+      ]
+    },
+    {
+      "idx": 29,
+      "curriculum_id": "q033",
+      "course_indices": [
+        36,
+        31,
+        35,
+        34
+      ]
+    },
+    {
+      "idx": 30,
+      "curriculum_id": "q034",
+      "course_indices": [
+        36,
+        25,
+        9,
+        34
+      ]
+    },
+    {
+      "idx": 31,
+      "curriculum_id": "q035",
+      "course_indices": [
+        36,
+        25,
+        35,
+        34
+      ]
+    },
+    {
+      "idx": 32,
+      "curriculum_id": "q036",
+      "course_indices": [
+        11,
+        43,
+        42,
+        40
+      ]
+    },
+    {
+      "idx": 33,
+      "curriculum_id": "q037",
+      "course_indices": [
+        10,
+        39,
+        15,
+        46
+      ]
+    },
+    {
+      "idx": 34,
+      "curriculum_id": "q038",
+      "course_indices": [
+        10,
+        39,
+        15,
+        45
+      ]
+    },
+    {
+      "idx": 35,
+      "curriculum_id": "q039",
+      "course_indices": [
+        41,
+        44,
+        16
+      ]
+    },
+    {
+      "idx": 36,
+      "curriculum_id": "q040",
+      "course_indices": [
+        41,
+        44,
+        21
+      ]
+    },
+    {
+      "idx": 37,
+      "curriculum_id": "q041",
+      "course_indices": [
+        41,
+        1,
+        16
+      ]
+    },
+    {
+      "idx": 38,
+      "curriculum_id": "q042",
+      "course_indices": [
+        41,
+        1,
+        21
+      ]
+    },
+    {
+      "idx": 39,
+      "curriculum_id": "q043",
+      "course_indices": [
+        24,
+        43,
+        42,
+        1
+      ]
+    },
+    {
+      "idx": 40,
+      "curriculum_id": "q044",
+      "course_indices": [
+        20,
+        23,
+        26
+      ]
+    },
+    {
+      "idx": 41,
+      "curriculum_id": "q045",
+      "course_indices": [
+        20,
+        21
+      ]
+    },
+    {
+      "idx": 42,
+      "curriculum_id": "q046",
+      "course_indices": [
+        20,
+        18
+      ]
+    },
+    {
+      "idx": 43,
+      "curriculum_id": "q047",
+      "course_indices": [
+        20,
+        1
+      ]
+    },
+    {
+      "idx": 44,
+      "curriculum_id": "q048",
+      "course_indices": [
+        23,
+        22
+      ]
+    },
+    {
+      "idx": 45,
+      "curriculum_id": "q049",
+      "course_indices": [
+        23,
+        19
+      ]
+    },
+    {
+      "idx": 46,
+      "curriculum_id": "q050",
+      "course_indices": [
+        21,
+        22
+      ]
+    },
+    {
+      "idx": 47,
+      "curriculum_id": "q051",
+      "course_indices": [
+        21,
+        19
+      ]
+    },
+    {
+      "idx": 48,
+      "curriculum_id": "q052",
+      "course_indices": [
+        18,
+        22
+      ]
+    },
+    {
+      "idx": 49,
+      "curriculum_id": "q053",
+      "course_indices": [
+        18,
+        19
+      ]
+    },
+    {
+      "idx": 50,
+      "curriculum_id": "q054",
+      "course_indices": [
+        1,
+        22
+      ]
+    },
+    {
+      "idx": 51,
+      "curriculum_id": "q055",
+      "course_indices": [
+        1,
+        19
+      ]
+    }
+  ],
+  "lectures": [
+    {
+      "idx": 0,
+      "course_idx": 0,
+      "order_in_course": 0
+    },
+    {
+      "idx": 1,
+      "course_idx": 0,
+      "order_in_course": 1
+    },
+    {
+      "idx": 2,
+      "course_idx": 0,
+      "order_in_course": 2
+    },
+    {
+      "idx": 3,
+      "course_idx": 1,
+      "order_in_course": 0
+    },
+    {
+      "idx": 4,
+      "course_idx": 1,
+      "order_in_course": 1
+    },
+    {
+      "idx": 5,
+      "course_idx": 1,
+      "order_in_course": 2
+    },
+    {
+      "idx": 6,
+      "course_idx": 2,
+      "order_in_course": 0
+    },
+    {
+      "idx": 7,
+      "course_idx": 2,
+      "order_in_course": 1
+    },
+    {
+      "idx": 8,
+      "course_idx": 2,
+      "order_in_course": 2
+    },
+    {
+      "idx": 9,
+      "course_idx": 3,
+      "order_in_course": 0
+    },
+    {
+      "idx": 10,
+      "course_idx": 3,
+      "order_in_course": 1
+    },
+    {
+      "idx": 11,
+      "course_idx": 3,
+      "order_in_course": 2
+    },
+    {
+      "idx": 12,
+      "course_idx": 4,
+      "order_in_course": 0
+    },
+    {
+      "idx": 13,
+      "course_idx": 4,
+      "order_in_course": 1
+    },
+    {
+      "idx": 14,
+      "course_idx": 4,
+      "order_in_course": 2
+    },
+    {
+      "idx": 15,
+      "course_idx": 5,
+      "order_in_course": 0
+    },
+    {
+      "idx": 16,
+      "course_idx": 5,
+      "order_in_course": 1
+    },
+    {
+      "idx": 17,
+      "course_idx": 5,
+      "order_in_course": 2
+    },
+    {
+      "idx": 18,
+      "course_idx": 6,
+      "order_in_course": 0
+    },
+    {
+      "idx": 19,
+      "course_idx": 6,
+      "order_in_course": 1
+    },
+    {
+      "idx": 20,
+      "course_idx": 6,
+      "order_in_course": 2
+    },
+    {
+      "idx": 21,
+      "course_idx": 7,
+      "order_in_course": 0
+    },
+    {
+      "idx": 22,
+      "course_idx": 7,
+      "order_in_course": 1
+    },
+    {
+      "idx": 23,
+      "course_idx": 7,
+      "order_in_course": 2
+    },
+    {
+      "idx": 24,
+      "course_idx": 8,
+      "order_in_course": 0
+    },
+    {
+      "idx": 25,
+      "course_idx": 8,
+      "order_in_course": 1
+    },
+    {
+      "idx": 26,
+      "course_idx": 8,
+      "order_in_course": 2
+    },
+    {
+      "idx": 27,
+      "course_idx": 9,
+      "order_in_course": 0
+    },
+    {
+      "idx": 28,
+      "course_idx": 9,
+      "order_in_course": 1
+    },
+    {
+      "idx": 29,
+      "course_idx": 9,
+      "order_in_course": 2
+    },
+    {
+      "idx": 30,
+      "course_idx": 10,
+      "order_in_course": 0
+    },
+    {
+      "idx": 31,
+      "course_idx": 10,
+      "order_in_course": 1
+    },
+    {
+      "idx": 32,
+      "course_idx": 10,
+      "order_in_course": 2
+    },
+    {
+      "idx": 33,
+      "course_idx": 11,
+      "order_in_course": 0
+    },
+    {
+      "idx": 34,
+      "course_idx": 11,
+      "order_in_course": 1
+    },
+    {
+      "idx": 35,
+      "course_idx": 11,
+      "order_in_course": 2
+    },
+    {
+      "idx": 36,
+      "course_idx": 12,
+      "order_in_course": 0
+    },
+    {
+      "idx": 37,
+      "course_idx": 12,
+      "order_in_course": 1
+    },
+    {
+      "idx": 38,
+      "course_idx": 12,
+      "order_in_course": 2
+    },
+    {
+      "idx": 39,
+      "course_idx": 13,
+      "order_in_course": 0
+    },
+    {
+      "idx": 40,
+      "course_idx": 13,
+      "order_in_course": 1
+    },
+    {
+      "idx": 41,
+      "course_idx": 13,
+      "order_in_course": 2
+    },
+    {
+      "idx": 42,
+      "course_idx": 14,
+      "order_in_course": 0
+    },
+    {
+      "idx": 43,
+      "course_idx": 14,
+      "order_in_course": 1
+    },
+    {
+      "idx": 44,
+      "course_idx": 15,
+      "order_in_course": 0
+    },
+    {
+      "idx": 45,
+      "course_idx": 15,
+      "order_in_course": 1
+    },
+    {
+      "idx": 46,
+      "course_idx": 16,
+      "order_in_course": 0
+    },
+    {
+      "idx": 47,
+      "course_idx": 16,
+      "order_in_course": 1
+    },
+    {
+      "idx": 48,
+      "course_idx": 16,
+      "order_in_course": 2
+    },
+    {
+      "idx": 49,
+      "course_idx": 17,
+      "order_in_course": 0
+    },
+    {
+      "idx": 50,
+      "course_idx": 17,
+      "order_in_course": 1
+    },
+    {
+      "idx": 51,
+      "course_idx": 17,
+      "order_in_course": 2
+    },
+    {
+      "idx": 52,
+      "course_idx": 18,
+      "order_in_course": 0
+    },
+    {
+      "idx": 53,
+      "course_idx": 18,
+      "order_in_course": 1
+    },
+    {
+      "idx": 54,
+      "course_idx": 18,
+      "order_in_course": 2
+    },
+    {
+      "idx": 55,
+      "course_idx": 19,
+      "order_in_course": 0
+    },
+    {
+      "idx": 56,
+      "course_idx": 19,
+      "order_in_course": 1
+    },
+    {
+      "idx": 57,
+      "course_idx": 19,
+      "order_in_course": 2
+    },
+    {
+      "idx": 58,
+      "course_idx": 20,
+      "order_in_course": 0
+    },
+    {
+      "idx": 59,
+      "course_idx": 20,
+      "order_in_course": 1
+    },
+    {
+      "idx": 60,
+      "course_idx": 20,
+      "order_in_course": 2
+    },
+    {
+      "idx": 61,
+      "course_idx": 21,
+      "order_in_course": 0
+    },
+    {
+      "idx": 62,
+      "course_idx": 21,
+      "order_in_course": 1
+    },
+    {
+      "idx": 63,
+      "course_idx": 21,
+      "order_in_course": 2
+    },
+    {
+      "idx": 64,
+      "course_idx": 22,
+      "order_in_course": 0
+    },
+    {
+      "idx": 65,
+      "course_idx": 22,
+      "order_in_course": 1
+    },
+    {
+      "idx": 66,
+      "course_idx": 22,
+      "order_in_course": 2
+    },
+    {
+      "idx": 67,
+      "course_idx": 23,
+      "order_in_course": 0
+    },
+    {
+      "idx": 68,
+      "course_idx": 23,
+      "order_in_course": 1
+    },
+    {
+      "idx": 69,
+      "course_idx": 23,
+      "order_in_course": 2
+    },
+    {
+      "idx": 70,
+      "course_idx": 24,
+      "order_in_course": 0
+    },
+    {
+      "idx": 71,
+      "course_idx": 24,
+      "order_in_course": 1
+    },
+    {
+      "idx": 72,
+      "course_idx": 24,
+      "order_in_course": 2
+    },
+    {
+      "idx": 73,
+      "course_idx": 25,
+      "order_in_course": 0
+    },
+    {
+      "idx": 74,
+      "course_idx": 25,
+      "order_in_course": 1
+    },
+    {
+      "idx": 75,
+      "course_idx": 25,
+      "order_in_course": 2
+    },
+    {
+      "idx": 76,
+      "course_idx": 26,
+      "order_in_course": 0
+    },
+    {
+      "idx": 77,
+      "course_idx": 26,
+      "order_in_course": 1
+    },
+    {
+      "idx": 78,
+      "course_idx": 26,
+      "order_in_course": 2
+    },
+    {
+      "idx": 79,
+      "course_idx": 27,
+      "order_in_course": 0
+    },
+    {
+      "idx": 80,
+      "course_idx": 27,
+      "order_in_course": 1
+    },
+    {
+      "idx": 81,
+      "course_idx": 27,
+      "order_in_course": 2
+    },
+    {
+      "idx": 82,
+      "course_idx": 28,
+      "order_in_course": 0
+    },
+    {
+      "idx": 83,
+      "course_idx": 28,
+      "order_in_course": 1
+    },
+    {
+      "idx": 84,
+      "course_idx": 28,
+      "order_in_course": 2
+    },
+    {
+      "idx": 85,
+      "course_idx": 29,
+      "order_in_course": 0
+    },
+    {
+      "idx": 86,
+      "course_idx": 29,
+      "order_in_course": 1
+    },
+    {
+      "idx": 87,
+      "course_idx": 29,
+      "order_in_course": 2
+    },
+    {
+      "idx": 88,
+      "course_idx": 30,
+      "order_in_course": 0
+    },
+    {
+      "idx": 89,
+      "course_idx": 30,
+      "order_in_course": 1
+    },
+    {
+      "idx": 90,
+      "course_idx": 30,
+      "order_in_course": 2
+    },
+    {
+      "idx": 91,
+      "course_idx": 31,
+      "order_in_course": 0
+    },
+    {
+      "idx": 92,
+      "course_idx": 31,
+      "order_in_course": 1
+    },
+    {
+      "idx": 93,
+      "course_idx": 31,
+      "order_in_course": 2
+    },
+    {
+      "idx": 94,
+      "course_idx": 32,
+      "order_in_course": 0
+    },
+    {
+      "idx": 95,
+      "course_idx": 32,
+      "order_in_course": 1
+    },
+    {
+      "idx": 96,
+      "course_idx": 32,
+      "order_in_course": 2
+    },
+    {
+      "idx": 97,
+      "course_idx": 33,
+      "order_in_course": 0
+    },
+    {
+      "idx": 98,
+      "course_idx": 33,
+      "order_in_course": 1
+    },
+    {
+      "idx": 99,
+      "course_idx": 33,
+      "order_in_course": 2
+    },
+    {
+      "idx": 100,
+      "course_idx": 34,
+      "order_in_course": 0
+    },
+    {
+      "idx": 101,
+      "course_idx": 34,
+      "order_in_course": 1
+    },
+    {
+      "idx": 102,
+      "course_idx": 34,
+      "order_in_course": 2
+    },
+    {
+      "idx": 103,
+      "course_idx": 35,
+      "order_in_course": 0
+    },
+    {
+      "idx": 104,
+      "course_idx": 35,
+      "order_in_course": 1
+    },
+    {
+      "idx": 105,
+      "course_idx": 35,
+      "order_in_course": 2
+    },
+    {
+      "idx": 106,
+      "course_idx": 36,
+      "order_in_course": 0
+    },
+    {
+      "idx": 107,
+      "course_idx": 36,
+      "order_in_course": 1
+    },
+    {
+      "idx": 108,
+      "course_idx": 36,
+      "order_in_course": 2
+    },
+    {
+      "idx": 109,
+      "course_idx": 37,
+      "order_in_course": 0
+    },
+    {
+      "idx": 110,
+      "course_idx": 37,
+      "order_in_course": 1
+    },
+    {
+      "idx": 111,
+      "course_idx": 37,
+      "order_in_course": 2
+    },
+    {
+      "idx": 112,
+      "course_idx": 38,
+      "order_in_course": 0
+    },
+    {
+      "idx": 113,
+      "course_idx": 38,
+      "order_in_course": 1
+    },
+    {
+      "idx": 114,
+      "course_idx": 38,
+      "order_in_course": 2
+    },
+    {
+      "idx": 115,
+      "course_idx": 39,
+      "order_in_course": 0
+    },
+    {
+      "idx": 116,
+      "course_idx": 39,
+      "order_in_course": 1
+    },
+    {
+      "idx": 117,
+      "course_idx": 39,
+      "order_in_course": 2
+    },
+    {
+      "idx": 118,
+      "course_idx": 40,
+      "order_in_course": 0
+    },
+    {
+      "idx": 119,
+      "course_idx": 40,
+      "order_in_course": 1
+    },
+    {
+      "idx": 120,
+      "course_idx": 40,
+      "order_in_course": 2
+    },
+    {
+      "idx": 121,
+      "course_idx": 41,
+      "order_in_course": 0
+    },
+    {
+      "idx": 122,
+      "course_idx": 41,
+      "order_in_course": 1
+    },
+    {
+      "idx": 123,
+      "course_idx": 41,
+      "order_in_course": 2
+    },
+    {
+      "idx": 124,
+      "course_idx": 42,
+      "order_in_course": 0
+    },
+    {
+      "idx": 125,
+      "course_idx": 42,
+      "order_in_course": 1
+    },
+    {
+      "idx": 126,
+      "course_idx": 43,
+      "order_in_course": 0
+    },
+    {
+      "idx": 127,
+      "course_idx": 43,
+      "order_in_course": 1
+    },
+    {
+      "idx": 128,
+      "course_idx": 43,
+      "order_in_course": 2
+    },
+    {
+      "idx": 129,
+      "course_idx": 44,
+      "order_in_course": 0
+    },
+    {
+      "idx": 130,
+      "course_idx": 44,
+      "order_in_course": 1
+    },
+    {
+      "idx": 131,
+      "course_idx": 44,
+      "order_in_course": 2
+    },
+    {
+      "idx": 132,
+      "course_idx": 45,
+      "order_in_course": 0
+    },
+    {
+      "idx": 133,
+      "course_idx": 45,
+      "order_in_course": 1
+    },
+    {
+      "idx": 134,
+      "course_idx": 45,
+      "order_in_course": 2
+    },
+    {
+      "idx": 135,
+      "course_idx": 46,
+      "order_in_course": 0
+    },
+    {
+      "idx": 136,
+      "course_idx": 46,
+      "order_in_course": 1
+    },
+    {
+      "idx": 137,
+      "course_idx": 46,
+      "order_in_course": 2
+    }
+  ],
+  "unavailable_pairs": [
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      11
+    ],
+    [
+      0,
+      29
+    ],
+    [
+      0,
+      32
+    ],
+    [
+      0,
+      33
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      0,
+      35
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      1,
+      29
+    ],
+    [
+      1,
+      32
+    ],
+    [
+      1,
+      33
+    ],
+    [
+      1,
+      34
+    ],
+    [
+      1,
+      35
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      11
+    ],
+    [
+      2,
+      29
+    ],
+    [
+      2,
+      32
+    ],
+    [
+      2,
+      33
+    ],
+    [
+      2,
+      34
+    ],
+    [
+      2,
+      35
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      11
+    ],
+    [
+      3,
+      29
+    ],
+    [
+      3,
+      32
+    ],
+    [
+      3,
+      33
+    ],
+    [
+      3,
+      34
+    ],
+    [
+      3,
+      35
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      4,
+      17
+    ],
+    [
+      4,
+      18
+    ],
+    [
+      4,
+      19
+    ],
+    [
+      4,
+      20
+    ],
+    [
+      4,
+      21
+    ],
+    [
+      4,
+      22
+    ],
+    [
+      4,
+      23
+    ],
+    [
+      4,
+      24
+    ],
+    [
+      4,
+      25
+    ],
+    [
+      4,
+      26
+    ],
+    [
+      4,
+      27
+    ],
+    [
+      4,
+      28
+    ],
+    [
+      4,
+      29
+    ],
+    [
+      4,
+      30
+    ],
+    [
+      4,
+      31
+    ],
+    [
+      4,
+      32
+    ],
+    [
+      4,
+      33
+    ],
+    [
+      4,
+      34
+    ],
+    [
+      4,
+      35
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      5,
+      27
+    ],
+    [
+      5,
+      28
+    ],
+    [
+      5,
+      29
+    ],
+    [
+      5,
+      30
+    ],
+    [
+      5,
+      31
+    ],
+    [
+      5,
+      32
+    ],
+    [
+      5,
+      33
+    ],
+    [
+      5,
+      34
+    ],
+    [
+      5,
+      35
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      6,
+      29
+    ],
+    [
+      6,
+      32
+    ],
+    [
+      6,
+      33
+    ],
+    [
+      6,
+      34
+    ],
+    [
+      6,
+      35
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      29
+    ],
+    [
+      7,
+      32
+    ],
+    [
+      7,
+      33
+    ],
+    [
+      7,
+      34
+    ],
+    [
+      7,
+      35
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      8,
+      7
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      8,
+      27
+    ],
+    [
+      8,
+      28
+    ],
+    [
+      8,
+      29
+    ],
+    [
+      8,
+      30
+    ],
+    [
+      8,
+      31
+    ],
+    [
+      8,
+      32
+    ],
+    [
+      8,
+      33
+    ],
+    [
+      8,
+      34
+    ],
+    [
+      8,
+      35
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      9,
+      27
+    ],
+    [
+      9,
+      28
+    ],
+    [
+      9,
+      29
+    ],
+    [
+      9,
+      30
+    ],
+    [
+      9,
+      31
+    ],
+    [
+      9,
+      32
+    ],
+    [
+      9,
+      33
+    ],
+    [
+      9,
+      34
+    ],
+    [
+      9,
+      35
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      10,
+      8
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      10,
+      27
+    ],
+    [
+      10,
+      28
+    ],
+    [
+      10,
+      29
+    ],
+    [
+      10,
+      30
+    ],
+    [
+      10,
+      31
+    ],
+    [
+      10,
+      32
+    ],
+    [
+      10,
+      33
+    ],
+    [
+      10,
+      34
+    ],
+    [
+      10,
+      35
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      11,
+      2
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      11,
+      8
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      11,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      11,
+      27
+    ],
+    [
+      11,
+      28
+    ],
+    [
+      11,
+      29
+    ],
+    [
+      11,
+      30
+    ],
+    [
+      11,
+      31
+    ],
+    [
+      11,
+      32
+    ],
+    [
+      11,
+      33
+    ],
+    [
+      11,
+      34
+    ],
+    [
+      11,
+      35
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      12,
+      29
+    ],
+    [
+      12,
+      32
+    ],
+    [
+      12,
+      33
+    ],
+    [
+      12,
+      34
+    ],
+    [
+      12,
+      35
+    ],
+    [
+      13,
+      0
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      13,
+      2
+    ],
+    [
+      13,
+      5
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      13,
+      17
+    ],
+    [
+      13,
+      18
+    ],
+    [
+      13,
+      19
+    ],
+    [
+      13,
+      20
+    ],
+    [
+      13,
+      21
+    ],
+    [
+      13,
+      22
+    ],
+    [
+      13,
+      23
+    ],
+    [
+      13,
+      24
+    ],
+    [
+      13,
+      25
+    ],
+    [
+      13,
+      26
+    ],
+    [
+      13,
+      27
+    ],
+    [
+      13,
+      28
+    ],
+    [
+      13,
+      29
+    ],
+    [
+      13,
+      30
+    ],
+    [
+      13,
+      31
+    ],
+    [
+      13,
+      32
+    ],
+    [
+      13,
+      33
+    ],
+    [
+      13,
+      34
+    ],
+    [
+      13,
+      35
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      14,
+      29
+    ],
+    [
+      14,
+      32
+    ],
+    [
+      14,
+      33
+    ],
+    [
+      14,
+      34
+    ],
+    [
+      14,
+      35
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      15,
+      29
+    ],
+    [
+      15,
+      32
+    ],
+    [
+      15,
+      33
+    ],
+    [
+      15,
+      34
+    ],
+    [
+      15,
+      35
+    ],
+    [
+      16,
+      5
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      16,
+      29
+    ],
+    [
+      16,
+      32
+    ],
+    [
+      16,
+      33
+    ],
+    [
+      16,
+      34
+    ],
+    [
+      16,
+      35
+    ],
+    [
+      17,
+      0
+    ],
+    [
+      17,
+      1
+    ],
+    [
+      17,
+      2
+    ],
+    [
+      17,
+      5
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      17,
+      16
+    ],
+    [
+      17,
+      17
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      17,
+      19
+    ],
+    [
+      17,
+      20
+    ],
+    [
+      17,
+      21
+    ],
+    [
+      17,
+      22
+    ],
+    [
+      17,
+      23
+    ],
+    [
+      17,
+      24
+    ],
+    [
+      17,
+      25
+    ],
+    [
+      17,
+      26
+    ],
+    [
+      17,
+      27
+    ],
+    [
+      17,
+      28
+    ],
+    [
+      17,
+      29
+    ],
+    [
+      17,
+      30
+    ],
+    [
+      17,
+      31
+    ],
+    [
+      17,
+      32
+    ],
+    [
+      17,
+      33
+    ],
+    [
+      17,
+      34
+    ],
+    [
+      17,
+      35
+    ],
+    [
+      18,
+      5
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      18,
+      29
+    ],
+    [
+      18,
+      32
+    ],
+    [
+      18,
+      33
+    ],
+    [
+      18,
+      34
+    ],
+    [
+      18,
+      35
+    ],
+    [
+      19,
+      5
+    ],
+    [
+      19,
+      11
+    ],
+    [
+      19,
+      29
+    ],
+    [
+      19,
+      32
+    ],
+    [
+      19,
+      33
+    ],
+    [
+      19,
+      34
+    ],
+    [
+      19,
+      35
+    ],
+    [
+      20,
+      5
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      20,
+      29
+    ],
+    [
+      20,
+      32
+    ],
+    [
+      20,
+      33
+    ],
+    [
+      20,
+      34
+    ],
+    [
+      20,
+      35
+    ],
+    [
+      21,
+      5
+    ],
+    [
+      21,
+      11
+    ],
+    [
+      21,
+      29
+    ],
+    [
+      21,
+      32
+    ],
+    [
+      21,
+      33
+    ],
+    [
+      21,
+      34
+    ],
+    [
+      21,
+      35
+    ],
+    [
+      22,
+      0
+    ],
+    [
+      22,
+      1
+    ],
+    [
+      22,
+      2
+    ],
+    [
+      22,
+      5
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      22,
+      15
+    ],
+    [
+      22,
+      16
+    ],
+    [
+      22,
+      17
+    ],
+    [
+      22,
+      18
+    ],
+    [
+      22,
+      19
+    ],
+    [
+      22,
+      20
+    ],
+    [
+      22,
+      21
+    ],
+    [
+      22,
+      22
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      22,
+      24
+    ],
+    [
+      22,
+      25
+    ],
+    [
+      22,
+      26
+    ],
+    [
+      22,
+      27
+    ],
+    [
+      22,
+      28
+    ],
+    [
+      22,
+      29
+    ],
+    [
+      22,
+      30
+    ],
+    [
+      22,
+      31
+    ],
+    [
+      22,
+      32
+    ],
+    [
+      22,
+      33
+    ],
+    [
+      22,
+      34
+    ],
+    [
+      22,
+      35
+    ],
+    [
+      23,
+      5
+    ],
+    [
+      23,
+      11
+    ],
+    [
+      23,
+      29
+    ],
+    [
+      23,
+      32
+    ],
+    [
+      23,
+      33
+    ],
+    [
+      23,
+      34
+    ],
+    [
+      23,
+      35
+    ],
+    [
+      24,
+      0
+    ],
+    [
+      24,
+      1
+    ],
+    [
+      24,
+      2
+    ],
+    [
+      24,
+      5
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      24,
+      15
+    ],
+    [
+      24,
+      16
+    ],
+    [
+      24,
+      17
+    ],
+    [
+      24,
+      18
+    ],
+    [
+      24,
+      19
+    ],
+    [
+      24,
+      20
+    ],
+    [
+      24,
+      21
+    ],
+    [
+      24,
+      22
+    ],
+    [
+      24,
+      23
+    ],
+    [
+      24,
+      24
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      24,
+      26
+    ],
+    [
+      24,
+      27
+    ],
+    [
+      24,
+      28
+    ],
+    [
+      24,
+      29
+    ],
+    [
+      24,
+      30
+    ],
+    [
+      24,
+      31
+    ],
+    [
+      24,
+      32
+    ],
+    [
+      24,
+      33
+    ],
+    [
+      24,
+      34
+    ],
+    [
+      24,
+      35
+    ],
+    [
+      25,
+      5
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      25,
+      29
+    ],
+    [
+      25,
+      32
+    ],
+    [
+      25,
+      33
+    ],
+    [
+      25,
+      34
+    ],
+    [
+      25,
+      35
+    ],
+    [
+      26,
+      5
+    ],
+    [
+      26,
+      11
+    ],
+    [
+      26,
+      29
+    ],
+    [
+      26,
+      32
+    ],
+    [
+      26,
+      33
+    ],
+    [
+      26,
+      34
+    ],
+    [
+      26,
+      35
+    ],
+    [
+      27,
+      5
+    ],
+    [
+      27,
+      11
+    ],
+    [
+      27,
+      29
+    ],
+    [
+      27,
+      32
+    ],
+    [
+      27,
+      33
+    ],
+    [
+      27,
+      34
+    ],
+    [
+      27,
+      35
+    ],
+    [
+      28,
+      5
+    ],
+    [
+      28,
+      11
+    ],
+    [
+      28,
+      29
+    ],
+    [
+      28,
+      32
+    ],
+    [
+      28,
+      33
+    ],
+    [
+      28,
+      34
+    ],
+    [
+      28,
+      35
+    ],
+    [
+      29,
+      0
+    ],
+    [
+      29,
+      1
+    ],
+    [
+      29,
+      2
+    ],
+    [
+      29,
+      3
+    ],
+    [
+      29,
+      4
+    ],
+    [
+      29,
+      5
+    ],
+    [
+      29,
+      6
+    ],
+    [
+      29,
+      7
+    ],
+    [
+      29,
+      8
+    ],
+    [
+      29,
+      9
+    ],
+    [
+      29,
+      10
+    ],
+    [
+      29,
+      11
+    ],
+    [
+      29,
+      12
+    ],
+    [
+      29,
+      13
+    ],
+    [
+      29,
+      14
+    ],
+    [
+      29,
+      27
+    ],
+    [
+      29,
+      28
+    ],
+    [
+      29,
+      29
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      29,
+      31
+    ],
+    [
+      29,
+      32
+    ],
+    [
+      29,
+      33
+    ],
+    [
+      29,
+      34
+    ],
+    [
+      29,
+      35
+    ],
+    [
+      30,
+      5
+    ],
+    [
+      30,
+      11
+    ],
+    [
+      30,
+      29
+    ],
+    [
+      30,
+      32
+    ],
+    [
+      30,
+      33
+    ],
+    [
+      30,
+      34
+    ],
+    [
+      30,
+      35
+    ],
+    [
+      31,
+      5
+    ],
+    [
+      31,
+      11
+    ],
+    [
+      31,
+      29
+    ],
+    [
+      31,
+      32
+    ],
+    [
+      31,
+      33
+    ],
+    [
+      31,
+      34
+    ],
+    [
+      31,
+      35
+    ],
+    [
+      32,
+      0
+    ],
+    [
+      32,
+      1
+    ],
+    [
+      32,
+      2
+    ],
+    [
+      32,
+      3
+    ],
+    [
+      32,
+      4
+    ],
+    [
+      32,
+      5
+    ],
+    [
+      32,
+      6
+    ],
+    [
+      32,
+      7
+    ],
+    [
+      32,
+      8
+    ],
+    [
+      32,
+      9
+    ],
+    [
+      32,
+      10
+    ],
+    [
+      32,
+      11
+    ],
+    [
+      32,
+      12
+    ],
+    [
+      32,
+      13
+    ],
+    [
+      32,
+      14
+    ],
+    [
+      32,
+      27
+    ],
+    [
+      32,
+      28
+    ],
+    [
+      32,
+      29
+    ],
+    [
+      32,
+      30
+    ],
+    [
+      32,
+      31
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      32,
+      33
+    ],
+    [
+      32,
+      34
+    ],
+    [
+      32,
+      35
+    ],
+    [
+      33,
+      5
+    ],
+    [
+      33,
+      11
+    ],
+    [
+      33,
+      18
+    ],
+    [
+      33,
+      19
+    ],
+    [
+      33,
+      20
+    ],
+    [
+      33,
+      21
+    ],
+    [
+      33,
+      22
+    ],
+    [
+      33,
+      23
+    ],
+    [
+      33,
+      24
+    ],
+    [
+      33,
+      25
+    ],
+    [
+      33,
+      26
+    ],
+    [
+      33,
+      27
+    ],
+    [
+      33,
+      28
+    ],
+    [
+      33,
+      29
+    ],
+    [
+      33,
+      30
+    ],
+    [
+      33,
+      31
+    ],
+    [
+      33,
+      32
+    ],
+    [
+      33,
+      33
+    ],
+    [
+      33,
+      34
+    ],
+    [
+      33,
+      35
+    ],
+    [
+      34,
+      5
+    ],
+    [
+      34,
+      11
+    ],
+    [
+      34,
+      29
+    ],
+    [
+      34,
+      32
+    ],
+    [
+      34,
+      33
+    ],
+    [
+      34,
+      34
+    ],
+    [
+      34,
+      35
+    ],
+    [
+      35,
+      5
+    ],
+    [
+      35,
+      11
+    ],
+    [
+      35,
+      29
+    ],
+    [
+      35,
+      32
+    ],
+    [
+      35,
+      33
+    ],
+    [
+      35,
+      34
+    ],
+    [
+      35,
+      35
+    ],
+    [
+      36,
+      0
+    ],
+    [
+      36,
+      1
+    ],
+    [
+      36,
+      2
+    ],
+    [
+      36,
+      5
+    ],
+    [
+      36,
+      11
+    ],
+    [
+      36,
+      15
+    ],
+    [
+      36,
+      16
+    ],
+    [
+      36,
+      17
+    ],
+    [
+      36,
+      18
+    ],
+    [
+      36,
+      19
+    ],
+    [
+      36,
+      20
+    ],
+    [
+      36,
+      21
+    ],
+    [
+      36,
+      22
+    ],
+    [
+      36,
+      23
+    ],
+    [
+      36,
+      24
+    ],
+    [
+      36,
+      25
+    ],
+    [
+      36,
+      26
+    ],
+    [
+      36,
+      27
+    ],
+    [
+      36,
+      28
+    ],
+    [
+      36,
+      29
+    ],
+    [
+      36,
+      30
+    ],
+    [
+      36,
+      31
+    ],
+    [
+      36,
+      32
+    ],
+    [
+      36,
+      33
+    ],
+    [
+      36,
+      34
+    ],
+    [
+      36,
+      35
+    ],
+    [
+      37,
+      5
+    ],
+    [
+      37,
+      11
+    ],
+    [
+      37,
+      29
+    ],
+    [
+      37,
+      32
+    ],
+    [
+      37,
+      33
+    ],
+    [
+      37,
+      34
+    ],
+    [
+      37,
+      35
+    ],
+    [
+      38,
+      5
+    ],
+    [
+      38,
+      11
+    ],
+    [
+      38,
+      29
+    ],
+    [
+      38,
+      32
+    ],
+    [
+      38,
+      33
+    ],
+    [
+      38,
+      34
+    ],
+    [
+      38,
+      35
+    ],
+    [
+      39,
+      5
+    ],
+    [
+      39,
+      11
+    ],
+    [
+      39,
+      29
+    ],
+    [
+      39,
+      32
+    ],
+    [
+      39,
+      33
+    ],
+    [
+      39,
+      34
+    ],
+    [
+      39,
+      35
+    ],
+    [
+      40,
+      5
+    ],
+    [
+      40,
+      11
+    ],
+    [
+      40,
+      29
+    ],
+    [
+      40,
+      32
+    ],
+    [
+      40,
+      33
+    ],
+    [
+      40,
+      34
+    ],
+    [
+      40,
+      35
+    ],
+    [
+      41,
+      0
+    ],
+    [
+      41,
+      1
+    ],
+    [
+      41,
+      2
+    ],
+    [
+      41,
+      5
+    ],
+    [
+      41,
+      11
+    ],
+    [
+      41,
+      15
+    ],
+    [
+      41,
+      16
+    ],
+    [
+      41,
+      17
+    ],
+    [
+      41,
+      18
+    ],
+    [
+      41,
+      19
+    ],
+    [
+      41,
+      20
+    ],
+    [
+      41,
+      21
+    ],
+    [
+      41,
+      22
+    ],
+    [
+      41,
+      23
+    ],
+    [
+      41,
+      24
+    ],
+    [
+      41,
+      25
+    ],
+    [
+      41,
+      26
+    ],
+    [
+      41,
+      27
+    ],
+    [
+      41,
+      28
+    ],
+    [
+      41,
+      29
+    ],
+    [
+      41,
+      30
+    ],
+    [
+      41,
+      31
+    ],
+    [
+      41,
+      32
+    ],
+    [
+      41,
+      33
+    ],
+    [
+      41,
+      34
+    ],
+    [
+      41,
+      35
+    ],
+    [
+      42,
+      5
+    ],
+    [
+      42,
+      11
+    ],
+    [
+      42,
+      29
+    ],
+    [
+      42,
+      32
+    ],
+    [
+      42,
+      33
+    ],
+    [
+      42,
+      34
+    ],
+    [
+      42,
+      35
+    ],
+    [
+      43,
+      5
+    ],
+    [
+      43,
+      11
+    ],
+    [
+      43,
+      29
+    ],
+    [
+      43,
+      32
+    ],
+    [
+      43,
+      33
+    ],
+    [
+      43,
+      34
+    ],
+    [
+      43,
+      35
+    ],
+    [
+      44,
+      5
+    ],
+    [
+      44,
+      11
+    ],
+    [
+      44,
+      29
+    ],
+    [
+      44,
+      32
+    ],
+    [
+      44,
+      33
+    ],
+    [
+      44,
+      34
+    ],
+    [
+      44,
+      35
+    ],
+    [
+      45,
+      5
+    ],
+    [
+      45,
+      11
+    ],
+    [
+      45,
+      29
+    ],
+    [
+      45,
+      32
+    ],
+    [
+      45,
+      33
+    ],
+    [
+      45,
+      34
+    ],
+    [
+      45,
+      35
+    ],
+    [
+      46,
+      5
+    ],
+    [
+      46,
+      11
+    ],
+    [
+      46,
+      29
+    ],
+    [
+      46,
+      32
+    ],
+    [
+      46,
+      33
+    ],
+    [
+      46,
+      34
+    ],
+    [
+      46,
+      35
+    ]
+  ],
+  "course_conflicts": [
+    [
+      8,
+      10
+    ],
+    [
+      3,
+      4,
+      7,
+      8,
+      14,
+      16,
+      19,
+      20,
+      21,
+      22,
+      24,
+      28,
+      33,
+      38,
+      41,
+      42,
+      43
+    ],
+    [
+      3,
+      5,
+      6,
+      8,
+      18,
+      20,
+      22,
+      24,
+      29
+    ],
+    [
+      1,
+      2,
+      6,
+      8,
+      10,
+      11,
+      16,
+      18,
+      20,
+      22,
+      24
+    ],
+    [
+      1,
+      7,
+      10,
+      11,
+      14,
+      15
+    ],
+    [
+      2,
+      6,
+      8
+    ],
+    [
+      2,
+      3,
+      5,
+      8,
+      29
+    ],
+    [
+      1,
+      4,
+      10,
+      11,
+      14,
+      15
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      10,
+      29
+    ],
+    [
+      25,
+      29,
+      31,
+      34,
+      36,
+      45
+    ],
+    [
+      0,
+      3,
+      4,
+      7,
+      8,
+      11,
+      13,
+      14,
+      15,
+      17,
+      39,
+      45,
+      46
+    ],
+    [
+      3,
+      4,
+      7,
+      10,
+      14,
+      16,
+      40,
+      42,
+      43
+    ],
+    [
+      16,
+      17,
+      39
+    ],
+    [
+      10,
+      17
+    ],
+    [
+      1,
+      4,
+      7,
+      10,
+      11,
+      15
+    ],
+    [
+      4,
+      7,
+      10,
+      14,
+      39,
+      45,
+      46
+    ],
+    [
+      1,
+      3,
+      11,
+      12,
+      39,
+      41,
+      44
+    ],
+    [
+      10,
+      12,
+      13,
+      39
+    ],
+    [
+      2,
+      3,
+      19,
+      20,
+      22
+    ],
+    [
+      1,
+      18,
+      21,
+      23
+    ],
+    [
+      1,
+      2,
+      3,
+      18,
+      21,
+      23,
+      24,
+      26
+    ],
+    [
+      1,
+      19,
+      20,
+      22,
+      41,
+      44
+    ],
+    [
+      1,
+      2,
+      3,
+      18,
+      21,
+      23
+    ],
+    [
+      19,
+      20,
+      22,
+      26
+    ],
+    [
+      1,
+      2,
+      3,
+      20,
+      42,
+      43
+    ],
+    [
+      9,
+      34,
+      35,
+      36
+    ],
+    [
+      20,
+      23
+    ],
+    [
+      30,
+      32,
+      37,
+      38
+    ],
+    [
+      1,
+      42,
+      43
+    ],
+    [
+      2,
+      6,
+      8,
+      9,
+      34,
+      35,
+      36
+    ],
+    [
+      27,
+      32,
+      37
+    ],
+    [
+      9,
+      34,
+      35,
+      36
+    ],
+    [
+      27,
+      30,
+      37,
+      38
+    ],
+    [
+      1,
+      42,
+      43
+    ],
+    [
+      9,
+      25,
+      29,
+      31,
+      35,
+      36
+    ],
+    [
+      25,
+      29,
+      31,
+      34,
+      36
+    ],
+    [
+      9,
+      25,
+      29,
+      31,
+      34,
+      35
+    ],
+    [
+      27,
+      30,
+      32,
+      38
+    ],
+    [
+      1,
+      27,
+      32,
+      37,
+      42,
+      43
+    ],
+    [
+      10,
+      12,
+      15,
+      16,
+      17,
+      45,
+      46
+    ],
+    [
+      11,
+      42,
+      43
+    ],
+    [
+      1,
+      16,
+      21,
+      44
+    ],
+    [
+      1,
+      11,
+      24,
+      28,
+      33,
+      38,
+      40,
+      43
+    ],
+    [
+      1,
+      11,
+      24,
+      28,
+      33,
+      38,
+      40,
+      42
+    ],
+    [
+      16,
+      21,
+      41
+    ],
+    [
+      9,
+      10,
+      15,
+      39
+    ],
+    [
+      10,
+      15,
+      39
+    ]
+  ],
+  "course_curricula": [
+    [
+      16
+    ],
+    [
+      0,
+      19,
+      21,
+      22,
+      23,
+      37,
+      38,
+      39,
+      43,
+      50,
+      51
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      13,
+      14
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      7,
+      9,
+      12,
+      15,
+      19
+    ],
+    [
+      0,
+      6,
+      17,
+      18
+    ],
+    [
+      14
+    ],
+    [
+      12,
+      13,
+      14
+    ],
+    [
+      0,
+      6,
+      17,
+      18
+    ],
+    [
+      13,
+      14,
+      16,
+      19
+    ],
+    [
+      5,
+      20,
+      26,
+      28,
+      30
+    ],
+    [
+      8,
+      9,
+      16,
+      18,
+      33,
+      34
+    ],
+    [
+      7,
+      9,
+      17,
+      32
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      8
+    ],
+    [
+      0,
+      6,
+      17,
+      18
+    ],
+    [
+      6,
+      33,
+      34
+    ],
+    [
+      7,
+      11,
+      35,
+      37
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      4,
+      42,
+      48,
+      49
+    ],
+    [
+      45,
+      47,
+      49,
+      51
+    ],
+    [
+      3,
+      15,
+      40,
+      41,
+      42,
+      43
+    ],
+    [
+      36,
+      38,
+      41,
+      46,
+      47
+    ],
+    [
+      2,
+      44,
+      46,
+      48,
+      50
+    ],
+    [
+      40,
+      44,
+      45
+    ],
+    [
+      1,
+      15,
+      39
+    ],
+    [
+      30,
+      31
+    ],
+    [
+      40
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      22
+    ],
+    [
+      5,
+      13,
+      26,
+      27
+    ],
+    [
+      25
+    ],
+    [
+      28,
+      29
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      23
+    ],
+    [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    [
+      27,
+      29,
+      31
+    ],
+    [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      21,
+      24
+    ],
+    [
+      10,
+      11,
+      33,
+      34
+    ],
+    [
+      32
+    ],
+    [
+      35,
+      36,
+      37,
+      38
+    ],
+    [
+      21,
+      22,
+      23,
+      32,
+      39
+    ],
+    [
+      21,
+      22,
+      23,
+      32,
+      39
+    ],
+    [
+      35,
+      36
+    ],
+    [
+      20,
+      34
+    ],
+    [
+      33
+    ]
+  ],
+  "room_constraints_count": 30,
+  "min_daily_lectures": 2,
+  "max_daily_lectures": 3
+}

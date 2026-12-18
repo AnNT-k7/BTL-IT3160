@@ -1,0 +1,22 @@
+{
+  "solver": "dfs",
+  "instance": "comp13",
+  "seed": 0,
+  "threads": 1,
+  "status": "TIMEOUT",
+  "feasible": false,
+  "hard_violations": 308,
+  "soft_cost": null,
+  "soft_breakdown": null,
+  "best_bound": null,
+  "mip_gap": null,
+  "elapsed_seconds": 60.009855600000265,
+  "model_build_seconds": 0.25117580000005546,
+  "first_feasible_seconds": null,
+  "nodes_or_iters": 2583052,
+  "backtracks": 0,
+  "restarts": 0,
+  "history": [],
+  "termination_reason": "time_limit",
+  "notes": null
+}
