@@ -42,8 +42,7 @@ def run_lns(payload):
     stats = result['stats']
     return {'status': result['status'], 'schedules': schedules, 'findings': result['findings'],
             'stats': {key: stats.get(key) for key in ('iterations', 'restarts', 'improvements', 'time_to_first',
-                                                      'runs', 'destroy_weights', 'repair_weights', 'destroy_uses',
-                                                      'repair_uses', 'min_distance', 'pool_offered',
+                                                      'runs', 'min_distance', 'pool_offered',
                                                       'pool_rejected_similar', 'exact', 'trace')},
             'elapsed': time.perf_counter() - started}
 

@@ -72,7 +72,7 @@ def _schedule(inst, cost, assign):
 
 
 def _lns_runs(inst, opt, limit, runs, seed_offset, pool, stats, should_stop):
-    """``runs`` independent seeded ALNS runs sharing ``limit`` seconds (and the iteration cap)."""
+    """``runs`` independent seeded LNS runs sharing ``limit`` seconds (and the iteration cap)."""
     clock = Clock(limit, None, should_stop)
     for r in range(runs):
         remaining_runs = runs - r

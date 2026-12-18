@@ -1,4 +1,4 @@
-# Phương pháp: tìm kiếm lân cận lớn thích nghi (ALNS) cho xếp thời khóa biểu
+# Phương pháp: tìm kiếm lân cận lớn (LNS) cho xếp thời khóa biểu
 
 Cập nhật 18/12/2026. Từ phiên bản này, **LNS là thuật toán lõi duy nhất** của ứng dụng. Bộ giải cũ (quay lui
 baseline/enhanced, tìm kiếm cục bộ move/swap) và tác vụ sửa lịch theo lịch cũ (branch-and-bound) đã bị gỡ. Số liệu so sánh nằm ở [docs/BENCHMARK-LNS.md](docs/BENCHMARK-LNS.md).
@@ -68,37 +68,25 @@ Trên bộ lớn, bước khởi tạo giới hạn chi phí của mỗi bước
 
 Bộ nhỏ (≤ 200 buổi) vẫn chấm MRV đầy đủ như trước.
 
-### 3.3. Phá (destroy), cả bốn loại
+### 3.3. Phá (destroy): gỡ ngẫu nhiên
 
-| Toán tử | Gỡ những buổi nào | Ý tưởng |
-|---|---|---|
-| random | ngẫu nhiên | đa dạng hóa |
-| related | các buổi "liên quan" tới một buổi hạt giống: cùng nhóm, giảng viên, ngày hoặc phòng (Shaw) | gỡ cả cụm ràng buộc chặt để xếp lại cùng nhau |
-| day | các buổi của một ngày (chọn ngày theo xác suất tỉ lệ số buổi) | sửa tiết trống và ngày học thưa |
-| worst | các buổi đóng góp chi phí lớn nhất, chọn ngẫu nhiên hóa bằng lũy thừa p = 3 | tập trung vào chỗ xấu |
+Mỗi vòng gỡ ngẫu nhiên q buổi không ghim, với q chọn đều trong khoảng 10–35 % số buổi đó và tối đa 60 buổi. Gỡ ngẫu
+nhiên giữ cho lân cận đa dạng; kích thước thay đổi giúp lúc thì sửa nhỏ, lúc thì dời xa.
 
-Mỗi vòng gỡ khoảng 10-35 % số buổi không ghim, tối đa 60 buổi.
+### 3.4. Sửa (repair): chèn lại tham lam
 
-### 3.4. Sửa (repair), ba loại
+Các buổi bị gỡ được chèn lại theo thứ tự MRV (buổi còn ít giá trị khả thi nhất trước). Mỗi buổi lấy giá trị có delta
+chi phí nhỏ nhất; với xác suất 15 % lấy giá trị tốt thứ hai, để hai lần sửa cùng một lân cận cho ra lịch khác nhau. Nếu
+một buổi hết giá trị khả thi thì lịch được hoàn nguyên.
 
-- **greedy:** chèn lại theo MRV, mỗi buổi lấy giá trị có delta nhỏ nhất.
-- **regret-3:** ưu tiên chèn buổi có hối tiếc lớn nhất, tức tổng chênh lệch giữa giá trị tốt nhất và các giá trị thứ 2, 3.
-  Cách này giữ lại phương án cho những buổi sắp hết chỗ.
-- **dfs:** dùng khi vùng lân cận nhỏ (gỡ ≤ 6 buổi). Đây là quay lui đầy đủ trên các buổi bị gỡ, độ rộng 6, tối đa 4.000
-  nút, và cắt nhánh khi cận dưới mono đã ≥ lời giải tốt nhất. Kết quả là lời giải tối ưu cục bộ chính xác của vùng đó.
+### 3.5. Chấp nhận và khởi động lại
 
-Nếu sửa thất bại (một buổi hết giá trị khả thi) thì lịch được hoàn nguyên.
-
-### 3.5. Thích nghi, chấp nhận và khởi động lại
-
-- **ALNS:** chọn toán tử bằng bánh xe roulette theo trọng số. Sau mỗi đoạn 50 vòng, trọng số được cập nhật với phản ứng 0,2.
-  Điểm thưởng là 33 khi đạt kỷ lục mới, 9 khi tốt hơn lịch hiện tại và 13 khi lịch tệ hơn nhưng được chấp nhận, theo
-  Ropke & Pisinger (2006).
-- **Mô phỏng tôi luyện:** nhiệt độ ban đầu là T₀ = 0,05·cost/ln 2, giảm dần theo T₀·0,001^tiến-độ. Tiến độ tính theo thời
-  gian hoặc số vòng.
+- **Chấp nhận:** lịch sau khi sửa chỉ được giữ nếu chi phí không cao hơn lịch hiện tại. Lịch bằng chi phí vẫn được nhận,
+  nên tìm kiếm đi ngang được trên vùng phẳng và pool nhận thêm lịch khác nhau. Lịch tệ hơn bị hoàn nguyên.
 - **Restart:** sau max(150, 15n) vòng không có kỷ lục mới, bộ giải nạp lại một lịch trong pool (xác suất 0,7) hoặc lịch
   tốt nhất, rồi gỡ ngẫu nhiên một nửa.
 - **Dừng:** khi hết thời gian, đủ số vòng, bị hủy, hoặc khi pool đã đầy mà mọi lịch đều có chi phí 0 (cận dưới).
+- Chi phí tăng dần được tính lại chính xác sau mỗi 50 vòng để tránh sai số cộng dồn.
 
 ### 3.6. Pool top-K, khử trùng lặp, đa dạng, nhiều seed
 
@@ -150,6 +138,7 @@ cài đặt Python cùng họ trong `python-comparison/ta_py/`, không phải ch
 | Thắng thuật toán cũ (Wilcoxon, p ≈ 1e-6) | — | 21/21 | 21/21 |
 | Thời gian tới lịch đầu (trung vị) | 9,02 s | **0,02 s** | 0,06 s |
 
+Lõi ứng dụng dùng LNS cổ điển, biến thể có chi phí trung bình thấp nhất trong thử nghiệm này.
 Chi tiết theo bộ, Tier 2 (180 s) và các bộ thu hẹp: [docs/BENCHMARK-LNS.md](docs/BENCHMARK-LNS.md).
 
 ## 6. Giới hạn
@@ -161,8 +150,8 @@ Chi tiết theo bộ, Tier 2 (180 s) và các bộ thu hẹp: [docs/BENCHMARK-LN
 ## 7. Nguồn
 
 - D. Pisinger, S. Ropke (2006/2007). *An adaptive large neighborhood search heuristic for the pickup and delivery
-  problem with time windows*; *A general heuristic for vehicle routing problems*: ALNS, điểm thưởng 33/9/13.
+  problem with time windows*; *A general heuristic for vehicle routing problems*: ALNS, biến thể dùng để so sánh.
 - P. Shaw (1998). *Using constraint programming and local search methods to solve vehicle routing problems*:
   LNS, phép gỡ "related".
-- Russell & Norvig, *AIMA*, chương CSP (MRV, forward checking, min-conflicts) và tìm kiếm cục bộ (simulated annealing).
+- Russell & Norvig, *AIMA*, chương CSP (MRV, forward checking, min-conflicts) và tìm kiếm cục bộ.
 - Di Gaspero, McCollum, Schaerf (2007). Định dạng CB-CTT/ITC-2007 và mô hình UD2.

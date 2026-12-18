@@ -1,33 +1,29 @@
-"""Adaptive Large Neighbourhood Search (ALNS) over complete feasible schedules.
+"""Large Neighbourhood Search (LNS, Shaw 1998) over complete feasible schedules.
 
 Pipeline of one run (seeded ``random.Random``):
 
-1. ``construct``: greedy MRV with a short chronological backtracking budget; if the
-   budget runs out, a bounded min-conflicts phase ejects blocking sessions.
+1. ``construct``: MRV backtracking with a short budget; if the budget runs out, a
+   bounded min-conflicts phase ejects blocking sessions and completes the schedule.
 2. Loop until the time or iteration limit:
-   - pick a destroy operator (random / related / day / worst) and a repair operator
-     (greedy / regret-3 / bounded DFS for small neighbourhoods) by roulette wheel on
-     adaptive weights (Ropke & Pisinger 2006 scores 33 / 9 / 13, reaction 0.2);
-   - accept the repaired schedule by simulated annealing; a failed repair is undone;
+   - destroy: remove a random ``q`` of the movable sessions (``q`` drawn in
+     ``[destroy_min, destroy_max]`` of them, at most 60);
+   - repair: re-insert them greedily (MRV order, cheapest feasible value);
+   - accept the repaired schedule only if it is not worse than the current one;
+     otherwise, or when the repair fails, undo it;
    - every accepted feasible schedule is offered to the diverse top-K pool;
    - after ``restart_after`` iterations without a new best, restart from a pool
-     member (or a fresh construction) with a large random destroy.
+     member (or the best schedule) with a large random destroy.
 
 Only complete schedules that satisfy every hard constraint enter the pool.
 """
 from __future__ import annotations
 
 import math
-import random
 import time
 
 from .state import State
 
-DESTROYS = ('random', 'related', 'day', 'worst')
-REPAIRS = ('greedy', 'regret', 'dfs')
-SIGMA_BEST, SIGMA_BETTER, SIGMA_ACCEPTED = 33.0, 9.0, 13.0
-REACTION = 0.2
-SEGMENT = 50
+RECOMPUTE_EVERY = 50  # iterations between exact recomputations of the incremental cost
 CANDIDATE_CAP = 160   # values evaluated per session and step on very large domains
 MRV_FULL = 200        # construction scores every pending session while at most this many remain
 MRV_TIGHT = 16        # above that: the pending sessions with the smallest static domains ...
@@ -253,69 +249,6 @@ def destroy_random(state, rng, q):
     return rng.sample(movable, min(q, len(movable)))
 
 
-def destroy_related(state, rng, q):
-    inst = state.inst
-    movable = [i for i in inst.movable if state.assign[i] >= 0]
-    if not movable:
-        return []
-    seed = rng.choice(movable)
-    seed_slot = inst.slot(seed, state.assign[seed])
-    seed_groups = set(inst.groups[seed])
-
-    def relatedness(j):
-        slot = inst.slot(j, state.assign[j])
-        score = 3.0 * bool(seed_groups.intersection(inst.groups[j]))
-        score += 2.0 * (inst.teacher[j] == inst.teacher[seed])
-        score += 1.5 * (slot.day == seed_slot.day) + (slot.room_id == seed_slot.room_id)
-        score += 1.0 * (slot.day == seed_slot.day and abs(slot.period - seed_slot.period) <= 2)
-        return score + rng.random()
-
-    ranked = sorted((j for j in movable if j != seed), key=relatedness, reverse=True)
-    return [seed] + ranked[:q - 1]
-
-
-def destroy_day(state, rng, q):
-    inst = state.inst
-    by_day = {}
-    for i in inst.movable:
-        if state.assign[i] >= 0:
-            for _, slot in inst.values[i][state.assign[i]]:
-                bucket = by_day.setdefault(slot.day, [])
-                if not bucket or bucket[-1] != i:
-                    bucket.append(i)
-    if not by_day:
-        return []
-    days = [d for d in inst.problem.days if d in by_day]
-    weights = [len(by_day[d]) for d in days]
-    day = rng.choices(days, weights=weights)[0]
-    chosen = by_day[day]
-    if len(chosen) > q:
-        chosen = rng.sample(chosen, q)
-    return chosen
-
-
-def destroy_worst(state, rng, q, p=3.0):
-    inst = state.inst
-    gains = []
-    for i in inst.movable:
-        k = state.assign[i]
-        if k < 0:
-            continue
-        gain = -state.remove(i)
-        state.insert(i, k)
-        gains.append((gain, rng.random(), i))
-    gains.sort(reverse=True)
-    chosen = []
-    pool = [i for _, _, i in gains]
-    while pool and len(chosen) < q:
-        index = int(len(pool) * rng.random() ** p)
-        chosen.append(pool.pop(index))
-    return chosen
-
-
-DESTROY_FN = {'random': destroy_random, 'related': destroy_related, 'day': destroy_day, 'worst': destroy_worst}
-
-
 # ---------------------------------------------------------------- repair operators
 
 def repair_greedy(state, rng, removed, clock):
@@ -334,90 +267,7 @@ def repair_greedy(state, rng, removed, clock):
     return True
 
 
-def repair_regret(state, rng, removed, clock, depth=3):
-    pending = list(removed)
-    while pending:
-        if clock.expired():
-            return False
-        best = None
-        for i in pending:
-            values = state.feasible_values(i)
-            if not values:
-                return False
-            if len(values) > CANDIDATE_CAP:
-                values = rng.sample(values, CANDIDATE_CAP)
-            costs = sorted((state.delta(i, k), k) for k in values)
-            regret = sum(costs[min(j, len(costs) - 1)][0] - costs[0][0] if j < len(costs) else 1e6
-                         for j in range(1, depth))
-            key = (regret, -len(values), rng.random())
-            if best is None or key > best[0]:
-                best = (key, i, costs[0][1])
-        _, i, k = best
-        state.insert(i, k)
-        pending.remove(i)
-    return True
-
-
-def repair_dfs(state, rng, removed, clock, width=6, node_limit=4000):
-    """Bounded branch-and-bound re-insertion; falls back to greedy on large neighbourhoods."""
-    if len(removed) > 6:
-        return repair_greedy(state, rng, removed, clock)
-    best = [math.inf, None]
-    nodes = [0]
-    order = sorted(removed, key=lambda i: (len(state.feasible_values(i)), rng.random()))
-
-    def dfs(index):
-        if nodes[0] >= node_limit or clock.expired():
-            return
-        if index == len(order):
-            if state.cost < best[0] - 1e-9:
-                best[0], best[1] = state.cost, [state.assign[i] for i in order]
-            return
-        i = order[index]
-        for k in _ordered_values(state, i, rng, CANDIDATE_CAP)[:width]:
-            nodes[0] += 1
-            state.insert(i, k)
-            if state.mono < best[0] - 1e-9:   # mono part is a lower bound of the completion
-                dfs(index + 1)
-            state.remove(i)
-
-    dfs(0)
-    if best[1] is None:
-        return repair_greedy(state, rng, removed, clock)
-    for i, k in zip(order, best[1]):
-        state.insert(i, k)
-    return True
-
-
-REPAIR_FN = {'greedy': repair_greedy, 'regret': repair_regret, 'dfs': repair_dfs}
-
-
-# ---------------------------------------------------------------- ALNS run
-
-class Adaptive:
-    def __init__(self, names, rng):
-        self.names = list(names)
-        self.rng = rng
-        self.weights = {n: 1.0 for n in self.names}
-        self.scores = {n: 0.0 for n in self.names}
-        self.uses = {n: 0 for n in self.names}
-        self.total_uses = {n: 0 for n in self.names}
-
-    def pick(self):
-        return self.rng.choices(self.names, weights=[self.weights[n] for n in self.names])[0]
-
-    def reward(self, name, value):
-        self.scores[name] += value
-        self.uses[name] += 1
-        self.total_uses[name] += 1
-
-    def update(self):
-        for n in self.names:
-            if self.uses[n]:
-                self.weights[n] = max(0.05, (1 - REACTION) * self.weights[n]
-                                      + REACTION * self.scores[n] / self.uses[n])
-            self.scores[n], self.uses[n] = 0.0, 0
-
+# ---------------------------------------------------------------- LNS run
 
 def _pinned_start(inst):
     state = State(inst)
@@ -428,7 +278,7 @@ def _pinned_start(inst):
 
 
 def run(inst, rng, clock, pool, options, stats):
-    """One seeded ALNS run feeding ``pool``. Returns the best feasible state or None."""
+    """One seeded LNS run feeding ``pool``. Returns the best feasible state or None."""
     state = _pinned_start(inst)
     if not construct(state, rng, clock, stats=stats):
         return None
@@ -438,13 +288,11 @@ def run(inst, rng, clock, pool, options, stats):
     if best is not None:
         pool.offer(best.cost, best.key())
     current_cost = state.cost
-    destroys, repairs = Adaptive(DESTROYS, rng), Adaptive(REPAIRS, rng)
     movable = len(inst.movable)
     if movable == 0:
         return best
     low = max(1, int(options.destroy_min * movable))
     high = max(low, min(movable, int(math.ceil(options.destroy_max * movable)), 60))
-    t0 = max(1e-3, 0.05 * max(current_cost, 1.0) / math.log(2))
     restart_after = options.restart_after or max(150, 15 * inst.n)
     iteration = since_best = 0
     best_cost = best.cost if best is not None else math.inf
@@ -467,52 +315,32 @@ def run(inst, rng, clock, pool, options, stats):
                 if not repair_greedy(state, rng, kick, clock):
                     _restore_all(state, kick, saved)
                 current_cost = state.cost
-        temperature = t0 * (0.001 ** clock.progress(stats['iterations']))
-        d_name, r_name = destroys.pick(), repairs.pick()
-        q = rng.randint(low, high)
-        removed = DESTROY_FN[d_name](state, rng, q)
+        removed = destroy_random(state, rng, rng.randint(low, high))
         if not removed:
             break
         saved = [(i, state.assign[i]) for i in removed]
         for i in removed:
             state.remove(i)
-        ok = REPAIR_FN[r_name](state, rng, removed, clock)
-        if not ok or not state.complete():
+        if not repair_greedy(state, rng, removed, clock) or not state.complete():
             _restore_all(state, removed, saved)
-            destroys.reward(d_name, 0.0)
-            repairs.reward(r_name, 0.0)
             stats['failed_repairs'] += 1
         else:
             new_cost = state.cost
-            delta = new_cost - current_cost
-            reward = 0.0
-            if feasible(state) and new_cost < best_cost - 1e-9:
-                best, best_cost = state.copy(), new_cost
-                since_best = 0
-                reward = SIGMA_BEST
-                stats['improvements'] += 1
-                if stats['trace'] is not None and len(stats['trace']) < 200:
-                    stats['trace'].append((round(clock.elapsed(), 3), stats['iterations'], round(new_cost, 4)))
-            elif delta < -1e-9:
-                reward = SIGMA_BETTER
-            if delta <= 1e-9 or rng.random() < math.exp(-delta / max(temperature, 1e-12)):
+            if new_cost <= current_cost + 1e-9:   # LNS acceptance: never worse than the current schedule
                 current_cost = new_cost
-                reward = reward or SIGMA_ACCEPTED
                 if feasible(state):
+                    if new_cost < best_cost - 1e-9:
+                        best, best_cost = state.copy(), new_cost
+                        since_best = 0
+                        stats['improvements'] += 1
+                        if stats['trace'] is not None and len(stats['trace']) < 200:
+                            stats['trace'].append((round(clock.elapsed(), 3), stats['iterations'], round(new_cost, 4)))
                     pool.offer(new_cost, state.key())
             else:
                 _restore_all(state, removed, saved)
-            destroys.reward(d_name, reward)
-            repairs.reward(r_name, reward)
-        if iteration % SEGMENT == 0:
-            destroys.update()
-            repairs.update()
+        if iteration % RECOMPUTE_EVERY == 0:
             state.recompute()
             current_cost = state.cost
-    stats['destroy_weights'] = {n: round(w, 3) for n, w in destroys.weights.items()}
-    stats['repair_weights'] = {n: round(w, 3) for n, w in repairs.weights.items()}
-    stats['destroy_uses'] = dict(destroys.total_uses)
-    stats['repair_uses'] = dict(repairs.total_uses)
     return best
 
 

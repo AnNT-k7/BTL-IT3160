@@ -1,11 +1,11 @@
-# BTL IT3160: Xếp thời khóa biểu bằng tìm kiếm lân cận lớn thích nghi (ALNS)
+# BTL IT3160: Xếp thời khóa biểu bằng tìm kiếm lân cận lớn (LNS)
 
 Bài tập lớn môn Nhập môn trí tuệ nhân tạo. Ứng dụng nhận danh sách buổi học, phòng và giờ rảnh giảng viên, rồi trả về
 **nhiều thời khóa biểu khả thi khác nhau**. Mọi lịch đều thỏa ràng buộc cứng. Người dùng bật ràng buộc tùy chọn
 (nghỉ buổi, giới hạn tiết/ngày, số ngày học, …) và so sánh các phương án trên lưới tuần.
 
-- **Thuật toán lõi:** LNS/ALNS ([Method-explain.md](Method-explain.md)): khởi tạo bằng quay lui MRV + min-conflicts,
-  sau đó phá/sửa thích nghi với simulated annealing. Kết quả so sánh với các thuật toán cũ ở
+- **Thuật toán lõi:** LNS ([Method-explain.md](Method-explain.md)): khởi tạo bằng quay lui MRV + min-conflicts,
+  sau đó lặp gỡ ngẫu nhiên một phần lịch, chèn lại tham lam và chỉ nhận lịch không tệ hơn. Kết quả so sánh với các thuật toán cũ ở
   [docs/BENCHMARK-LNS.md](docs/BENCHMARK-LNS.md).
 - **Phạm vi bài toán:** phía nhà trường, tức gán thứ, tiết, phòng cho từng buổi học. Người dùng chọn/loại học phần,
   nhóm-lớp, giảng viên, ghim buổi, ưu tiên phòng/tòa.

@@ -106,7 +106,7 @@ npm run build --prefix frontend
 |---|---|
 | `constraints.py` | `Constraints`: ràng buộc tùy chọn (cứng và mềm có trọng số); `violations`/`evaluate` là bộ kiểm tra và chấm điểm tham chiếu, không dùng trạng thái tăng dần |
 | `state.py` | `Instance` (miền đã lọc, tài nguyên, tuần học dạng bitmask) và `State` (chiếm dụng tăng dần, chi phí delta O(1) cho mỗi thao tác) |
-| `search.py` | Khởi tạo MRV + quay lui ngắn, min-conflicts; ALNS với 4 phép phá, 3 phép sửa, SA, restart; pool top-K đa dạng |
+| `search.py` | Khởi tạo MRV + quay lui ngắn, min-conflicts; LNS: gỡ ngẫu nhiên, chèn lại tham lam, nhận lịch không tệ hơn, restart; pool top-K đa dạng |
 | `exact.py` | Nhánh-cận chính xác (MRV, forward check, cận dưới), dùng cho bộ nhỏ, chứng minh vô nghiệm và làm baseline trong test |
 | `infeasible.py` | Chứng minh vô nghiệm (đếm tài nguyên, miền rỗng) và gợi ý ràng buộc mâu thuẫn |
 | `__init__.py` | `solve(problem, constraints, SolveOptions)`. Lịch nào cũng được kiểm tra lại trước khi trả về |
